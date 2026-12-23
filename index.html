@@ -452,7 +452,7 @@ async function load(){
   $('#login').classList.add('off');
   const n=++loadN,want=cur,c=LS.get('coach-jour-'+want,null);
   // affichage immédiat de ce que le téléphone a gardé, puis mise à jour dès que le serveur répond
-  if(c&&!c.coach){show(c);$('#wkLoad').textContent='mise à jour…'}
+  if(c&&!c.coach){show(c);setTimeout(()=>{if(n===loadN&&!D.__frais)$('#wkLoad').textContent='mise à jour…'},2500)}
   else if(!D||D.date!==want){$('#session').innerHTML='<div class="empty"><p>Chargement de ta séance…</p><p class="hint">La première ouverture peut prendre quelques secondes.</p></div>';$('#bilan').style.display='none'}
   let r=await api('getJour',tok,want);
   if(n!==loadN)return; // l'utilisateur a changé de jour entre-temps
@@ -460,13 +460,14 @@ async function load(){
   if(r.deconnecte){logout();return}
   if(r.horsLigne){if(c){showErr('Hors réseau : séance gardée en mémoire. Tes coches partiront au retour du réseau.');$('#wkLoad').textContent='';return}showErr(r.erreur);return}
   if(r.erreur){showErr(r.erreur);return}
-  showErr('');LS.set('coach-jour-'+r.date,r);viderFile();
+  showErr('');LS.set('coach-jour-'+r.date,r);r.__frais=1;viderFile();
   if(c&&!c.coach&&view!=='seance'&&!r.coach){D=r;try{render()}catch(e){}}else show(r);
   if(!r.coach)prefetch(r);
 }
 /* les autres jours de la semaine sont préchargés en arrière-plan : toucher un jour devient instantané */
-async function prefetch(r){for(const x of r.semaine||[]){if(x.date===r.date||x.date>(r.auj||x.date))continue;const k='coach-jour-'+x.date,o=LS.get(k,null);if(o&&o.maj===r.auj)continue;
-  const y=await api('getJour',tok,x.date,1);if(y&&!y.erreur&&!y.horsLigne&&!y.deconnecte){y.maj=r.auj;LS.set(k,y)}}}
+/* précharge TOUTE la semaine (jours passés + jours à venir), en parallèle : demain matin, la séance s'affiche sans attendre */
+async function prefetch(r){const todo=(r.semaine||[]).filter(x=>{if(x.date===r.date)return false;const o=LS.get('coach-jour-'+x.date,null);return !(o&&o.maj===r.auj)});
+  await Promise.all(todo.map(async x=>{const y=await api('getJour',tok,x.date,1);if(y&&!y.erreur&&!y.horsLigne&&!y.deconnecte&&y.date===x.date){y.maj=r.auj;LS.set('coach-jour-'+x.date,y)}}))}
 window.addEventListener('error',e=>{try{showErr('Erreur : '+(e.message||'inconnue')+'. Fais une capture pour ton coach.')}catch(x){}});
 window.addEventListener('unhandledrejection',e=>{try{showErr('Erreur : '+((e.reason&&e.reason.message)||e.reason||'inconnue')+'. Fais une capture pour ton coach.')}catch(x){}});
 
