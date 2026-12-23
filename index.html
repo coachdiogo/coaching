@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .ring b{position:absolute;top:0;left:0;right:0;height:72px;display:grid;place-items:center;font:800 27px "Barlow Condensed",sans-serif;color:#C8F051}
 .ring small{display:block;margin-top:4px;font-size:11px;line-height:1.2;white-space:nowrap;text-align:center}
 .days{display:flex;gap:4px;padding:14px 0 2px}
-.day{flex:1 1 0;min-width:0;border:0;border-radius:12px;background:rgba(238,235,228,.12);color:#EEEBE4;padding:6px 1px;min-height:58px;text-align:center}.rep{margin-top:6px;font-size:13px}.rep input{font:inherit;padding:4px 6px;width:70%;margin-right:4px}.repb{display:block;width:100%;text-align:left;border:0;font:inherit;font-weight:600}.lcard{background:#FFF7E8;border-left:4px solid #E8A33D;border-radius:12px;padding:12px 14px}.ts.last{font-size:12px;opacity:.75;margin-top:2px}.drow{padding:0 10px 10px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dbtn{border:1px solid var(--line);background:var(--card);color:inherit;font-size:14px;border-radius:99px;padding:6px 12px}.dbtn.on{color:#a8432f;font-weight:600;text-decoration:none}.drow .zones button{padding:5px 10px;font-size:13px}.zones{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.zones button,.yn button{border:1px solid #cfd8cf;background:#fff;border-radius:999px;padding:8px 14px;font:inherit}.zones button[aria-pressed=true],.yn button[aria-pressed=true]{background:#0F2E24;color:#fff;border-color:#0F2E24}.yn{display:flex;gap:8px}.day em{display:block;font-style:normal;font-size:18px;line-height:1.3}
+.day{flex:1 1 0;min-width:0;border:0;border-radius:12px;background:rgba(238,235,228,.12);color:#EEEBE4;padding:6px 1px;min-height:58px;text-align:center}.rep{margin-top:6px;font-size:13px}.rep input{font:inherit;padding:4px 6px;width:70%;margin-right:4px}.repb{display:block;width:100%;text-align:left;border:0;font:inherit;font-weight:600}.lcard{background:#FFF7E8;border-left:4px solid #E8A33D;border-radius:12px;padding:12px 14px}.ts.last{font-size:12px;opacity:.75;margin-top:2px}.drow{padding:0 10px 10px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dbtn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;font-size:14px;border-radius:99px;padding:6px 12px}.dbtn.on{color:#a8432f;font-weight:600;text-decoration:none}.drow .zones button{padding:5px 10px;font-size:13px}.zones{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.zones button,.yn button{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600}.zones button[aria-pressed=true],.yn button[aria-pressed=true]{background:#E67E22;color:#fff;border-color:#E67E22}.yn{display:flex;gap:8px}.day em{display:block;font-style:normal;font-size:18px;line-height:1.3}
 .day span{display:block;font-size:11px;opacity:.9}.day strong{display:block;font:800 18px/1.1 "Barlow Condensed",sans-serif}#apercu .aprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}#apercu select{font:inherit;padding:6px 8px;border-radius:8px}#apercu .task.today{outline:2px solid #C8F05A}#hello .sig{opacity:.75;font-size:.9em}
 .day[aria-pressed=true]{background:#C8F051;color:#0F2E24}
 .day i{display:block;height:4px;margin:3px 10px 0;border-radius:2px;background:rgba(255,255,255,.35)}
@@ -56,8 +56,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .note{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--lic);background:var(--card);border-radius:0 10px 10px 0;font-size:15px}
 .tasks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
 .task{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
-.task.done{border-color:#5F8F6B;box-shadow:inset 5px 0 0 #8BC34A}
-.task.done .tt::after{content:' ✓';color:#5F8F6B;font-weight:800}
+.task.done{border:2px solid #7CB342;box-shadow:inset 8px 0 0 #7CB342}
+.task.done .tt{color:var(--acc2)}
+.task.done .tt::after{content:'✓ FAIT';display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:#7CB342;color:#0F2E24;font:800 12px/1.6 system-ui,sans-serif;vertical-align:middle}
 .trow{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 8px}
 .chk{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center}
 .done span.chk{background:var(--lic);border-color:var(--lic);color:#0F2E24}
@@ -163,6 +164,10 @@ body.nochrono{padding-bottom:20px}body.nochrono .tm{display:none}
 .cedit{display:flex;gap:6px;padding:0 10px 10px 14px}.cedit[hidden]{display:none}.cedit input{flex:1;font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.cedit button{min-width:52px;border:0;border-radius:10px;background:#0F2E24;color:#C8F051;font-weight:700}
 @media(max-width:400px){.rrow,.cnote,.cedit{padding-left:12px}.rrow button{width:25px}}
 .demo{background:#C8F051;color:#0F2E24;font-size:13px;padding:6px 16px;text-align:center}
+.sk{height:18px;border-radius:10px;margin:12px 0;background:linear-gradient(90deg,rgba(127,127,127,.12),rgba(127,127,127,.25),rgba(127,127,127,.12));background-size:200% 100%;animation:skm 1.2s linear infinite}.sk2{height:74px;border-radius:16px}@keyframes skm{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.ochips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.ochips span{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:14px}
+.oq{margin:12px 0 2px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc2)}.oa{margin:0;font-size:16px}
+details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits summary{cursor:pointer;font-weight:600}details.droits ul{padding-left:18px;margin:6px 0}
 </style>
 </head>
 <body>
@@ -233,7 +238,6 @@ body.nochrono{padding-bottom:20px}body.nochrono .tm{display:none}
     <button class="send" id="send">Envoyer au coach</button>
     <div class="sent" id="sent" aria-live="polite"></div>
   </section>
-  <p class="foot" id="scExpl">Score du mois : tu pars de 100 le 1er. Une séance de grimpe ratée coûte plus qu'un renfo, un renfo plus qu'une mobilité. Un jour de repos où tu t'entraînes quand même coûte autant qu'une mobilité. Le score ne baisse qu'une fois la journée finie.</p>
 </div>
 
 <div class="view" id="vChat" hidden>
@@ -262,15 +266,15 @@ body.nochrono{padding-bottom:20px}body.nochrono .tm{display:none}
 <div class="view" id="vData" hidden>
   <section class="sec">
     <div id="prof"></div>
-    <h2 style="font-size:24px;margin-top:26px">Tes droits sur tes données</h2>
-    <ul class="dlist">
+    <details class="droits"><summary>Tes droits sur tes données</summary>
+    <ul>
       <li><b>Ce que je note</b> : tes séances cochées, ton RPE, tes commentaires, ton bilan de séance (effort, douleur aux doigts, durée) et ce que tu as mis dans tes formulaires.</li>
       <li><b>Pourquoi</b> : uniquement pour adapter ton planning. La douleur et les blessures sont des données de santé : je ne les utilise que pour ça.</li>
       <li><b>Où</b> : sur mon compte Google, protégé par mot de passe. Tu ne vois que tes données, personne d'autre ne voit les tiennes.</li>
       <li><b>Jamais</b> partagées ni vendues. Rien n'est publié sans ton « OK images ».</li>
       <li><b>Combien de temps</b> : effacées 3 ans après la fin de ton suivi.</li>
       <li><b>Tes droits</b> : voir, corriger ou faire effacer tes données, retirer ton accord. Un simple message WhatsApp suffit.</li>
-    </ul>
+    </ul></details>
   </section>
 </div>
 <div class="view" id="vDash" hidden>
@@ -369,6 +373,7 @@ const DEMO=(()=>{
     definirMotDePasse:(t,p)=>p.length<8?{erreur:'8 caractères minimum.'}:(st.pw=st.pw||{},st.pw[t==='demo-coach'?'coach@exemple.fr':'lea@exemple.fr']=p,save(),{ok:true}),
     deconnexion:()=>({ok:true}),
     verifierCode:(m,c)=>c.trim()==='123456'&&(m==='lea@exemple.fr'||m==='coach@exemple.fr')?{ok:true,token:m==='coach@exemple.fr'?'demo-coach':'demo-lea',creerMotDePasse:true}:{ok:false,msg:'Code faux.'},
+    getJours:(t,ds)=>({jours:(ds||[]).map(d=>DEMO.getJour(t,d))}),
     getJour:(t,date)=>{const w=who();if(!w)return{deconnecte:true};if(w==='coach')return{coach:true,messagerie:false,prenom:'Coach',signature:'Grimpe constant, progresse vraiment.'};
       if(!date||date>DIM)date=AUJ;if(date<START)date=START;cur=date;const l=add(date,-((parse(date).getDay()+6)%7));
       const sem=[...Array(7)].map((_,i)=>{const d=add(l,i),s=seance(d);return{date:d,code:s?s.code:'',titre:s?s.titre:'',type:s?typ(s.code):'repos',fait:s?s.taches.filter(x=>st.fait[d+'|'+x.code]).length+(st.bil[d]?1:0):0,total:s?s.taches.length+1:0}});
@@ -414,7 +419,9 @@ const DEMO=(()=>{
   return DEMO_API;
 })();
 const OFF={erreur:'Pas de réseau. Réessaie quand tu captes.',horsLigne:true};
-const api=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
+const VERSION_PAGE='2026-12-23c'; // à changer en même temps que VERSION_ dans Code.gs
+const SKEL='<div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk sk2"></div><div class="sk sk2"></div><div class="sk sk2"></div>';
+const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
   :IS_GAS?new Promise(res=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>res(String(e&&e.message||e).match(/network|réseau|NetworkError/i)?OFF:{erreur:'Erreur serveur : '+(e&&e.message||e)}))[fn](...a))
   :fetch(API_URL,{method:'POST',body:JSON.stringify({fn,args:a})}).then(r=>r.json()).catch(()=>OFF);
 /* ---- hors réseau : séance gardée en mémoire, coches et bilans mis en file puis envoyés au retour du réseau ---- */
@@ -425,7 +432,7 @@ function majFile(){const n=LS.get('coach-file',[]).length;const e=$('#file');if(
 window.addEventListener('online',()=>{viderFile().then(()=>load())});
 $('#demo').hidden=!IS_DEMO;
 function showErr(m){const e=$('#err');e.hidden=!m;e.textContent=m||''}
-function logout(serveur){if(serveur&&tok)api('deconnexion',tok);BIB=null;try{localStorage.removeItem('coach-tok');Object.keys(localStorage).filter(k=>k.startsWith('coach-jour-')).forEach(k=>localStorage.removeItem(k))}catch(e){}tok='';D=null;clearInterval(poll);ecran('fMdp');$('#login').classList.remove('off')}
+function logout(serveur){if(serveur&&tok)api('deconnexion',tok);BIB=null;try{localStorage.removeItem('coach-tok');Object.keys(localStorage).filter(k=>(k.startsWith('coach-jour-')||k==='coach-profil'||k==='coach-bib'||k==='coach-dash')).forEach(k=>localStorage.removeItem(k))}catch(e){}tok='';D=null;clearInterval(poll);ecran('fMdp');$('#login').classList.remove('off')}
 
 /* ===== navigation ===== */
 function tabs(){const nl=D.coach?0:D.nonLus||0;
@@ -440,7 +447,7 @@ function go(v){view=v;clearInterval(poll);
 }
 function show(r){
   D=r;initPush();
-  $('#hello').innerHTML=(D.signature?'<span class="sig">'+esc(D.signature)+'</span><br>':'')+'Salut '+esc(String(D.prenom||'').trim().split(/\s+/)[0]);
+  $('#hello').innerHTML='Salut '+esc(String(D.prenom||'').trim().split(/\s+/)[0]);
   $('#cHead').hidden=$('#ringBox').hidden=!!D.coach;
   if(D.coach){$('#dTitle').textContent='Espace coach';$('#dSub').textContent='';go(view==='chat'?'chat':'dash');return}
   try{render()}catch(e){showErr('Erreur d\'affichage : '+e.message+'. Fais une capture pour ton coach.');return}
@@ -452,22 +459,30 @@ async function load(){
   $('#login').classList.add('off');
   const n=++loadN,want=cur,c=LS.get('coach-jour-'+want,null);
   // affichage immédiat de ce que le téléphone a gardé, puis mise à jour dès que le serveur répond
-  if(c&&!c.coach){show(c);setTimeout(()=>{if(n===loadN&&!D.__frais)$('#wkLoad').textContent='mise à jour…'},2500)}
-  else if(!D||D.date!==want){$('#session').innerHTML='<div class="empty"><p>Chargement de ta séance…</p><p class="hint">La première ouverture peut prendre quelques secondes.</p></div>';$('#bilan').style.display='none'}
+  if(c&&!c.coach){show(c);if(c._t&&Date.now()-c._t<180000){viderFile();return}} // reçu du serveur il y a moins de 3 min : pas de nouvel appel
+  else if(!D||D.date!==want){$('#session').innerHTML=SKEL;$('#bilan').style.display='none'}
   let r=await api('getJour',tok,want);
   if(n!==loadN)return; // l'utilisateur a changé de jour entre-temps
   if(!r){showErr('Le serveur n\'a rien renvoyé. Recharge la page ; si ça recommence, fais une capture pour ton coach.');return}
   if(r.deconnecte){logout();return}
   if(r.horsLigne){if(c){showErr('Hors réseau : séance gardée en mémoire. Tes coches partiront au retour du réseau.');$('#wkLoad').textContent='';return}showErr(r.erreur);return}
   if(r.erreur){showErr(r.erreur);return}
-  showErr('');LS.set('coach-jour-'+r.date,r);r.__frais=1;viderFile();
+  showErr('');r._t=Date.now();LS.set('coach-jour-'+r.date,r);r.__frais=1;viderFile();
   if(c&&!c.coach&&view!=='seance'&&!r.coach){D=r;try{render()}catch(e){}}else show(r);
   if(!r.coach)prefetch(r);
 }
+/* seules les actions qui changent le score marquent « Mes données » à rafraîchir ; rien n'est envoyé tant que la page n'est pas ouverte */
+const ECRIT=['cocher','envoyerBilan','declarerRepos'];
+function apresEcriture(fn){if(ECRIT.indexOf(fn)<0)return;try{const c=LS.get('coach-profil',null);if(c&&!c.perime){c.perime=1;LS.set('coach-profil',c)}}catch(e){}}
+const api=(fn,...a)=>{const p=api0(fn,...a);p.then(r=>{if(r&&r.ok)apresEcriture(fn)},()=>{});return p};
 /* les autres jours de la semaine sont préchargés en arrière-plan : toucher un jour devient instantané */
 /* précharge TOUTE la semaine (jours passés + jours à venir), en parallèle : demain matin, la séance s'affiche sans attendre */
-async function prefetch(r){const todo=(r.semaine||[]).filter(x=>{if(x.date===r.date)return false;const o=LS.get('coach-jour-'+x.date,null);return !(o&&o.maj===r.auj)});
-  await Promise.all(todo.map(async x=>{const y=await api('getJour',tok,x.date,1);if(y&&!y.erreur&&!y.horsLigne&&!y.deconnecte&&y.date===x.date){y.maj=r.auj;LS.set('coach-jour-'+x.date,y)}}))}
+async function prefetch(r){const liste=(r.semaine||[]).map(x=>x.date);
+  // samedi ou dimanche (semaine suivante visible) : + les 7 jours suivants
+  const a=new Date((r.auj||r.date)+'T12:00:00'),wd=a.getDay();if(wd===6||wd===0){a.setDate(a.getDate()+(wd===6?2:1));for(let i=0;i<7;i++){const l=loc(a);if(liste.indexOf(l)<0)liste.push(l);a.setDate(a.getDate()+1)}}
+  const todo=liste.filter(d=>{if(d===r.date)return false;const o=LS.get('coach-jour-'+d,null);return !(o&&o.maj===r.auj)});if(!todo.length)return;
+  // UN seul appel pour tous les jours manquants
+  const y=await api('getJours',tok,todo);(y&&y.jours||[]).forEach((z,i)=>{if(z&&!z.erreur&&!z.horsLigne&&!z.deconnecte&&z.date===todo[i]){z.maj=r.auj;z._t=Date.now();LS.set('coach-jour-'+z.date,z)}})}
 window.addEventListener('error',e=>{try{showErr('Erreur : '+(e.message||'inconnue')+'. Fais une capture pour ton coach.')}catch(x){}});
 window.addEventListener('unhandledrejection',e=>{try{showErr('Erreur : '+((e.reason&&e.reason.message)||e.reason||'inconnue')+'. Fais une capture pour ton coach.')}catch(x){}});
 
@@ -482,13 +497,13 @@ function render(){
    const bx=$('#repBox');bx.hidden=!D.reponse;if(D.reponse)bx.innerHTML=`<div class="lcard" style="background:#EEF6EA;border-left-color:#5F8F6B"><b>Ton coach :</b> ${esc(D.reponse)}</div>`;}
   const A=parse(D.auj||loc(new Date()));$('#dTitle').textContent=JOURS[A.getDay()]+' '+A.getDate()+' '+MOIS[A.getMonth()];
   {const o=$('#other'),diff=Math.round((d-A)/864e5);o.hidden=!diff;if(diff)o.innerHTML=`<span>${diff<0?'Séance passée':'Aperçu, à venir'} : <b>${JOURS[d.getDay()].toLowerCase()} ${d.getDate()} ${MOIS[d.getMonth()]}</b>${diff<0?' (tu peux encore cocher)':''}</span><button id="today">Revenir à aujourd'hui</button>`;}
-  $('#dSub').textContent=D.seance&&D.seance.semaine?'Semaine '+String(D.seance.semaine).replace(/^S/,''):'';
+  $('#dSub').textContent=D.seance&&D.seance.semaine?'Semaine '+String(D.seance.semaine).replace(/^[A-Za-z]+\s*/,''):'';
   const sm=D.sm||{score:D.score,rouge:80},rouge=sm.score<=sm.rouge;
   $('#score').textContent=sm.score;$('#ringV').setAttribute('stroke-dashoffset',238.8*(1-sm.score/100));
   $('#ringV').setAttribute('stroke',rouge?'#ff6b5e':'#C8F051');$('#score').style.color=rouge?'#ff6b5e':'#C8F051';
   $('#scLab').textContent=sm.mois?'score '+sm.mois.split(' ')[0]:'score du mois';
   $('#ringBox').title=sm.perdus?sm.perdus+' point(s) perdu(s) sur '+sm.total+(sm.estime?' (semaines à venir estimées)':''):'';
-  {const auj=D.auj||loc(new Date()),lun=j=>{const x=parse(j);x.setDate(x.getDate()-(x.getDay()+6)%7);return loc(x)};$('#wkNext').disabled=!D.futurOk&&lun(D.date)>=lun(auj);}
+  {const auj=D.auj||loc(new Date()),lun=j=>{const x=parse(j);x.setDate(x.getDate()-(x.getDay()+6)%7);return loc(x)};$('#wkNext').disabled=!D.futurOk&&lun(D.date)>=lun(D.limite||auj);}
   const EMO={grimpe:'🧗',renfo:'💪',mobilite:'🧘',repos:'💤'},NOMT={grimpe:'Grimpe',renfo:'Renfo',mobilite:'Mobilité',repos:'Repos'};
   $('#days').innerHTML=D.semaine.map(x=>{const dd=parse(x.date),p=x.total?Math.round(100*x.fait/x.total):0,t=x.code?(x.type||'grimpe'):'repos';return `<button class="day" data-d="${x.date}" aria-pressed="${x.date===cur}" title="${esc(x.titre||NOMT[t])}" aria-label="${JOURS[dd.getDay()]} ${dd.getDate()} : ${esc(x.titre||NOMT[t])}"><span>${JOURS[dd.getDay()].slice(0,3)}</span><strong>${dd.getDate()}</strong><em>${EMO[t]||'🧗'}</em><i><u style="width:${p}%"></u></i></button>`}).join('');
   const s=D.seance,sec=$('#session');$('#bilan').style.display=s?'':'none';
@@ -528,9 +543,9 @@ document.addEventListener('click',async e=>{
   if(b.id==='fBack'){$('#fiche').hidden=true;$('#dashMain').hidden=false;apercu.box=null;loadApercu();window.scrollTo(0,0);return}
   if(b.dataset.d){cur=b.dataset.d;load();return}
   if(b.id==='today'){cur=D.auj||loc(new Date());load();return}
-  if(b.id==='wkPrev'||b.id==='wkNext'){const x=parse(cur);x.setDate(x.getDate()+(b.id==='wkPrev'?-7:7));const auj=D.auj||loc(new Date());cur=(!D.futurOk&&loc(x)>auj)?auj:loc(x);load();return}
+  if(b.id==='wkPrev'||b.id==='wkNext'){const x=parse(cur);x.setDate(x.getDate()+(b.id==='wkPrev'?-7:7));const auj=D.auj||loc(new Date());cur=(!D.futurOk&&loc(x)>(D.limite||auj))?auj:loc(x);load();return}
   if(b.dataset.k){const c=b.dataset.k,f=!D.fait.includes(c);f?D.fait.push(c):D.fait.splice(D.fait.indexOf(c),1);const x=D.semaine.find(x=>x.date===cur);if(x)x.fait+=f?1:-1;render();
-    LS.set('coach-jour-'+cur,D);const r=await envoyer('cocher',tok,cur,D.seance.code,c,f);if(r.erreur)showErr(r.erreur);else if(!r.enAttente){const s=await api('getJour',tok,cur);if(s&&!s.erreur&&!s.deconnecte){D=s;LS.set('coach-jour-'+cur,s);render()}}return}
+    LS.set('coach-jour-'+cur,D);const r=await envoyer('cocher',tok,cur,D.seance.code,c,f);if(r.erreur)showErr(r.erreur);else if(r.sm&&D){D.sm=r.sm;D.score=r.sm.score;LS.set('coach-jour-'+cur,D);render()}return}
   if(b.dataset.cm){const ed=b.closest('li').querySelector('.cedit');ed.hidden=!ed.hidden;if(!ed.hidden)ed.querySelector('input').focus();return}
   if(b.dataset.cs){saveNote(b.closest('.cedit'),b.dataset.cs);return}
   if(b.dataset.rp){const sp=b.nextElementSibling;sp.hidden=!sp.hidden;if(!sp.hidden)sp.querySelector('input').focus();return}
@@ -598,9 +613,12 @@ $('#cForm').addEventListener('submit',async e=>{e.preventDefault();const t=$('#c
 let BIB=null;
 /* ===== Tes données : score + historique, objectif, profil en cotations (radar) + tableau des tests ===== */
 function profilData(r){const C=r.cotes||[],ix=c=>C.indexOf(c),t=(r.tests||[]).filter(x=>ix(x.cote)>=0||x.resultat);
-  const dates=[...new Set(t.map(x=>x.date))].sort(),q=[...new Set(t.map(x=>x.qualite))];
+  const dates=[...new Set(t.map(x=>x.date))].sort(),cfg=(r.qualites||[]).length>=3?r.qualites:[],q=[...new Set(cfg.concat(t.map(x=>x.qualite)))]; // axes = Réglages « qualites_profil » (+ qualités testées hors liste)
   const at=(d,k)=>t.find(x=>x.date===d&&x.qualite===k),lastOf=(k,before)=>{const l=t.filter(x=>x.qualite===k&&ix(x.cote)>=0&&(!before||x.date<before));return l[l.length-1]};
   return{C,ix,dates,q,at,lastOf}}
+function radarVide(q){const n=q.length;if(n<3)return'';const R=110,c=150,pt=(i,f)=>{const a=-Math.PI/2+2*Math.PI*i/n;return[c+R*f*Math.cos(a),c+R*f*Math.sin(a)]},poly=f=>q.map((_,i)=>pt(i,f).map(x=>x.toFixed(1)).join(',')).join(' ');
+  return `<svg viewBox="-40 0 380 300" class="radar" role="img" aria-label="Profil vide : ${q.length} qualités">${[1,.66,.33].map(f=>`<polygon points="${poly(f)}" fill="none" stroke="currentColor" stroke-opacity=".25"/>`).join('')}${q.map((k,i)=>{const[x,y]=pt(i,1),[lx,ly]=pt(i,1.18);return`<line x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity=".2"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">${esc(k)}</text>`}).join('')}</svg>`}
+function tableVide(q){if(!q.length)return'';return `<table class="tbl"><tr><th>Qualité</th><th>Dernier test</th></tr>${q.map(k=>`<tr><td>${esc(k)}</td><td>—</td></tr>`).join('')}</table>`}
 function radar(r,P){const{C,ix,dates,q,lastOf}=P,n=q.length;if(n<3)return'';
   const last=q.map(k=>lastOf(k)),dl=dates[dates.length-1],prev=q.map(k=>{const l=lastOf(k);return l?lastOf(k,l.date):null}),hasPrev=prev.some(Boolean);
   const all=[...last,...prev].filter(Boolean).map(x=>ix(x.cote)).concat(r.cible?[ix(r.cible)]:[]);
@@ -610,33 +628,41 @@ function radar(r,P){const{C,ix,dates,q,lastOf}=P,n=q.length;if(n<3)return'';
   g+=q.map((k,i)=>{const[x,y]=pt(i,hi);return`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--line)"/>`}).join('');
   if(r.cible)g+=`<polygon points="${poly(q.map(()=>ix(r.cible)))}" fill="none" stroke="#e0703a" stroke-width="2" stroke-dasharray="3 4"/>`;
   if(hasPrev)g+=`<polygon points="${poly(prev.map((x,i)=>x?ix(x.cote):(last[i]?ix(last[i].cote):lo)))}" fill="none" stroke="#5F8F6B" stroke-width="2" stroke-dasharray="6 4"/>`;
-  const lv=last.map(x=>x?ix(x.cote):lo);g+=`<polygon points="${poly(lv)}" fill="rgba(200,240,81,.45)" stroke="#0F2E24" stroke-width="2.5"/>`+lv.map((v,i)=>{const[x,y]=pt(i,v);return`<circle cx="${x}" cy="${y}" r="4" fill="#0F2E24"/>`}).join('');
-  g+=q.map((k,i)=>{const a=-Math.PI/2+2*Math.PI*i/n,x=c+(R+30)*Math.cos(a),y=c+(R+24)*Math.sin(a);return`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">${esc(k)}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="14" font-weight="800" fill="#0F2E24">${last[i]?last[i].cote:'–'}</text>`}).join('');
+  const lv=last.map(x=>x?ix(x.cote):lo);g+=`<polygon points="${poly(lv)}" fill="rgba(200,240,81,.45)" stroke="var(--acc2)" stroke-width="2.5"/>`+lv.map((v,i)=>{const[x,y]=pt(i,v);return`<circle cx="${x}" cy="${y}" r="4" fill="var(--acc2)"/>`}).join('');
+  g+=q.map((k,i)=>{const a=-Math.PI/2+2*Math.PI*i/n,x=c+(R+30)*Math.cos(a),y=c+(R+24)*Math.sin(a);return`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">${esc(k)}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--acc2)">${last[i]?last[i].cote:'–'}</text>`}).join('');
   return`<svg viewBox="-40 -20 380 350" style="width:100%;max-width:400px;display:block;margin:6px auto 0" role="img" aria-label="Profil de grimpeur en cotations">${g}</svg>
-  <p class="hint" style="text-align:center"><span style="color:#0F2E24">■</span> derniers tests${hasPrev?' · <span style="color:#5F8F6B">- -</span> tests d\'avant':''}${r.cible?' · <span style="color:#e0703a">···</span> objectif '+esc(r.cible):''}</p>`}
+  <p class="hint" style="text-align:center"><span style="color:var(--acc2)">■</span> derniers tests${hasPrev?' · <span style="color:#5F8F6B">- -</span> tests d\'avant':''}${r.cible?' · <span style="color:#e0703a">···</span> objectif '+esc(r.cible):''}</p>`}
 function tableTests(r,P){const{ix,dates,q,at}=P;if(!dates.length)return'';const ds=dates.slice(-3);
   return`<div class="scroll"><table class="tbl ttests"><thead><tr><th>Qualité · test</th>${ds.map(d=>`<th>${esc(d.slice(8,10)+'/'+d.slice(5,7))}</th>`).join('')}${r.cible?`<th>Objectif ${esc(r.cible)}</th>`:''}</tr></thead><tbody>`+
   q.map(k=>{const cells=ds.map(d=>at(d,k)),l=[...cells].reverse().find(Boolean),p=cells.length>1?cells[cells.length-2]:null,lc=cells[cells.length-1];
     const fl=lc&&p&&ix(lc.cote)>=0&&ix(p.cote)>=0?(ix(lc.cote)>ix(p.cote)?' <b style="color:#3a7d44">▲</b>':ix(lc.cote)<ix(p.cote)?' <b style="color:#c0392b">▼</b>':' ='):'';
     const gap=r.cible&&l&&ix(l.cote)>=0?ix(l.cote)-ix(r.cible):null;
     return`<tr><td><b>${esc(k)}</b><br><span class="hint">${esc(l?l.test:'')}</span></td>${cells.map((x,i)=>`<td>${x?`${esc(x.resultat)}<br><b>${esc(x.cote||'–')}</b>${i===cells.length-1?fl:''}`:'–'}</td>`).join('')}${r.cible?`<td>${l&&l.repere?esc(l.repere)+'<br>':''}${gap==null?'–':gap>=0?'<b style="color:#3a7d44">✓ atteint</b>':`<b>${-gap} cotation${gap<-1?'s':''} à gagner</b>`}</td>`:''}</tr>`}).join('')+'</tbody></table></div>'}
+function dateCourte(v){v=String(v||'');let m=v.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return m[3]+'/'+m[2]+'/'+m[1];m=v.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{1,2}) (\d{4})/);if(m)return m[2].padStart(2,'0')+'/'+String('JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[1])/3+1).padStart(2,'0')+'/'+m[3];const d=new Date(v);if(!isNaN(d)&&/\d{1,2}:\d\d|GMT|T\d/.test(v))return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();return v.replace(/\s+\d{1,2}:\d\d(:\d\d)?.*$/,'')}
 function profilHTML(r,C){
   const sm=r.sm||{},rouge=sm.score<=sm.rouge,P=profilData(r),o=r.objectif,col=v=>v<=(sm.rouge||80)?'#ff6b5e':'#C8F051';
   let h=`<h2 id="pScore" style="font-size:30px">Score ${esc((sm.mois||'du mois').split(' ')[0])}</h2><div class="scard"><div class="snum" style="color:${rouge?'#c0392b':'#0F2E24'}">${sm.score}<small>/100</small></div><div class="sbar"><u style="width:${sm.score}%;background:${col(sm.score)}"></u></div>
     <p>${sm.passees?`<b>${sm.completes}</b> séance${sm.completes>1?'s':''} complète${sm.completes>1?'s':''} sur <b>${sm.passees}</b> passée${sm.passees>1?'s':''}${sm.manquees?` · ${sm.manquees} ratée${sm.manquees>1?'s':''}`:''}`:'Le mois commence : tout est encore à 100.'}</p>
     <p class="hint">Tout le monde part de 100 le 1er du mois. Chaque jour passé, ce qui n'a pas été fait baisse le score (grimpe ×3, renfo ×2, mobilité et repos ×1). Aujourd'hui ne compte qu'une fois la journée finie.</p></div>`;
   const hs=r.hist||[];if(hs.length)h+=`<h3 style="margin-top:16px">Tous tes mois</h3><div class="hist">`+hs.slice().reverse().map(x=>`<div class="hrow"><span>${esc(x.mois)}${x.enCours?' <i>(en cours)</i>':''}</span><div class="sbar"><u style="width:${x.score}%;background:${col(x.score)}"></u></div><b>${x.score}</b></div>`).join('')+'</div>';
-  h+=`<h2 style="font-size:30px;margin-top:24px">Ton objectif</h2>`+(o?`<div class="scard"><p style="font-size:18px;margin:0"><b>${esc(o.resultat)}</b></p><div class="ogrid">${o.cible?`<div><span>Cotation visée</span><b>${esc(o.cible)}</b></div>`:''}${o.butoir?`<div><span>Pour le</span><b>${esc(/^\d{4}-\d\d-\d\d$/.test(o.butoir)?o.butoir.slice(8,10)+'/'+o.butoir.slice(5,7)+'/'+o.butoir.slice(0,4):o.butoir)}</b></div>`:''}${o.seances?`<div><span>Séances / semaine</span><b>${esc(o.seances)}</b></div>`:''}</div>${o.minimum?`<p><b>Minimum à aller chercher :</b> ${esc(o.minimum)}</p>`:''}${o.mesure?`<p><b>Comment tu sauras que tu progresses :</b> ${esc(o.mesure)}</p>`:''}${o.changement?`<p><b>Ce que tu veux avoir changé dans 4 mois :</b> ${esc(o.changement)}</p>`:''}${o.pourquoi?`<p><b>Pourquoi c'est important pour toi :</b> ${esc(o.pourquoi)}</p>`:''}</div>`:'<p class="hint">Ton objectif apparaîtra ici dès que ton coach l\'aura noté à partir de ton bilan.</p>');
+  h+=`<h2 style="font-size:30px;margin-top:24px">Ton objectif</h2>`+(o?`<div class="scard"><p style="font-size:18px;margin:0"><b>${esc(o.resultat)}</b></p><div class="ochips">${o.cible?`<span>🎯 <b>${esc(o.cible)}</b></span>`:''}${o.butoir?`<span>📅 <b>${esc(dateCourte(o.butoir))}</b></span>`:''}${o.seances?`<span><b>${esc(o.seances)}</b> séances / sem.</span>`:''}</div>${o.changement?`<p class="oq">Ce que tu veux avoir changé dans 4 mois</p><p class="oa">${esc(o.changement)}</p>`:''}${o.pourquoi?`<p class="oq">Pourquoi c'est important pour toi</p><p class="oa">${esc(o.pourquoi)}</p>`:''}</div>`:'<p class="hint">Ton objectif apparaîtra ici dès que ton coach l\'aura noté à partir de ton bilan.</p>');
   const f=r.fiche;if(f){const it=[['Bloc',f.bloc],['Voie',f.voie],['Tes freins',f.freins],['Quand tu t\'entraînes',f.dispo],['Temps max par séance',f.tempsMax],['Ton matériel',f.materiel],['Ton corps',f.corps]].filter(x=>x[1]);
     if(it.length)h+=`<h2 style="font-size:30px;margin-top:24px">Ta fiche</h2><div class="scard"><dl class="fiche">${it.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${f.sources?`<p class="hint">D'après ton ${esc(f.sources)}. Quelque chose a changé ? Dis-le à ton coach.</p>`:''}</div>`}
   h+=`<h2 style="font-size:30px;margin-top:24px">Ton profil de grimpeur</h2>`;
-  if(P.q.length>=3&&P.dates.length)h+=`<p class="hint">Chaque qualité traduite en cotation : « ta force de doigts est celle d'un grimpeur de 6c ». Plus la pointe va loin, plus la qualité est forte.</p>`+radar(r,P)+`<h3 style="margin-top:14px">Résultats des tests</h3>`+tableTests(r,P)+`<p class="hint">Doigts et tirage : cotation calculée sur la grille publiée (% du poids de corps). Les autres qualités : estimation de ton coach à partir du test.</p>`;
-  else h+=`<p class="hint">Ton profil apparaîtra ici après tes premiers tests : une pointe par qualité (doigts, tirage, endurance…), chacune traduite en cotation, avec ton objectif dessiné par-dessus.</p>`;
+  if(!(P.q.length>=3&&P.dates.length))h+=`<p class="hint">Pas encore de test : ton profil se remplira après tes premiers tests, chaque qualité traduite en cotation.</p>`+radarVide(r.qualites||[])+`<h3 style="margin-top:14px">Résultats des tests</h3>`+tableVide(r.qualites||[]);
+  else h+=`<p class="hint">Chaque qualité traduite en cotation : « ta force de doigts est celle d'un grimpeur de 6c ». Plus la pointe va loin, plus la qualité est forte.</p>`+radar(r,P)+`<h3 style="margin-top:14px">Résultats des tests</h3>`+tableTests(r,P)+`<p class="hint">Doigts et tirage : cotation calculée sur la grille publiée (% du poids de corps). Les autres qualités : estimation de ton coach à partir du test.</p>`;
   if(C)[['Tous tes mois','Tous ses mois'],['Ton objectif','Objectif'],['Ta fiche','Fiche'],['Ton profil de grimpeur','Profil de grimpeur'],['Tes freins','Freins'],['Ton matériel','Matériel'],['Ton corps','Corps'],["Quand tu t\'entraînes",'Disponibilités'],["Quand tu t'entraînes",'Disponibilités']].forEach(([a,b])=>{h=h.split(a).join(b)});
   return h}
-async function loadProfil(){const el=$('#prof');el.innerHTML='<p class="hint">Chargement…</p>';const r=await api('getProfil',tok);if(r.deconnecte)return logout();if(r.erreur||r.horsLigne){el.innerHTML='<p class="hint">'+esc(r.erreur||'Pas de réseau.')+'</p>';return}
-  el.innerHTML=profilHTML(r,false);if(window._toScore){window._toScore=0;const x=$('#pScore');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}}
-async function loadBib(){if(!BIB){$('#bList').innerHTML='<p class="hint">Chargement…</p>';const r=await api('getBibliotheque',tok);if(r.deconnecte)return logout();if(r.erreur)return showErr(r.erreur);BIB=r.exos}renderBib()}
+/* Mes données : affichées tout de suite depuis le téléphone ; demandées au serveur seulement si le score a pu changer (coche, bilan, repos) ou une fois par jour (tests, objectifs mis à jour par le coach) */
+function showProfil(r){const el=$('#prof');el.innerHTML=profilHTML(r,false);if(window._toScore){window._toScore=0;const x=$('#pScore');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}}
+async function loadProfil(force){const el=$('#prof'),c=LS.get('coach-profil',null),frais=c&&!c.perime&&c._t&&Date.now()-c._t<86400000&&new Date(c._t).toDateString()===new Date().toDateString();
+  if(c&&c.r)showProfil(c.r);else el.innerHTML=SKEL;
+  if(frais&&!force)return;
+  const r=await api('getProfil',tok);if(!r||r.deconnecte)return logout();
+  if(r.erreur||r.horsLigne){if(!c)el.innerHTML='<p class="hint">'+esc(r.erreur||'Pas de réseau.')+'</p>';return}
+  LS.set('coach-profil',{r,_t:Date.now()});if(view==='data')showProfil(r)}
+async function loadBib(){if(!BIB){const c=LS.get('coach-bib',null);if(c&&c.exos){BIB=c.exos;renderBib();if(Date.now()-c._t<3600000)return}else $('#bList').innerHTML=SKEL;
+  const r=await api('getBibliotheque',tok);if(!r||r.deconnecte)return logout();if(r.erreur||r.horsLigne){if(!BIB)showErr(r.erreur||'Pas de réseau.');return}BIB=r.exos;LS.set('coach-bib',{exos:r.exos,_t:Date.now()})}renderBib()}
 function renderBib(){const q=$('#bQ').value.trim().toLowerCase(),l=BIB.filter(e=>!q||(e.nom+' '+e.cat+' '+e.consignes.join(' ')).toLowerCase().includes(q));
   const cats=[...new Set(l.map(e=>e.cat))];
   $('#bList').innerHTML=l.length?cats.map(c=>`<h3 style="font-size:20px;margin-top:18px">${esc(c)}</h3><ul class="tasks">`+l.filter(e=>e.cat===c).map(e=>`<li class="task"><div class="trow"><div class="tx" style="padding-left:6px"><div class="tt">${esc(e.nom)}${e.drive||e.video?' <span class="chip">vidéo</span>':''}</div><div class="ts">${esc(e.dose)}</div></div></div>${fiche(e)}</li>`).join('')+'</ul>').join(''):'<p class="hint">Aucun exercice trouvé.</p>'}
@@ -647,7 +673,7 @@ const apercu={email:null,lundi:null};
 async function loadApercu(){
   const box=apercu.box||$('#apercu');if(!dash||!dash.coaches.length){box.innerHTML='';return}
   if(!apercu.lundi){const x=new Date();x.setDate(x.getDate()-(x.getDay()+6)%7+7);apercu.lundi=loc(x)} // par défaut : la semaine prochaine
-  box.innerHTML='<h2 style="font-size:28px;margin-top:24px">Planning d\'un coaché</h2><p class="hint">Chargement…</p>';
+  box.innerHTML='<h2 style="font-size:28px;margin-top:24px">Planning d\'un coaché</h2>'+SKEL;
   const r=await api('getApercu',tok,apercu.email,apercu.lundi);if(!r||r.erreur){box.innerHTML='<p class="note">'+esc((r&&r.erreur)||'Aperçu indisponible')+'</p>';return}
   const L=parse(r.lundi),D7=new Date(L);D7.setDate(D7.getDate()+6),auj=loc(new Date());
   const lunAuj=(()=>{const x=new Date();x.setDate(x.getDate()-(x.getDay()+6)%7);return loc(x)})(),futur=r.lundi>lunAuj;
@@ -670,7 +696,7 @@ function dlrRow(k){const z=(D.douleurs||{})[k.code]||'',zs=z?z.split(',').map(x=
 /* ===== fiche coaché (coach, lecture seule) : tout pour décider quoi changer dans l'Excel ===== */
 async function loadFiche(email){
   const F=$('#fiche');$('#dashMain').hidden=true;F.hidden=false;window.scrollTo(0,0);
-  F.innerHTML='<button class="lk" id="fBack">← Tous les coachés</button><p class="hint">Chargement de la fiche…</p>';
+  F.innerHTML='<button class="lk" id="fBack">← Tous les coachés</button>'+SKEL;
   const r=await api('getProfil',tok,email);if(!r||r.deconnecte)return logout();
   if(r.erreur||r.horsLigne){F.innerHTML='<button class="lk" id="fBack">← Tous les coachés</button><p class="note">'+esc(r.erreur||'Pas de réseau.')+'</p>';return}
   const c=(dash&&dash.coaches||[]).find(x=>x.email===email)||{},su=r.suivi||[],pass=su.filter(x=>!x.futur);
@@ -704,7 +730,9 @@ async function loadDash(fromCache){
   const cm=r.commentaires||[];
   $('#comms').innerHTML=`<h2 style="font-size:28px;margin-top:24px">Derniers commentaires</h2>`+(cm.length?`<ul class="tasks">`+cm.map(c=>`<li class="task"><div class="trow"><div class="tx" style="padding-left:6px"><div class="ts">${esc(c.qui)} · ${esc(c.date)} · ${esc(c.seance)} · ${esc(c.quoi)}</div><div style="white-space:pre-wrap">${esc(c.texte)}</div></div></div></li>`).join('')+'</ul>':'<p class="hint">Aucun commentaire pour l\'instant.</p>');
   const rc=v=>v>=9?'#7a1c14':v>=7?'#0F2E24':'#5F8F6B',rs=r.rpes||[];$('#comms').insertAdjacentHTML('beforeend',rs.length?`<h2 style="font-size:28px;margin-top:24px">RPE des 14 derniers jours</h2><p class="hint">Par coaché et par séance. Foncé = dur (7-8), rouge = très dur (9-10).</p>`+rs.map(g=>`<div style="margin-bottom:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)"><div class="ts"><b>${esc(g.qui)}</b> · ${esc(g.date)} · ${esc(g.seance||'')}${g.global!=null?` · séance <b>${g.global}/10</b>`:''}${g.doigts!==''&&g.doigts!=null?` · doigts ${esc(g.doigts)}/10`:''}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${(g.items||[]).map(i=>`<span class="chip rchip" style="background:${rc(i.rpe)};color:#fff">${esc(i.nom)} <b>${i.rpe}</b></span>`).join('')}</div></div>`).join(''):'');const xs=r.exos||[];$('#comms').insertAdjacentHTML('beforeend',xs.length?`<h2 style="font-size:28px;margin-top:24px">Exercices (28 derniers jours)</h2><p class="hint">Tous les coachés. En haut : douleurs, puis les exercices les plus sautés. Écart = RPE ressenti moins effort visé (+ = plus dur que prévu).</p><div class="scroll"><table class="tbl"><thead><tr><th>Exercice</th><th class="n">Faits</th><th class="n">RPE moy.</th><th class="n">Écart</th><th class="n">Douleurs</th><th class="n">Comm.</th></tr></thead><tbody>`+xs.map(x=>`<tr${x.douleurs>=2||(x.ecart!=null&&Math.abs(x.ecart)>=3)?' class="warn"':''}><td>${esc(x.nom)}</td><td class="n">${x.prevus!=null?x.fait+'/'+x.prevus+(x.taux!=null?' <small>('+x.taux+' %)</small>':''):x.fait}</td><td class="n">${x.rpe==null?'–':x.rpe+' <small>('+x.n+')</small>'}</td><td class="n">${x.ecart==null?'–':(x.ecart>0?'+':'')+x.ecart}</td><td class="n">${x.douleurs||''}</td><td class="n">${x.notes||''}</td></tr>`).join('')+'</tbody></table></div>':'');
-  $('#dashFoot').textContent='Mis à jour : '+r.maj+'. Clique sur un prénom pour ouvrir ses messages.';
+  $('#dashFoot').innerHTML=esc('Mis à jour : '+r.maj+'. Clique sur un prénom pour ouvrir sa fiche.')
+    +(r.version&&r.version!==VERSION_PAGE?'<br><b style="color:#E67E22">⚠️ La page ('+esc(VERSION_PAGE)+') et le serveur ('+esc(r.version)+') ne sont pas à la même version : refais le collage qui manque (GitHub ou Apps Script).</b>':'')
+    +(r.nbErreursTech?'<br><span style="opacity:.7">⚙️ '+r.nbErreursTech+' erreur'+(r.nbErreursTech>1?'s':'')+' technique'+(r.nbErreursTech>1?'s':'')+' cette semaine (onglet Erreurs des Données).</span>':'');
   apercu.email=apercu.email||(r.coaches.find(c=>c.statut==='actif')||r.coaches[0]||{}).email;loadApercu();
   const bars=(t,a)=>{if(!a||!a.length)return'';const mx=Math.max(...a.map(x=>x[1]));return `<h3 style="font-size:20px;margin-top:18px">${t}</h3>`+a.map(x=>`<div class="brow"><span>${esc(x[0])}</span><div class="bar"><u style="width:${Math.round(100*x[1]/mx)}%"></u></div><b>${x[1]}</b></div>`).join('')};
   $('#recru').innerHTML=g?`<h2 style="font-size:28px;margin-top:24px">Bilans et recrutement</h2><div class="kpis">`+[[g.j7,'bilans grimpeur cette semaine'],[g.j30,'sur 30 jours ('+g.total+' au total)'],[g.conversion+' %','bilan → coaché ('+g.convertis+' sur '+g.personnes+')',g.conversion],[g.demarrage?g.demarrage.total:'–','formulaires démarrage remplis']].map(x=>`<div class="kpi"><b>${esc(x[0])}</b><span>${esc(x[1])}</span>${x[2]!=null?`<div class="bar"><u style="width:${x[2]}%"></u></div>`:''}</div>`).join('')+'</div>'
