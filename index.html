@@ -234,8 +234,8 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
 <main class="wrap">
 <div class="view" id="vSeance">
   <div class="other" id="other" hidden></div>
+  <section class="sec calb" id="hBan" hidden></section>
   <section class="sec calb" id="dspBan" hidden></section>
-  <section class="sec calb" id="calBox" hidden></section>
   <section class="sec" id="repBan" hidden></section>
   <section class="sec" id="lendemain" hidden></section>
   <section class="sec" id="retourBox" hidden></section>
@@ -283,6 +283,7 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
 </div>
 <div class="view" id="vData" hidden>
   <section class="sec">
+    <section id="calBox" hidden></section>
     <div id="prof"></div>
     <details class="droits"><summary>Tes droits sur tes données</summary>
     <ul>
@@ -453,7 +454,7 @@ const DEMO=(()=>{
   return DEMO_API;
 })();
 const OFF={erreur:'Pas de réseau. Réessaie quand tu captes.',horsLigne:true};
-const VERSION_PAGE='2026-12-28h'; // à changer en même temps que VERSION_ dans Code.gs
+const VERSION_PAGE='2026-12-28i'; // à changer en même temps que VERSION_ dans Code.gs
 const SKEL='<div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk sk2"></div><div class="sk sk2"></div><div class="sk sk2"></div>';
 const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
   :IS_GAS?new Promise(res=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>res(String(e&&e.message||e).match(/network|réseau|NetworkError/i)?OFF:{erreur:'Erreur serveur : '+(e&&e.message||e)}))[fn](...a))
@@ -561,42 +562,49 @@ function renderDspBan(){const b=$('#dspBan');if(!b)return;const q=String((D&&D.d
   b.hidden=!(l&&lim&&!D.coach&&!calQuestion&&D.date===loc(new Date())&&maintenant()<lim);if(b.hidden){b.innerHTML='';return}
   b.innerHTML=`<div class="calc calline"><span>🗓️ Tes dispos du ${esc(semTxt(l))} ?</span><button class="dbtn" id="dspGo">Répondre</button></div>`;
   $('#dspGo').onclick=()=>{DSP_EDIT=true;window._toDsp=1;go('data');if(PROF)showProfil(PROF)}}
-function renderCal(){calQuestion=false;renderCal0();renderDspBan()}
-function renderCal0(){const el=$('#calBox');if(!el)return;const auj=loc(new Date()),base=API_URL||D.exec||(IS_DEMO?'#demo':''),Hs=D.heures||{};
-  const lunJ=j=>{const x=parse(j);x.setDate(x.getDate()-(x.getDay()+6)%7);return loc(x)},lunAuj=lunJ(auj),lun=Hs.semaine||lunJ(D.date);
-  const fut=(D.semaine||[]).filter(x=>x.code&&x.date>=auj);
-  // dimanche soir : la semaine suivante est ouverte, on propose d'y choisir ses heures
-  const suiv=(()=>{const n=parse(lunAuj);n.setDate(n.getDate()+7);return loc(n)})(),ouverte=parse(auj).getDay()===0&&(D.futurOk||(D.limite||'')>=suiv);
-  if(D.coach||!base){el.hidden=true;return}
-  if(ouverte&&lun===lunAuj&&!Hs.suivanteChoisie){el.hidden=false;
-    el.innerHTML=`<div class="calc calline"><span>📅 Ta semaine prochaine est prête. À quelle heure tu prévois de t'entraîner ?</span><button class="dbtn" id="calNext">Choisir</button></div>`;
-    $('#calNext').onclick=()=>{cur=suiv;load()};return}
+/* Règle : une demande à remplir n'apparaît sur Séance que sous forme d'une petite ligne, qui disparaît dès qu'on l'a touchée ou remplie ; on change ensuite dans Tes données.
+   Heures : ligne jusqu'au mardi soir, retirée pour la semaine au premier toucher. Une seule ligne à la fois : les heures d'abord, puis les dispos. */
+function renderHBan(){const b=$('#hBan');if(!b)return false;const R=jourRef(),auj=loc(new Date());let ok=false,lun='';
+  if(R&&D&&!D.coach&&D.date===auj){const Hs=R.heures||{};lun=Hs.semaine||R.semaine[0].date;ok=auj<=plusJ(lun,1)&&!Hs.choisies&&!LS.get('coach-hban-'+lun,0)&&(R.semaine||[]).some(x=>x.code&&x.date>=auj)}
+  b.hidden=!ok;if(!ok){b.innerHTML='';return false}
+  b.innerHTML=`<div class="calc calline"><span>📅 Tes heures du ${esc(semTxt(lun))} ?</span><button class="dbtn" id="hGo">Choisir</button></div>`;
+  $('#hGo').onclick=()=>{LS.set('coach-hban-'+lun,1);calEdit=true;b.hidden=true;calQuestion=false;renderDspBan();go('data');if(PROF)showProfil(PROF);scrollTo(0,0)};return true}
+function renderCal(){calQuestion=renderHBan();renderCal0();renderDspBan()}
+/* Heures de la semaine (Tes données seulement) : à choisir ou changer jusqu'au mardi soir, puis verrouillées.
+   L'ajout à l'agenda reste possible toute la semaine. Le dimanche soir, quand la semaine suivante est ouverte, c'est elle qui est proposée. */
+function jourRef(){const auj=loc(new Date()),x=parse(auj);x.setDate(x.getDate()-(x.getDay()+6)%7);const l=loc(x),ouverte=x&&parse(auj).getDay()===0&&D&&!D.coach&&(D.futurOk||(D.limite||'')>=plusJ(l,7)),ref=ouverte?plusJ(l,7):l;
+  const lun0=o=>o&&!o.coach&&o.semaine&&o.semaine[0]?o.semaine[0].date:'';if(lun0(D)===ref)return D;
+  for(let i=0;i<7;i++){const o=LS.get('coach-jour-'+plusJ(ref,i),null);if(lun0(o)===ref)return o}return null}
+function renderCal0(){const el=$('#calBox');if(!el)return;const R=jourRef(),auj=loc(new Date()),base=API_URL||(R&&R.exec)||(D&&D.exec)||(IS_DEMO?'#demo':'');
+  if(!R||!base){el.hidden=true;return}
+  const Hs=R.heures||{},lun=Hs.semaine||R.semaine[0].date,modif=auj<=plusJ(lun,1);
+  const fut=(R.semaine||[]).filter(x=>x.code&&x.date>=auj);
   if(!fut.length){el.hidden=true;return}
   const ch=Hs.choisies,deja=LS.get('coach-cal',{}),k=x=>x.date+'|'+x.code,wd=x=>parse(x.date).getDay(),hr=x=>(ch&&ch[x.date])||(Hs.dispo||{})[x.date]||(Hs.avant||{})[wd(x)]||'18:00';
   const NOMT={grimpe:'Grimpe',renfo:'Renfo',mobilite:'Mobilité'},tit=x=>x.titre||NOMT[x.type]||'Séance',app=IS_GAS?'':location.origin+location.pathname,z=n=>String(n).padStart(2,'0');
-  const jr=x=>{const d=parse(x.date);return JOURS[d.getDay()].slice(0,3).toLowerCase()+' '+d.getDate()},reste=fut.filter(x=>!deja[k(x)]),non=LS.get('coach-cal-non-'+lun,0);
+  const jr=x=>{const d=parse(x.date);return JOURS[d.getDay()].slice(0,3).toLowerCase()+' '+d.getDate()},reste=fut.filter(x=>!deja[k(x)]);
   const ics=(l,h)=>base+'?ics=1&ev='+encodeURIComponent(JSON.stringify(l.map(x=>[x.date,h(x),+x.duree||60,tit(x)])))+(app?'&l='+encodeURIComponent(app):'');
-  const gg=(x,h)=>{const a=parse(x.date),[hh,mm]=h(x).split(':').map(Number);a.setHours(hh,mm,0,0);const b=new Date(a.getTime()+(+x.duree||60)*6e4),f=t=>t.getFullYear()+z(t.getMonth()+1)+z(t.getDate())+'T'+z(t.getHours())+z(t.getMinutes())+'00';
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Escalade · '+tit(x))+'&dates='+f(a)+'/'+f(b)+(app?'&details='+encodeURIComponent('Ta séance est dans Carnet de grimpe : '+app):'')};
   const marquer=l=>{const d=LS.get('coach-cal',{});l.forEach(x=>d[k(x)]=1);const vieux=loc(new Date(Date.now()-30*864e5));Object.keys(d).forEach(x=>{if(x.slice(0,10)<vieux)delete d[x]});LS.set('coach-cal',d)};
-  const sauver=n=>{Hs.choisies=n;D.heures=Hs;(D.semaine||[]).forEach(x=>{const c=LS.get('coach-jour-'+x.date,null);if(c&&c.heures){c.heures.choisies=n;LS.set('coach-jour-'+x.date,c)}});LS.set('coach-jour-'+cur,D);envoyer('planifierHeures',tok,lun,n)};
+  const sauver=n=>{Hs.choisies=n;R.heures=Hs;(R.semaine||[]).forEach(x=>{const c=LS.get('coach-jour-'+x.date,null);if(c&&c.heures){c.heures.choisies=n;LS.set('coach-jour-'+x.date,c)}});
+    if(D&&D!==R&&D.heures&&D.semaine&&D.semaine[0]&&D.semaine[0].date===lun)D.heures.choisies=n;
+    envoyer('planifierHeures',tok,lun,n).then(r=>{if(r&&r.erreur)showErr(r.erreur)},()=>{})};
+  const titre=`Tes heures du ${esc(semTxt(lun))}`;
   el.hidden=false;
-  if(!ch||calEdit){calQuestion=true;const lu=()=>{const n=Object.assign({},ch||{});el.querySelectorAll('input[data-d]').forEach(i=>{if(/^\d{1,2}:\d{2}$/.test(i.value))n[i.dataset.d]=i.value});return n};
-    const ajout=reste.length?reste:[];
-    el.innerHTML=`<div class="calc"><b>📅 À quelle heure tu prévois de t'entraîner ${lun===lunAuj?'cette semaine':'la semaine prochaine'} ?</b> <span class="hint">(${esc(semTxt(lun))})</span><p class="hint" style="margin:2px 0 6px">${ch?'Change une heure si ton planning a bougé.':(Object.keys(Hs.avant||{}).length?'Proposé d\'après ta semaine dernière : change ce qui ne va pas.':'Ton coach voit tes heures. Tu peux les changer pendant la semaine.')}</p>
+  if(calEdit&&modif){const lu=()=>{const n=Object.assign({},ch||{});el.querySelectorAll('input[data-d]').forEach(i=>{if(/^\d{1,2}:\d{2}$/.test(i.value))n[i.dataset.d]=i.value});return n};
+    const ajout=reste;
+    el.innerHTML=`<div class="scard" style="margin-bottom:14px"><p style="margin:0"><b>📅 ${titre}</b></p><p class="hint" style="margin:2px 0 6px">À quelle heure tu prévois de t'entraîner ? ${ch?'':Object.keys(Hs.avant||{}).length||Object.keys(Hs.dispo||{}).length?'Proposé d\'après tes réponses : change ce qui ne va pas. ':''}Tu peux les changer jusqu'à mardi soir.</p>
       ${fut.map(x=>`<label class="calr"><span>${esc(jr(x))} · ${esc(tit(x))}${deja[k(x)]?' <small class="hint">(déjà dans ton agenda : déplace-la là-bas aussi)</small>':''}</span><input type="time" step="900" data-d="${x.date}" value="${esc(hr(x))}"></label>`).join('')}
-      <div class="drow" style="padding:8px 0 2px;gap:10px;align-items:center;flex-wrap:wrap">${ajout.length?`<a class="dbtn" id="calGo" href="#" target="_blank" rel="noopener">Valider et ajouter à mon agenda</a><button class="lk" id="calOk">Valider sans agenda</button>`:`<button class="dbtn" id="calOk">Valider</button>`}${ch?'<button class="lk" id="calNo">Annuler</button>':''}</div>${ajout.length?'<p class="hint" style="margin-top:6px">En validant, ton téléphone te propose d\'ajouter tes séances à ton agenda : touche « Ajouter » (iPhone : « Tout ajouter »). Si tu changes une heure ensuite, déplace-la aussi dans ton agenda.</p>':''}</div>`;
+      <div class="drow" style="padding:8px 0 2px;gap:10px;align-items:center;flex-wrap:wrap">${ajout.length?`<a class="dbtn" id="calGo" href="#" target="_blank" rel="noopener">Valider et ajouter à mon agenda</a><button class="lk" id="calOk">Valider sans agenda</button>`:`<button class="dbtn" id="calOk">Valider</button>`}<button class="lk" id="calNo">Annuler</button></div>${ajout.length?'<p class="hint" style="margin-top:6px">En validant, ton téléphone te propose d\'ajouter tes séances à ton agenda : touche « Ajouter » (iPhone : « Tout ajouter »). Si tu changes une heure ensuite, déplace-la aussi dans ton agenda.</p>':''}</div>`;
     const maj=()=>{const g=$('#calGo');if(g){const n=lu();g.href=ics(ajout,x=>n[x.date]||hr(x))}};maj();el.querySelectorAll('input[data-d]').forEach(i=>i.addEventListener('input',maj));
     if($('#calGo'))$('#calGo').addEventListener('click',()=>{maj();const n=lu();marquer(ajout);calEdit=false;sauver(n);setTimeout(renderCal,600)});
-    $('#calOk').onclick=()=>{const n=lu();if(ajout.length)LS.set('coach-cal-non-'+lun,1);calEdit=false;sauver(n);renderCal()};
-    if($('#calNo'))$('#calNo').onclick=()=>{calEdit=false;renderCal()};
+    $('#calOk').onclick=()=>{const n=lu();calEdit=false;sauver(n);renderCal()};
+    $('#calNo').onclick=()=>{calEdit=false;renderCal()};
     return}
-  // heures choisies : une ligne discrète, avec le bouton agenda s'il reste des séances à ajouter
-  const ici=fut.find(x=>x.date===cur);
-  el.innerHTML=`<div class="calc calline"><span>📅 ${fut.map(x=>esc(jr(x))+' '+esc(hr(x))).join(' · ')}</span>${reste.length&&!non?`<a class="dbtn" id="calAdd" href="${esc(ics(reste,hr))}" target="_blank" rel="noopener">Ajouter à mon agenda</a>`:(reste.length&&ici&&!deja[k(ici)]?`<a class="lk" id="calG" href="${esc(gg(ici,hr))}" target="_blank" rel="noopener">Google Agenda</a>`:'')}<button class="lk" id="calEd">changer</button></div>`;
+  // une ligne courte : pas encore choisies (jusqu'à mardi) → « Choisir » ; sinon les heures + l'agenda (toute la semaine) + « Changer » jusqu'à mardi
+  if(!ch&&modif){el.innerHTML=`<div class="scard dmini" style="margin-bottom:14px"><div>📅 <b>${titre}</b> : à choisir avant mardi soir</div><button class="dbtn" id="calEd">Choisir</button></div>`;$('#calEd').onclick=()=>{calEdit=true;renderCal()};return}
+  el.innerHTML=`<div class="scard dmini" style="margin-bottom:14px"><div>📅 <b>${titre}</b> : ${fut.map(x=>esc(jr(x))+' '+esc(hr(x))).join(' · ')}${ch?'':' <span class="hint">(proposées)</span>'}</div><div class="drow" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">${reste.length?`<a class="lk" id="calAdd" href="${esc(ics(reste,hr))}" target="_blank" rel="noopener">Ajouter à mon agenda</a>`:''}${modif?'<button class="lk" id="calEd">Changer</button>':''}</div></div>`;
   if($('#calAdd'))$('#calAdd').addEventListener('click',()=>{marquer(reste);setTimeout(renderCal,600)});
-  if($('#calG'))$('#calG').addEventListener('click',()=>{marquer([ici]);setTimeout(renderCal,600)});
-  $('#calEd').onclick=()=>{calEdit=true;renderCal()};
+  if($('#calEd'))$('#calEd').onclick=()=>{calEdit=true;renderCal()};
 }
 function render(){
   const d=parse(D.date);cur=D.date;
@@ -827,7 +835,7 @@ $('#prof').addEventListener('click',async e=>{const b=e.target.closest('button')
     ds.jours=J;ds.le=loc(new Date());(ds.semaines||[]).forEach(x=>{if(S[x.lundi])Object.assign(x,S[x.lundi])});
     LS.set('coach-profil',Object.assign({},PROF,{_t:Date.now()}));if(D){D.dispoDemande='';LS.set('coach-jour-'+D.date,D);renderDspBan()}
     DSP_EDIT=false;ds.envoye=r.enAttente?'Enregistré : part dès que tu as du réseau.':'Envoyé à ton coach ✓';showProfil(PROF);delete ds.envoye;const c=$('#dspCard');c&&c.scrollIntoView({block:'center'})}});
-function showProfil(r){PROF=r;const el=$('#prof');el.innerHTML=profilHTML(r,false);if(window._toDsp){window._toDsp=0;const x=$('#dspCard');x&&x.scrollIntoView({block:'start'})}else if(window._toScore){window._toScore=0;const x=$('#pScore');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}}
+function showProfil(r){PROF=r;const el=$('#prof');el.innerHTML=profilHTML(r,false);try{renderCal0()}catch(e){}if(window._toDsp){window._toDsp=0;const x=$('#dspCard');x&&x.scrollIntoView({block:'start'})}else if(window._toScore){window._toScore=0;const x=$('#pScore');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}}
 async function loadProfil(force){const el=$('#prof'),c=LS.get('coach-profil',null),frais=c&&!c.perime&&c._t&&Date.now()-c._t<86400000&&new Date(c._t).toDateString()===new Date().toDateString();
   if(c&&c.r)showProfil(c.r);else el.innerHTML=SKEL;
   if(frais&&!force)return;
