@@ -13,7 +13,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Carnet de grimpe">
 <meta name="application-name" content="Carnet de grimpe">
-<script>window.CONFIG=window.CONFIG||{}</script>
+<script>window.CONFIG=window.CONFIG||{};
+/* Écrit en vieux JavaScript exprès : si le navigateur est trop ancien pour l'appli, on le dit au lieu d'afficher une page vide */
+document.addEventListener('DOMContentLoaded',function(){if(window.__appOk)return;var d=document.createElement('div');
+d.setAttribute('style','position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#0b211a;color:#EEEBE4;font:17px/1.5 sans-serif;padding:28px;overflow:auto');
+d.innerHTML='<h2 style="font-size:24px;margin:0 0 12px">Ton navigateur est trop ancien pour l\'appli</h2><p>1. Ouvre ce lien dans <b>Chrome</b> (Android) ou <b>Safari</b> (iPhone), pas dans WhatsApp ni Instagram.</p><p>2. Si ça ne marche toujours pas, mets à jour ton téléphone ou ton navigateur.</p><p>3. Sinon, connecte-toi depuis un ordinateur.</p><p style="word-break:break-all;background:#12362b;padding:10px;border-radius:8px" id="__lien"></p><p>Écris à ton coach si tu bloques : il t\'aidera.</p>';
+document.body.appendChild(d);document.getElementById('__lien').appendChild(document.createTextNode(location.href))});</script>
 <script src="config.js" onerror="void 0"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -25,6 +30,8 @@
    LAYOUT: une colonne mobile, bandeau du jour, séance, bilan, chrono collé en bas */
 :root{color-scheme:light dark;--bg:light-dark(#EEEBE4,#0b211a);--ink:light-dark(#1E2421,#EEEBE4);--mut:light-dark(#5b6b64,#9aa8a2);--line:light-dark(#d6d2c7,#24443a);--card:light-dark(#f7f5f0,#12362b);--acc:#0F2E24;--lic:#C8F051;--acc2:light-dark(#3f6e4b,#C8F051);--ok:#5F8F6B}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* anciens téléphones (sans light-dark()) : mêmes couleurs, choisies par le thème du téléphone */
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#EEEBE4;--ink:#1E2421;--mut:#5b6b64;--line:#d6d2c7;--card:#f7f5f0;--acc2:#3f6e4b}@media(prefers-color-scheme:dark){:root{--bg:#0b211a;--ink:#EEEBE4;--mut:#9aa8a2;--line:#24443a;--card:#12362b;--acc2:#C8F051}}:root[data-theme=light]{--bg:#EEEBE4;--ink:#1E2421;--mut:#5b6b64;--line:#d6d2c7;--card:#f7f5f0;--acc2:#3f6e4b}:root[data-theme=dark]{--bg:#0b211a;--ink:#EEEBE4;--mut:#9aa8a2;--line:#24443a;--card:#12362b;--acc2:#C8F051}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
 h1,h2,h3,.big{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;line-height:1.05;margin:0;text-transform:uppercase}
@@ -111,11 +118,14 @@ body.kb .tm{display:none}
 #login .box{width:100%;max-width:400px}
 #login h1{font-size:44px}#login h1 em{font-style:normal;color:#C8F051}
 #login p{margin:8px 0 0;font-size:15px;opacity:.9}
+#login .part{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:14px;opacity:.9;justify-content:flex-start;text-align:left}#login .part input{width:22px;height:22px;margin:0;flex:0 0 22px;padding:0}
 #login input{width:100%;margin-top:18px;font:18px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #5F8F6B;background:#12362b;color:#EEEBE4}
 #login button{margin-top:12px;width:100%;min-height:52px;border:0;border-radius:14px;background:#C8F051;color:#0F2E24;font:800 22px "Barlow Condensed",sans-serif;text-transform:uppercase}
 .lk2{background:none!important;color:#C8F051!important;font:600 15px Inter,sans-serif!important;text-transform:none!important;text-decoration:underline;min-height:44px!important}
 #login input[hidden],#login form[hidden]{display:none}
 #lMsg{min-height:44px;margin-top:12px;font-size:14px}
+.dnote{gap:4px;flex-wrap:wrap;align-items:center}.dnote button{min-width:34px;padding:6px 0;border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:8px}.dnote button[aria-pressed=true]{border-color:#ff6b5e;color:#ff6b5e;font-weight:700}
+.chipb{border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:99px;padding:6px 12px;font-size:13px}.chipb[aria-pressed=true]{border-color:var(--acc2);color:var(--acc2);font-weight:700}.dsp{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.dspr{display:flex;gap:6px;align-items:center}.dday{flex:0 0 74px;border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:10px;padding:8px 6px;font-weight:600}.dday[aria-pressed=true]{border-color:var(--acc2);color:var(--acc2)}.dspr input{width:auto;min-width:0;flex:1}.dspr input:disabled{opacity:.35}.dspw{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 0;font-size:14px}.dspw span{flex:0 0 110px}.dspw select{width:auto}.dspw input{flex:1 1 140px;width:auto}
 .part{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.85;margin-top:10px}.part input{width:auto;margin:0}.calb{padding:10px 16px 0}.calc{border:1px solid var(--acc2);border-radius:14px;padding:10px 12px}.calline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}.calline span{flex:1 1 140px}.calline .dbtn{text-decoration:none}.calr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;font-size:14px}.calr input{width:auto}
 .lk{background:none;border:0;color:var(--acc2);text-decoration:underline;padding:0;font-size:12px;min-height:auto}
 .tabs{display:flex;gap:6px;margin-top:12px}
@@ -176,6 +186,7 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
 <body>
 <div id="login"><div class="box">
   <h1>Ton espace <em>coaching</em></h1>
+  <p class="note" id="inApp" hidden>Tu as ouvert le lien depuis WhatsApp ou Instagram. Pour rester connecté·e et installer l'icône, ouvre-le plutôt dans Safari (iPhone) ou Chrome (Android) : menu ⋮ ou « Partager », puis « Ouvrir dans le navigateur ».</p>
   <form id="fMdp">
     <p>Connecte-toi avec ton email et ton mot de passe.</p>
     <input type="email" id="lMail" autocomplete="username" placeholder="ton@email.fr" required>
@@ -223,6 +234,7 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
 <main class="wrap">
 <div class="view" id="vSeance">
   <div class="other" id="other" hidden></div>
+  <section class="sec calb" id="dspBan" hidden></section>
   <section class="sec calb" id="calBox" hidden></section>
   <section class="sec" id="repBan" hidden></section>
   <section class="sec" id="lendemain" hidden></section>
@@ -289,6 +301,7 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
     <div id="dashMain">
     <div class="kpis" id="kpis"></div>
     <ul class="alerts" id="alerts"></ul>
+    <div id="dispoG"></div>
     <div class="scroll"><table class="tbl" id="tbl"></table></div>
     <div id="comms"></div>
     <div id="apercu"></div>
@@ -321,6 +334,8 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
 </div></div>
 
 <script>
+window.__appOk=1;
+try{if(/WhatsApp|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent))document.addEventListener('DOMContentLoaded',()=>{const n=document.getElementById('inApp');if(n)n.hidden=false})}catch(e){}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -412,9 +427,8 @@ const DEMO=(()=>{
     getTableauDeBord:()=>{const b=Object.values(st.bil);const lea={prenom:'Léa',email:'lea@exemple.fr',statut:'actif',score:sm().score,dernier:Object.keys(st.bil).sort().pop()||'',joursSansBilan:Object.keys(st.bil).length?0:3,bilans7:b.length,prevus7:5,rpe7:b.length?Math.round(10*b.reduce((a,x)=>a+x.rpe,0)/b.length)/10:null,douleurMax7:b.reduce((a,x)=>Math.max(a,x.douleur||0),0),nonLus:nl('coach')};
       const autres=[{prenom:'Tom',email:'tom@exemple.fr',statut:'actif',score:92,dernier:add(AUJ,-2),joursSansBilan:1,bilans7:3,prevus7:3,rpe7:6.3,douleurMax7:2,nonLus:0},{prenom:'Inès',email:'ines@exemple.fr',statut:'actif',score:64,dernier:add(AUJ,-5),joursSansBilan:4,bilans7:2,prevus7:4,rpe7:7.5,douleurMax7:5,nonLus:1},{prenom:'Hugo',email:'hugo@exemple.fr',statut:'actif',score:31,dernier:'2026-12-30',joursSansBilan:11,bilans7:0,prevus7:3,rpe7:null,douleurMax7:0,nonLus:0},{prenom:'Sarah',email:'sarah@exemple.fr',statut:'pause',score:null,dernier:'2026-12-20',joursSansBilan:21,bilans7:0,prevus7:0,rpe7:null,douleurMax7:0,nonLus:0}];
       const c=[lea,...autres],a=c.filter(x=>x.statut==='actif'),al=[];
-      a.forEach(x=>{if(x.joursSansBilan>=10)al.push(x.prenom+' : pas de bilan depuis '+x.joursSansBilan+' jours');if(x.douleurMax7>=5)al.push(x.prenom+' : douleur doigts '+x.douleurMax7+'/10 cette semaine');});
-      al.push('Formulaire démarrage pas rempli : Hugo');al.push('Prospect chaud : Camille R. (bilan du 2027-01-07, veut être contacté, commencer : dès que possible)');
-      const ex=Object.fromEntries(Object.keys(X).map(k=>[k,X[k][0]])),cm=[...Object.entries(st.notes||{}).filter(x=>x[1]).map(([k,v])=>({qui:'Léa',date:k.split('|')[0],seance:plan(k.split('|')[0]),quoi:ex[k.split('|')[1]]||'',texte:v})),
+      a.forEach(x=>{if(x.douleurMax7>=6)al.push(x.prenom+' : douleur doigts '+x.douleurMax7+'/10 cette semaine (bilan)');});al.push('2 bilans « À contacter » (Suivi prospects) : Camille, Yanis');
+      const ex=Object.keys(X).reduce((o,k)=>(o[k]=X[k][0],o),{}),cm=[...Object.entries(st.notes||{}).filter(x=>x[1]).map(([k,v])=>({qui:'Léa',date:k.split('|')[0],seance:plan(k.split('|')[0]),quoi:ex[k.split('|')[1]]||'',texte:v})),
         ...Object.entries(st.bil).filter(x=>x[1].commentaire).map(([d,b])=>({qui:'Léa',date:d,seance:plan(d),quoi:'Bilan · RPE '+b.rpe,texte:b.commentaire})),
         {qui:'Inès',date:add(AUJ,-5),seance:'G2',quoi:'Bilan · RPE 8 · doigts 5/10',texte:'Réglette du 3e bloc : petite douleur annulaire gauche. J\'ai arrêté les réglettes après.'},
         {qui:'Tom',date:add(AUJ,-6),seance:'G3',quoi:'Pompes en déficit',texte:'2 × 10 avec 8 kg, facile. Je monte la semaine prochaine ?'}];
@@ -424,10 +438,22 @@ const DEMO=(()=>{
       return{coach:true,commentaires:cm,exos,rpes,maj:'démo',kpi:{actifs:a.length,nouveaux30:5,bilans7:a.reduce((s,x)=>s+x.bilans7,0),prevus7:a.reduce((s,x)=>s+x.prevus7,0),scoreMoyen:Math.round(a.reduce((s,x)=>s+x.score,0)/a.length),
         grimpeur:{total:23,j7:4,j30:11,personnes:22,convertis:5,conversion:23,demarrage:{total:4,manquants:['Hugo']},chauds:[{nom:'Camille R.',date:add(AUJ,-4),quand:'dès que possible',budget:'80 à 120 €'}],sources:[['Instagram (reel)',9],['Bouche à oreille',6],['Salle',4],['Story / pub',3]],bloc:[['6a-6b',8],['6c-7a',7],['5c et moins',5],['7a+ et plus',3]],voie:[['6b-6c',9],['6a et moins',8],['7a et plus',5]],budget:[['80 à 120 €',9],['50 à 80 €',7],['120 à 150 €',4],['Moins de 50 €',2]]}},coaches:c,alertes:al}}
   };
+  // démo : disponibilités (semaine prochaine jusqu'à vendredi 12 h, + 4 semaines)
+  const dspD=()=>{const l0=add(AUJ,-((parse(AUJ).getDay()+6)%7)),l=add(l0,7),lim=add(l0,4)+' 12',S=st.dsp||{},av={},p=Object.keys(S).filter(x=>x<l).sort().pop();if(p)Object.keys(S[p].j).forEach(d=>av[parse(d).getDay()]=S[p].j[d]);
+    return{semaine:l,limite:lim,jours:S[l]?S[l].j:null,le:S[l]?S[l].le:'',avant:av,
+      semaines:[1,2,3,4].map(i=>{const w=add(l,7*i),x=(st.dspS||{})[w]||{};return{lundi:w,n:x.n||'',m:x.m||''}})}};
+  DEMO_API.envoyerDispos=(t,l,j,sm)=>{const d=dspD(),n=new Date(),now=loc(n)+' '+String(n.getHours()).padStart(2,'0'),ferme=now>=d.limite;if(ferme)return{erreur:'C\'est fermé : ton coach prépare ta semaine. Si quelque chose change, écris-lui un message.',ferme:true};if(l!==d.semaine)return{erreur:'Semaine non prévue.'};
+    st.dsp=st.dsp||{};st.dsp[l]={j:j,le:AUJ};st.dspS=Object.assign(st.dspS||{},sm||{});save();return{ok:true,jours:j,semaines:sm}};
+  const gj0=DEMO_API.getJour;DEMO_API.getJour=(t,d)=>{const r=gj0(t,d);if(r&&!r.coach&&!r.deconnecte){const x=dspD();r.dispoDemande=x.jours?'':x.semaine+'|'+x.limite;if(r.heures){const S=st.dsp||{},w=S[r.heures.semaine];r.heures.dispo={};if(w)Object.keys(w.j).forEach(k=>{if(/^\d/.test(w.j[k]))r.heures.dispo[k]=w.j[k]})}}return r};
+  const gp0=DEMO_API._getProfil;DEMO_API._getProfil=()=>Object.assign(gp0(),{dispos:dspD(),creneaux:'3'});
+  const gpp=DEMO_API.getProfil;DEMO_API.getProfil=(t,em)=>{const r=gpp(t,em);if(!em&&r){delete r.creneaux;if(r.objectif)delete r.objectif.seances}if(em&&r)r.charge={passee:{reelle:2310,bilans:2,seances:3,sansEffort:0},cette:{prevue:2600,seances:3,sansEffort:0},prochaine:{prevue:3150,seances:3,sansEffort:1},base:null};return r};
+  const gt0=DEMO_API.getTableauDeBord;DEMO_API.getTableauDeBord=()=>{const r=gt0(),x=dspD();r.semaineDispo=x.semaine;r.limiteDispo=x.limite;
+    (r.coaches||[]).forEach(c=>{if(c.email==='lea@exemple.fr')c.dispos={jours:x.jours,le:x.le,semaines:x.semaines.filter(y=>y.n&&y.n!=='normal')};
+      else if(c.prenom==='Tom'){const j={};[0,2,5].forEach(i=>j[add(x.semaine,i)]=i===0?'19:00':'oui');[1,3,4,6].forEach(i=>j[add(x.semaine,i)]='non');c.dispos={jours:j,le:add(AUJ,-1),semaines:[{lundi:add(x.semaine,14),n:'peu',m:'déplacement'}]}}});return r};
   return DEMO_API;
 })();
 const OFF={erreur:'Pas de réseau. Réessaie quand tu captes.',horsLigne:true};
-const VERSION_PAGE='2026-12-28d'; // à changer en même temps que VERSION_ dans Code.gs
+const VERSION_PAGE='2026-12-28g'; // à changer en même temps que VERSION_ dans Code.gs
 const SKEL='<div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk sk2"></div><div class="sk sk2"></div><div class="sk sk2"></div>';
 const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
   :IS_GAS?new Promise(res=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>res(String(e&&e.message||e).match(/network|réseau|NetworkError/i)?OFF:{erreur:'Erreur serveur : '+(e&&e.message||e)}))[fn](...a))
@@ -435,7 +461,7 @@ const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),15
 /* ---- hors réseau : séance gardée en mémoire, coches et bilans mis en file puis envoyés au retour du réseau ---- */
 // Ordinateur partagé : tout est gardé dans l'onglet seulement (effacé à la fermeture), rien dans la mémoire durable du navigateur
 const STO=()=>{try{return sessionStorage.getItem('coach-partage')==='1'?sessionStorage:localStorage}catch(e){return localStorage}};
-const LS={get:(k,d)=>{try{return JSON.parse(STO().getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{STO().setItem(k,JSON.stringify(v))}catch(e){}}};
+const LS={get:(k,d)=>{try{const x=JSON.parse(STO().getItem(k));return x==null?d:x}catch(e){return d}},set:(k,v)=>{try{STO().setItem(k,JSON.stringify(v))}catch(e){}}};
 // Efface tout ce qui appartient au compte (séances gardées, fiche, tableau de bord, heures, session). Garde la démo et le chrono.
 function purgeLocal(){[localStorage,sessionStorage].forEach(s=>{try{Object.keys(s).filter(k=>k.startsWith('coach-')&&k!=='coach-demo'&&k!=='coach-chrono').forEach(k=>s.removeItem(k))}catch(e){}})}
 // Nouvelle connexion : on envoie d'abord ce qui attendait (avec la session de son auteur), puis on repart de zéro
@@ -529,7 +555,14 @@ function renderRetour(){const el=$('#retourBox'),x=D.retour;if(!x||D.coach||D.da
 /* Agenda : chaque semaine, la personne dit à quelle heure elle prévoit de s'entraîner (proposé d'après la semaine d'avant, vu par le coach),
    puis ajoute ses séances à l'agenda du téléphone en une touche (fichier .ics servi par le serveur). Séparable du reste. */
 let calEdit=false;
-function renderCal(){const el=$('#calBox');if(!el)return;const auj=loc(new Date()),base=API_URL||D.exec||(IS_DEMO?'#demo':''),Hs=D.heures||{};
+/* Une ligne « Tes dispos pour la semaine du … ? » pour qui n'a pas répondu, jusqu'à la limite ; jamais en même temps que la question des heures */
+let calQuestion=false;
+function renderDspBan(){const b=$('#dspBan');if(!b)return;const q=String((D&&D.dispoDemande)||'').split('|'),l=q[0],lim=q[1]||'';
+  b.hidden=!(l&&lim&&!D.coach&&!calQuestion&&D.date===loc(new Date())&&maintenant()<lim);if(b.hidden){b.innerHTML='';return}
+  b.innerHTML=`<div class="calc calline"><span>🗓️ Tes dispos pour la semaine ${esc(semTxt(l))} ? Réponds avant ${esc(limTxt(lim))}.</span><button class="dbtn" id="dspGo">Répondre</button></div>`;
+  $('#dspGo').onclick=()=>{go('data');scrollTo(0,0)}}
+function renderCal(){calQuestion=false;renderCal0();renderDspBan()}
+function renderCal0(){const el=$('#calBox');if(!el)return;const auj=loc(new Date()),base=API_URL||D.exec||(IS_DEMO?'#demo':''),Hs=D.heures||{};
   const lunJ=j=>{const x=parse(j);x.setDate(x.getDate()-(x.getDay()+6)%7);return loc(x)},lunAuj=lunJ(auj),lun=Hs.semaine||lunJ(D.date);
   const fut=(D.semaine||[]).filter(x=>x.code&&x.date>=auj);
   // dimanche soir : la semaine suivante est ouverte, on propose d'y choisir ses heures
@@ -539,7 +572,7 @@ function renderCal(){const el=$('#calBox');if(!el)return;const auj=loc(new Date(
     el.innerHTML=`<div class="calc calline"><span>📅 Ta semaine prochaine est prête. À quelle heure tu prévois de t'entraîner ?</span><button class="dbtn" id="calNext">Choisir</button></div>`;
     $('#calNext').onclick=()=>{cur=suiv;load()};return}
   if(!fut.length){el.hidden=true;return}
-  const ch=Hs.choisies,deja=LS.get('coach-cal',{}),k=x=>x.date+'|'+x.code,wd=x=>parse(x.date).getDay(),hr=x=>(ch&&ch[x.date])||(Hs.avant||{})[wd(x)]||'18:00';
+  const ch=Hs.choisies,deja=LS.get('coach-cal',{}),k=x=>x.date+'|'+x.code,wd=x=>parse(x.date).getDay(),hr=x=>(ch&&ch[x.date])||(Hs.dispo||{})[x.date]||(Hs.avant||{})[wd(x)]||'18:00';
   const NOMT={grimpe:'Grimpe',renfo:'Renfo',mobilite:'Mobilité'},tit=x=>x.titre||NOMT[x.type]||'Séance',app=IS_GAS?'':location.origin+location.pathname,z=n=>String(n).padStart(2,'0');
   const jr=x=>{const d=parse(x.date);return JOURS[d.getDay()].slice(0,3).toLowerCase()+' '+d.getDate()},reste=fut.filter(x=>!deja[k(x)]),non=LS.get('coach-cal-non-'+lun,0);
   const ics=(l,h)=>base+'?ics=1&ev='+encodeURIComponent(JSON.stringify(l.map(x=>[x.date,h(x),+x.duree||60,tit(x)])))+(app?'&l='+encodeURIComponent(app):'');
@@ -548,9 +581,9 @@ function renderCal(){const el=$('#calBox');if(!el)return;const auj=loc(new Date(
   const marquer=l=>{const d=LS.get('coach-cal',{});l.forEach(x=>d[k(x)]=1);const vieux=loc(new Date(Date.now()-30*864e5));Object.keys(d).forEach(x=>{if(x.slice(0,10)<vieux)delete d[x]});LS.set('coach-cal',d)};
   const sauver=n=>{Hs.choisies=n;D.heures=Hs;(D.semaine||[]).forEach(x=>{const c=LS.get('coach-jour-'+x.date,null);if(c&&c.heures){c.heures.choisies=n;LS.set('coach-jour-'+x.date,c)}});LS.set('coach-jour-'+cur,D);envoyer('planifierHeures',tok,lun,n)};
   el.hidden=false;
-  if(!ch||calEdit){const lu=()=>{const n=Object.assign({},ch||{});el.querySelectorAll('input[data-d]').forEach(i=>{if(/^\d{1,2}:\d{2}$/.test(i.value))n[i.dataset.d]=i.value});return n};
+  if(!ch||calEdit){calQuestion=true;const lu=()=>{const n=Object.assign({},ch||{});el.querySelectorAll('input[data-d]').forEach(i=>{if(/^\d{1,2}:\d{2}$/.test(i.value))n[i.dataset.d]=i.value});return n};
     const ajout=reste.length?reste:[];
-    el.innerHTML=`<div class="calc"><b>📅 À quelle heure tu prévois de t'entraîner cette semaine ?</b><p class="hint" style="margin:2px 0 6px">${ch?'Change une heure si ton planning a bougé.':(Object.keys(Hs.avant||{}).length?'Proposé d\'après ta semaine dernière : change ce qui ne va pas.':'Ton coach voit tes heures. Tu peux les changer pendant la semaine.')}</p>
+    el.innerHTML=`<div class="calc"><b>📅 À quelle heure tu prévois de t'entraîner ${lun===lunAuj?'cette semaine':'la semaine prochaine'} ?</b> <span class="hint">(${esc(semTxt(lun))})</span><p class="hint" style="margin:2px 0 6px">${ch?'Change une heure si ton planning a bougé.':(Object.keys(Hs.avant||{}).length?'Proposé d\'après ta semaine dernière : change ce qui ne va pas.':'Ton coach voit tes heures. Tu peux les changer pendant la semaine.')}</p>
       ${fut.map(x=>`<label class="calr"><span>${esc(jr(x))} · ${esc(tit(x))}${deja[k(x)]?' <small class="hint">(déjà dans ton agenda : déplace-la là-bas aussi)</small>':''}</span><input type="time" step="900" data-d="${x.date}" value="${esc(hr(x))}"></label>`).join('')}
       <div class="drow" style="padding:8px 0 2px;gap:10px;align-items:center;flex-wrap:wrap">${ajout.length?`<a class="dbtn" id="calGo" href="#" target="_blank" rel="noopener">Valider et ajouter à mon agenda</a><button class="lk" id="calOk">Valider sans agenda</button>`:`<button class="dbtn" id="calOk">Valider</button>`}${ch?'<button class="lk" id="calNo">Annuler</button>':''}</div>${ajout.length?'<p class="hint" style="margin-top:6px">En validant, ton téléphone te propose d\'ajouter tes séances à ton agenda : touche « Ajouter » (iPhone : « Tout ajouter »). Si tu changes une heure ensuite, déplace-la aussi dans ton agenda.</p>':''}</div>`;
     const maj=()=>{const g=$('#calGo');if(g){const n=lu();g.href=ics(ajout,x=>n[x.date]||hr(x))}};maj();el.querySelectorAll('input[data-d]').forEach(i=>i.addEventListener('input',maj));
@@ -632,8 +665,9 @@ document.addEventListener('click',async e=>{
   if(b.dataset.lz){const v=b.dataset.lz;if(v==='_oui'){window._lOpen=1;renderLendemain();return}if(v==='_annul'){window._lOpen=0;renderLendemain();return}
     const j=D.lendemain;D.lendemain=null;window._lOpen=0;LS.set('coach-jour-'+cur,D);renderLendemain();const r=await envoyer('douleurExercice',tok,j,'','_lendemain',v);if(r.erreur)showErr(r.erreur);return}
   if(b.dataset.dt){window._dOpen=window._dOpen===b.dataset.dt?null:b.dataset.dt;render();return}
-  if(b.dataset.dz){const c=b.dataset.dz;D.douleurs=D.douleurs||{};const zs=new Set((D.douleurs[c]||'').split(',').map(x=>x.trim()).filter(String));zs.has(b.dataset.zv)?zs.delete(b.dataset.zv):zs.add(b.dataset.zv);
-    const v=ZONES.filter(x=>zs.has(x)).join(', ');if(v)D.douleurs[c]=v;else delete D.douleurs[c];window._dOpen=c;LS.set('coach-jour-'+cur,D);render();
+  if(b.dataset.dz||b.dataset.dn){const c=b.dataset.dz||b.dataset.dn;D.douleurs=D.douleurs||{};const p=dlrParse(D.douleurs[c]),zs=p.zs;let n=p.n;
+    if(b.dataset.dz){const i=zs.indexOf(b.dataset.zv);i>=0?zs.splice(i,1):zs.push(b.dataset.zv)}else{const x=+b.dataset.nv;n=n===x?null:x}
+    const v=dlrVal(zs,n);if(v)D.douleurs[c]=v;else delete D.douleurs[c];window._dOpen=c;LS.set('coach-jour-'+cur,D);render();
     const r=await envoyer('douleurExercice',tok,cur,D.seance.code,c,v);if(r.erreur)showErr(r.erreur);return}
   if(b.dataset.rx){const c=b.dataset.rx,v=+b.dataset.rv;D.rpes=D.rpes||{};D.rpes[c]=v;for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);
     if(!D.fait.includes(c)){D.fait.push(c);const x=D.semaine.find(x=>x.date===cur);if(x)x.fait++;envoyer('cocher',tok,cur,D.seance.code,c,true)}
@@ -700,8 +734,8 @@ function radarVide(q){const n=q.length;if(n<3)return'';const R=110,c=150,pt=(i,f
 function tableVide(q,r){if(!q.length)return'';const v=r&&q.some(k=>viseDe(r,k));return `<table class="tbl"><tr><th>Qualité</th><th>Dernier test</th>${v?'<th>Visé</th>':''}</tr>${q.map(k=>`<tr><td>${esc(k)}</td><td>—</td>${v?`<td><b>${esc(viseDe(r,k)||'–')}</b></td>`:''}</tr>`).join('')}</table>`}
 /* profil visé : la cotation saisie par le coach pour cette qualité (Objectifs, colonne « visé … »), sinon la cotation visée de l'objectif */
 function viseDe(r,k){return (r.vise||{})[k]||r.cible||''}
-function radar(r,P){const{C,ix,dates,q,lastOf}=P,n=q.length;if(n<3)return'';
-  const last=q.map(k=>lastOf(k)),dl=dates[dates.length-1],prev=q.map(k=>{const l=lastOf(k);return l?lastOf(k,l.date):null}),hasPrev=prev.some(Boolean);
+function radar(r,P){const{C,ix,dates,q,lastOf}=P,n=q.length;if(n<3)return'';const AQ=r.actuelQ||{},man=q.some(k=>AQ[k]);
+  const last=q.map(k=>AQ[k]?{cote:AQ[k],date:'manuel'}:lastOf(k)),dl=dates[dates.length-1],prev=q.map(k=>{const l=lastOf(k);return l?lastOf(k,l.date):null}),hasPrev=prev.some(Boolean);
   const vs=q.map(k=>viseDe(r,k)),hasV=vs.every(Boolean),hasT=last.some(Boolean);
   const all=[...last,...prev].filter(Boolean).map(x=>ix(x.cote)).concat(vs.filter(Boolean).map(ix));if(!all.length)return radarVide(q);
   const lo=Math.max(0,Math.min(...all)-2),hi=Math.min(C.length-1,Math.max(...all)+1),R=110,c=150;
@@ -713,7 +747,7 @@ function radar(r,P){const{C,ix,dates,q,lastOf}=P,n=q.length;if(n<3)return'';
   const lv=last.map(x=>x?ix(x.cote):lo);if(hasT)g+=`<polygon points="${poly(lv)}" fill="rgba(200,240,81,.45)" stroke="var(--acc2)" stroke-width="2.5"/>`+lv.map((v,i)=>{const[x,y]=pt(i,v);return`<circle cx="${x}" cy="${y}" r="4" fill="var(--acc2)"/>`}).join('');
   g+=q.map((k,i)=>{const a=-Math.PI/2+2*Math.PI*i/n,x=c+(R+30)*Math.cos(a),y=c+(R+24)*Math.sin(a);return`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">${esc(k)}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--acc2)">${last[i]?last[i].cote:'–'}${vs[i]?`<tspan font-size="11" font-weight="600" fill="currentColor" fill-opacity=".75"> → ${esc(vs[i])}</tspan>`:''}</text>`}).join('');
   return`<svg viewBox="-40 -20 380 350" style="width:100%;max-width:400px;display:block;margin:6px auto 0" role="img" aria-label="Profil de grimpeur en cotations">${g}</svg>
-  <p class="hint" style="text-align:center">${hasT?'<span style="color:var(--acc2)">■</span> derniers tests':''}${hasPrev?' · <span style="color:#5F8F6B">- -</span> tests d\'avant':''}${hasV?(hasT?' · ':'')+'<b>- -</b> profil visé'+(r.cible?' (objectif '+esc(r.cible)+')':''):''}</p>`}
+  <p class="hint" style="text-align:center">${hasT?'<span style="color:var(--acc2)">■</span> '+(man?'niveau actuel':'derniers tests'):''}${hasPrev?' · <span style="color:#5F8F6B">- -</span> tests d\'avant':''}${hasV?(hasT?' · ':'')+'<b>- -</b> profil visé'+(r.cible?' (objectif '+esc(r.cible)+')':''):''}</p>`}
 function tableTests(r,P){const{ix,dates,q,at}=P;if(!dates.length)return'';const ds=dates.slice(-3);
   return`<div class="scroll"><table class="tbl ttests"><thead><tr><th>Qualité · test</th>${ds.map(d=>`<th>${esc(d.slice(8,10)+'/'+d.slice(5,7))}</th>`).join('')}${q.some(k=>viseDe(r,k))?`<th>Visé</th>`:''}</tr></thead><tbody>`+
   q.map(k=>{const cells=ds.map(d=>at(d,k)),l=[...cells].reverse().find(Boolean),p=cells.length>1?cells[cells.length-2]:null,lc=cells[cells.length-1];
@@ -721,26 +755,60 @@ function tableTests(r,P){const{ix,dates,q,at}=P;if(!dates.length)return'';const 
     const vk=viseDe(r,k),gap=vk&&l&&ix(l.cote)>=0?ix(l.cote)-ix(vk):null;
     return`<tr><td><b>${esc(k)}</b><br><span class="hint">${esc(l?l.test:'')}</span></td>${cells.map((x,i)=>`<td>${x?`${esc(x.resultat)}<br><b>${esc(x.cote||'–')}</b>${i===cells.length-1?fl:''}`:'–'}</td>`).join('')}${q.some(k=>viseDe(r,k))?`<td><b>${esc(vk||'–')}</b><br>${l&&l.repere&&!(r.vise||{})[k]?esc(l.repere)+'<br>':''}${gap==null?'':gap>=0?'<b style="color:#3a7d44">✓ atteint</b>':`<b>${-gap} cotation${gap<-1?'s':''} à gagner</b>`}</td>`:''}</tr>`}).join('')+'</tbody></table></div>'}
 function dateCourte(v){v=String(v||'');let m=v.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return m[3]+'/'+m[2]+'/'+m[1];m=v.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{1,2}) (\d{4})/);if(m)return m[2].padStart(2,'0')+'/'+String('JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[1])/3+1).padStart(2,'0')+'/'+m[3];const d=new Date(v);if(!isNaN(d)&&/\d{1,2}:\d\d|GMT|T\d/.test(v))return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();return v.replace(/\s+\d{1,2}:\d\d(:\d\d)?.*$/,'')}
+/* Disponibilités : semaine prochaine jour par jour + 4 semaines en gros, ouvert du lundi jusqu'à la limite (vendredi 12 h par défaut) */
+const jCourt=d=>{const x=parse(d);return JOURS[x.getDay()].slice(0,3).toLowerCase()+' '+x.getDate()},plusJ=(d,n)=>{const x=parse(d);x.setDate(x.getDate()+n);return loc(x)};
+const semTxt=l=>{const a=parse(l),b=parse(plusJ(l,6));return 'du '+jCourt(l)+(a.getMonth()!==b.getMonth()?' '+MOIS[a.getMonth()]:'')+' au '+jCourt(plusJ(l,6))+' '+MOIS[b.getMonth()]};
+const joursTxt=j=>{const ks=Object.keys(j||{}).sort(),o=ks.filter(d=>j[d]!=='non'),n=ks.filter(d=>j[d]==='non');return (o.length?o.map(d=>jCourt(d)+(/^\d/.test(j[d])?' '+j[d]:'')).join(' · '):'aucun jour')+(n.length?` <span class="hint">(pas dispo : ${n.map(d=>jCourt(d).split(' ')[0]).join(', ')})</span>`:'')};
+const NIV={normal:'normale',peu:'peu dispo',non:'pas dispo'},MC=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const maintenant=()=>{const n=new Date();return loc(n)+' '+String(n.getHours()).padStart(2,'0')};
+const limTxt=k=>{if(!k)return'';const d=parse(k.slice(0,10));return JOURS[d.getDay()].toLowerCase()+' '+d.getDate()+' '+MC[d.getMonth()]+' à '+(+k.slice(11,13))+' h'};
+function dispoHTML(r,C){const ds=r.dispos;if(!ds)return'';
+  if(C){const sm=(ds.semaines||[]).filter(x=>x.n&&x.n!=='normal');
+    return `<h2 style="font-size:30px">Disponibilités</h2><div class="scard"><p style="margin:0"><b>Semaine ${esc(semTxt(ds.semaine))}</b>${ds.annonce&&ds.annonce.n&&ds.annonce.n!=='normal'?` <span class="hint">(annoncé : ${esc(NIV[ds.annonce.n])}${ds.annonce.m?', '+esc(ds.annonce.m):''})</span>`:''} : ${ds.jours?joursTxt(ds.jours)+` <span class="hint">· répondu le ${esc(dateCourte(ds.le))}</span>`:`<i>pas encore répondu</i> <span class="hint">(limite ${esc(limTxt(ds.limite))})</span>`}</p>
+      <p style="margin:6px 0 0"><b>Semaines suivantes</b> : ${sm.length?sm.map(x=>`${esc(jCourt(x.lundi))} ${esc(MC[parse(x.lundi).getMonth()])} <b>${esc(NIV[x.n])}</b>${x.m?' ('+esc(x.m)+')':''}`).join(' · '):'rien de signalé'}</p>
+      </div>`}
+  // ouvert du lundi jusqu'à la limite (vendredi 12 h par défaut), puis le carré disparaît jusqu'au lundi suivant
+  if(ds.ferme||!ds.limite||maintenant()>=ds.limite)return'';
+  const l=ds.semaine,rep=ds.jours,av=ds.avant||{},J={};
+  for(let i=0;i<7;i++){const d=plusJ(l,i),wd=parse(d).getDay();J[d]=rep?(rep[d]||'non'):(av[wd]||'')}
+  const pre=!rep&&Object.keys(av).length;
+  return `<h2 style="font-size:30px">Tes disponibilités</h2><div class="scard" id="dspCard"><p style="margin:0 0 4px"><b>Semaine ${esc(semTxt(l))}</b>${ds.annonce&&ds.annonce.n&&ds.annonce.n!=='normal'?` <span class="hint">(tu avais dit : ${esc(NIV[ds.annonce.n])}${ds.annonce.m?', '+esc(ds.annonce.m):''})</span>`:''}</p>
+    <p class="hint" style="margin:0 0 8px">Touche les jours où tu peux t'entraîner. L'heure est facultative. Réponds avant ${esc(limTxt(ds.limite))} : c'est là que ton coach prépare ta semaine.${pre?' Proposé d\'après ta dernière réponse.':''}</p>
+    <div class="dsp">${Object.keys(J).map(d=>{const v=J[d],on=!!v&&v!=='non';return `<div class="dspr"><button class="dday" data-dd="${d}" aria-pressed="${on}">${esc(jCourt(d))}</button><input type="time" step="900" data-dh="${d}" value="${/^\d/.test(v)?esc(v):''}"${on?'':' disabled'} aria-label="Heure ${esc(jCourt(d))} (facultatif)"></div>`}).join('')}</div>
+    <p style="margin:14px 0 2px"><b>Les semaines suivantes</b></p><p class="hint" style="margin:0 0 6px">Une semaine chargée ou des vacances ? Dis-le : ton coach place les semaines plus légères au bon moment.</p>
+    ${(ds.semaines||[]).map(x=>`<div class="dspw"><span>sem. du ${esc(jCourt(x.lundi))} ${esc(MC[parse(x.lundi).getMonth()])}</span><select data-dw="${x.lundi}">${['normal','peu','non'].map(n=>`<option value="${n}"${(x.n||'normal')===n?' selected':''}>${n==='normal'?'Normale':n==='peu'?'Peu dispo':'Pas dispo'}</option>`).join('')}</select><input type="text" data-dm="${x.lundi}" maxlength="60" placeholder="vacances, déplacement…" value="${esc(x.m||'')}"></div>`).join('')}
+    <div class="drow" style="gap:12px;align-items:center;padding-top:12px"><button class="dbtn" id="dspSend">${rep?'Mettre à jour':'Envoyer à mon coach'}</button><span class="hint" id="dspMsg">${ds.le?'Envoyé le '+esc(dateCourte(ds.le))+' ✓':''}</span></div></div>`}
 function profilHTML(r,C){
   const sm=r.sm||{},rouge=sm.score<=sm.rouge,P=profilData(r),o=r.objectif,col=v=>v<=(sm.rouge||80)?'#ff6b5e':'#C8F051';
-  let h=`<h2 id="pScore" style="font-size:30px">Score ${esc((sm.mois||'du mois').split(' ')[0])}</h2><div class="scard"><div class="snum" style="color:${rouge?'#ff6b5e':'var(--acc2)'}">${sm.score}<small>/100</small></div><div class="sbar"><u style="width:${sm.score}%;background:${col(sm.score)}"></u></div>
+  let h=dispoHTML(r,C)+`<h2 id="pScore" style="font-size:30px${r.dispos?';margin-top:24px':''}">Score ${esc((sm.mois||'du mois').split(' ')[0])}</h2><div class="scard"><div class="snum" style="color:${rouge?'#ff6b5e':'var(--acc2)'}">${sm.score}<small>/100</small></div><div class="sbar"><u style="width:${sm.score}%;background:${col(sm.score)}"></u></div>
     <p>${sm.debut&&sm.debut>loc(new Date())?`Ton coaching commence le <b>${esc(dateCourte(sm.debut))}</b> : ton score démarrera ce jour-là, à 100.`:sm.passees?`<b>${sm.completes}</b> séance${sm.completes>1?'s':''} complète${sm.completes>1?'s':''} sur <b>${sm.passees}</b> passée${sm.passees>1?'s':''}${sm.manquees?` · ${sm.manquees} ratée${sm.manquees>1?'s':''}`:''}${sm.debut&&sm.debut>(sm.premier||'')?`<br><span class="hint">Ton coaching a commencé le ${esc(dateCourte(sm.debut))} : le score compte à partir de ce jour-là.</span>`:''}`:sm.debut&&sm.debut>(sm.premier||'')?`Ton coaching a commencé le <b>${esc(dateCourte(sm.debut))}</b> : tout est encore à 100.`:'Le mois commence : tout est encore à 100.'}</p>
     <p class="hint">Tout le monde part de 100 le 1er du mois. Chaque jour passé, ce qui n'a pas été fait baisse le score (grimpe ×3, renfo ×2, mobilité et repos ×1). Aujourd'hui ne compte qu'une fois la journée finie.</p></div>`;
   const hs=r.hist||[];if(hs.length)h+=`<h3 style="margin-top:16px">Tous tes mois</h3><div class="hist">`+hs.slice().reverse().map(x=>`<div class="hrow"><span>${esc(x.mois)}${x.enCours?' <i>(en cours)</i>':''}</span><div class="sbar"><u style="width:${x.score}%;background:${col(x.score)}"></u></div><b>${x.score}</b></div>`).join('')+'</div>';
-  h+=`<h2 style="font-size:30px;margin-top:24px">Ton objectif</h2>`+(o?`<div class="scard"><p style="font-size:18px;margin:0"><b>${esc(o.resultat)}</b></p><div class="ochips">${r.actuelle?`<span>Niveau <b>${esc(r.actuelle)}</b></span>`:''}${r.apresTests?`<span>Après tests <b>${esc(r.apresTests)}</b></span>`:''}${o.cible?`<span>🎯 <b>${esc(o.cible)}</b></span>`:''}${o.butoir?`<span>📅 <b>${esc(dateCourte(o.butoir))}</b></span>`:''}${o.seances?`<span><b>${esc(o.seances)}</b> séances / sem.</span>`:''}</div>${o.changement?`<p class="oq">Ce que tu veux avoir changé dans 4 mois</p><p class="oa">${esc(o.changement)}</p>`:''}${o.pourquoi?`<p class="oq">Pourquoi c'est important pour toi</p><p class="oa">${esc(o.pourquoi)}</p>`:''}</div>`:'<p class="hint">Ton objectif apparaîtra ici dès que ton coach l\'aura noté à partir de ton bilan.</p>');
+  h+=`<h2 style="font-size:30px;margin-top:24px">Ton objectif</h2>`+(o?`<div class="scard"><p style="font-size:18px;margin:0"><b>${o.resultat?esc(o.resultat):'À définir avec ton coach'}</b></p>${C&&o.formulaire?`<p class="hint" style="margin:4px 0 0">Formulaire : ${esc(o.formulaire)}</p>`:''}<div class="ochips">${(r.niveau||r.actuelle)?`<span>Niveau <b>${esc(r.niveau||r.actuelle)}</b></span>`:''}${r.apresTests?`<span>Après tests <b>${esc(r.apresTests)}</b></span>`:''}${o.cible?`<span>🎯 <b>${esc(o.cible)}</b></span>`:''}${o.butoir?`<span>📅 <b>${esc(dateCourte(o.butoir))}</b></span>`:''}${C&&o.seances?`<span>Créneaux : <b>${esc(o.seances)}</b></span>`:''}</div>${o.changement?`<p class="oq">Ce que tu veux avoir changé dans 4 mois</p><p class="oa">${esc(o.changement)}</p>`:''}${o.pourquoi?`<p class="oq">Pourquoi c'est important pour toi</p><p class="oa">${esc(o.pourquoi)}</p>`:''}</div>`:'<p class="hint">Ton objectif apparaîtra ici dès que ton coach l\'aura noté à partir de ton bilan.</p>');
   const f=r.fiche;if(f){const it=[['Bloc',f.bloc],['Voie',f.voie],['Tes freins',f.freins],['Quand tu t\'entraînes',f.dispo],['Temps max par séance',f.tempsMax],['Semaines déjà prises',f.semaines],['Ta semaine',f.detailSem],['Ton matériel',f.materiel],['Ton corps',f.corps],['Compléments',f.complements]].filter(x=>x[1]);
     if(it.length)h+=`<h2 style="font-size:30px;margin-top:24px">Ta fiche</h2><div class="scard"><dl class="fiche">${it.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${f.sources?`<p class="hint">D'après ton ${esc(f.sources)}. Quelque chose a changé ? Dis-le à ton coach.</p>`:''}</div>`;
     const sa=f.sante,si=sa?[['Avis médical contre l\'effort intense',sa.medical],['Blessures ces 3 dernières années',sa.blessures],['Douleur aux doigts, en général',sa.doigts],['Blessure ou douleur en ce moment',sa.actuelle]].filter(x=>x[1]):[];
     if(si.length){const alerte=/^oui/i.test(sa.medical||'')||(sa.actuelle&&!/^non/i.test(sa.actuelle));
       h+=`<h2 style="font-size:30px;margin-top:24px">${C?'Santé':'Ta santé'}</h2><div class="scard"${alerte&&C?' style="border-color:#ff6b5e"':''}><dl class="fiche">${si.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="hint">Visible seulement par ${C?'la personne et toi':'toi et ton coach'}. Jamais dans l'agenda.</p></div>`}}
   h+=`<h2 style="font-size:30px;margin-top:24px">Ton profil de grimpeur</h2>`;
-  const aVise=P.q.length>=3&&P.q.some(k=>viseDe(r,k));
-  if(!(P.q.length>=3&&P.dates.length))h+=(aVise?`<p class="hint">La ligne pointillée montre le profil visé par ton coach pour ton objectif. Tes tests de la semaine 5 dessineront ton point de départ.</p>`+radar(r,P):`<p class="hint">Pas encore de test : ton profil se remplira après tes premiers tests, chaque qualité traduite en cotation.</p>`+radarVide(r.qualites||[]))+`<h3 style="margin-top:14px">Résultats des tests</h3>`+tableVide(r.qualites||[],r);
+  const aVise=P.q.length>=3&&P.q.some(k=>viseDe(r,k)||(r.actuelQ||{})[k]);
+  if(!(P.q.length>=3&&P.dates.length))h+=(aVise?`<p class="hint">${P.q.some(k=>(r.actuelQ||{})[k])?'La zone pleine montre où tu en es, noté par ton coach. ':''}${P.q.some(k=>viseDe(r,k))?'La ligne pointillée montre le profil visé pour ton objectif. ':''}Tes tests de la semaine 5 le préciseront.</p>`+radar(r,P):`<p class="hint">Pas encore de test : ton profil se remplira après tes premiers tests, chaque qualité traduite en cotation.</p>`+radarVide(r.qualites||[]))+`<h3 style="margin-top:14px">Résultats des tests</h3>`+tableVide(r.qualites||[],r);
   else h+=`<p class="hint">Chaque qualité traduite en cotation : « ta force de doigts est celle d'un grimpeur de 6c ». Plus la pointe va loin, plus la qualité est forte.</p>`+radar(r,P)+`<h3 style="margin-top:14px">Résultats des tests</h3>`+tableTests(r,P)+`<p class="hint">Doigts et tirage : cotation calculée sur la grille publiée (% du poids de corps). Les autres qualités : estimation de ton coach à partir du test.</p>`;
-  if(C)[['Tous tes mois','Tous ses mois'],['Ton objectif','Objectif'],['Ta fiche','Fiche'],['Ton profil de grimpeur','Profil de grimpeur'],['Tes freins','Freins'],['Ton matériel','Matériel'],['Ton corps','Corps'],["Quand tu t\'entraînes",'Disponibilités'],["Quand tu t'entraînes",'Disponibilités']].forEach(([a,b])=>{h=h.split(a).join(b)});
+  if(C)[['Tous tes mois','Tous ses mois'],['Ton objectif','Objectif'],['Ta fiche','Fiche'],['Ton profil de grimpeur','Profil de grimpeur'],['Tes freins','Freins'],['Ton matériel','Matériel'],['Ton corps','Corps'],["Quand tu t\'entraînes",'Créneaux (formulaire)'],["Quand tu t'entraînes",'Créneaux (formulaire)']].forEach(([a,b])=>{h=h.split(a).join(b)});
   return h}
 /* Mes données : affichées tout de suite depuis le téléphone ; demandées au serveur seulement si le score a pu changer (coche, bilan, repos) ou une fois par jour (tests, objectifs mis à jour par le coach) */
-function showProfil(r){const el=$('#prof');el.innerHTML=profilHTML(r,false);if(window._toScore){window._toScore=0;const x=$('#pScore');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}}
+let PROF=null;
+$('#prof').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!PROF)return;
+  if(b.dataset.dd){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);const i=$('#prof input[data-dh="'+b.dataset.dd+'"]');if(i){i.disabled=!on;if(!on)i.value=''}return}
+  if(b.id==='dspSend'){const ds=PROF.dispos,J={},S={};
+    $('#prof').querySelectorAll('button[data-dd]').forEach(x=>{const d=x.dataset.dd,i=$('#prof input[data-dh="'+d+'"]');J[d]=x.getAttribute('aria-pressed')==='true'?(i&&/^\d{1,2}:\d{2}$/.test(i.value)?i.value:'oui'):'non'});
+    $('#prof').querySelectorAll('select[data-dw]').forEach(x=>{const m=$('#prof input[data-dm="'+x.dataset.dw+'"]');S[x.dataset.dw]={n:x.value,m:m?m.value.trim().slice(0,60):''}});
+    b.disabled=true;const r=await envoyer('envoyerDispos',tok,ds.semaine,J,S);b.disabled=false;
+    if(r.erreur){if(r.ferme){ds.ferme=true;showProfil(PROF)}showErr(r.erreur);return}
+    ds.jours=J;ds.le=loc(new Date());(ds.semaines||[]).forEach(x=>{if(S[x.lundi])Object.assign(x,S[x.lundi])});
+    LS.set('coach-profil',Object.assign({},PROF,{_t:Date.now()}));if(D){D.dispoDemande='';LS.set('coach-jour-'+D.date,D);renderDspBan()}
+    showProfil(PROF);const m=$('#dspMsg');if(m)m.textContent=r.enAttente?'Enregistré : part dès que tu as du réseau.':'Envoyé à ton coach ✓'}});
+function showProfil(r){PROF=r;const el=$('#prof');el.innerHTML=profilHTML(r,false);if(window._toScore){window._toScore=0;const x=$('#pScore');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}}
 async function loadProfil(force){const el=$('#prof'),c=LS.get('coach-profil',null),frais=c&&!c.perime&&c._t&&Date.now()-c._t<86400000&&new Date(c._t).toDateString()===new Date().toDateString();
   if(c&&c.r)showProfil(c.r);else el.innerHTML=SKEL;
   if(frais&&!force)return;
@@ -777,8 +845,10 @@ function derRow(k){const L=(D.dernier||{})[String(k.code).replace(/-\d+$/,'').to
   return `<div class="ts last">Dernière fois (${d.getDate()}/${d.getMonth()+1}) : ${esc(L.dose)}${L.rpe!==''?' · RPE '+esc(L.rpe):''}${L.douleur?' · ⚠️ '+esc(L.douleur):''}${L.note?' · « '+esc(L.note)+' »':''}</div>`}
 /* petite douleur par exercice : discret, un appui ouvre les zones */
 const ZONES=['doigts','poignet','coude','épaule','dos','genou','autre'];
-function dlrRow(k){const z=(D.douleurs||{})[k.code]||'',zs=z?z.split(',').map(x=>x.trim()):[],open=window._dOpen===k.code;
-  return `<div class="drow"><button class="dbtn${zs.length?' on':''}" data-dt="${esc(k.code)}">${zs.length?'⚠️ Douleur : '+esc(z):'Petite douleur ?'}</button>${open||zs.length?`<span class="zones">${ZONES.map(x=>`<button data-dz="${esc(k.code)}" data-zv="${x}" aria-pressed="${zs.includes(x)}">${x}</button>`).join('')}</span>`:''}</div>`}
+const dlrParse=v=>{const m=String(v||'').match(/^(.*?)(?:\s*·\s*(\d+)\/10)?\s*$/);return{zs:(m[1]||'').split(',').map(x=>x.trim()).filter(String),n:m[2]?+m[2]:null}};
+const dlrVal=(zs,n)=>{const z=ZONES.filter(x=>zs.indexOf(x)>=0).join(', ');return z?z+(n?' · '+n+'/10':''):''};
+function dlrRow(k){const z=(D.douleurs||{})[k.code]||'',p=dlrParse(z),zs=p.zs,open=window._dOpen===k.code;
+  return `<div class="drow"><button class="dbtn${zs.length?' on':''}" data-dt="${esc(k.code)}">${zs.length?'⚠️ Douleur : '+esc(z):'Petite douleur ?'}</button>${open||zs.length?`<span class="zones">${ZONES.map(x=>`<button data-dz="${esc(k.code)}" data-zv="${x}" aria-pressed="${zs.includes(x)}">${x}</button>`).join('')}</span>`:''}</div>${zs.length&&open?`<div class="drow dnote"><span class="hint">Combien sur 10 ?</span>${[...Array(10)].map((_,i)=>`<button data-dn="${esc(k.code)}" data-nv="${i+1}" aria-pressed="${p.n===i+1}">${i+1}</button>`).join('')}</div>`:''}`}
 /* ===== fiche coaché (coach, lecture seule) : tout pour décider quoi changer dans l'Excel ===== */
 async function loadFiche(email){
   const F=$('#fiche');$('#dashMain').hidden=true;F.hidden=false;window.scrollTo(0,0);
@@ -798,13 +868,25 @@ async function loadFiche(email){
   <h2 style="font-size:34px;margin:8px 0 2px">${esc(r.prenom||email)}</h2><p class="hint">${esc(email)} · ${esc(r.statut||'')}${r.debut?' · suivi depuis le '+esc(String(r.debut).slice(0,10)):''}${pct!=null?' · '+pct+' % des exercices faits sur 28 jours':''}</p>
   ${(()=>{const W=Array.isArray(r.heures)?r.heures:[],f=(w,lab)=>{if(!w)return'';const c=w.choisies;if(!c||!Object.keys(c).length)return lab==='cette semaine'?`<p class="hint">📅 Heures prévues ${lab} : pas encore choisies</p>`:'';
       return `<p class="hint">📅 Heures prévues ${lab} : ${Object.keys(c).sort().map(d=>{const x=parse(d);return JOURS[x.getDay()].slice(0,3).toLowerCase()+' '+x.getDate()+' '+esc(c[d])}).join(' · ')}</p>`};return f(W[0],'cette semaine')+f(W[1],'semaine prochaine')})()}
+  ${chargeHTML(r.charge)}
   <h3 style="margin-top:14px">À regarder</h3>`+(flags.length?`<ul class="alerts">${flags.map(f=>`<li>${f}</li>`).join('')}</ul>`:'<p class="hint">Rien d\'anormal sur les 28 derniers jours.</p>');
   const rt=r.retours||[];if(rt.length)h+=`<h3 style="margin-top:18px">Ses retours sur l'appli et les exercices</h3><ul class="alerts">${rt.map(x=>`<li style="border-left-color:var(--acc2)"><b>${esc(dateCourte(x.date))}</b> : « ${esc(x.texte)} »</li>`).join('')}</ul>`;
   h+=`<h3 style="margin-top:18px">Ses 28 derniers jours</h3><p class="hint">Effort visé (Excel) contre RPE ressenti (bilan). Rouge = bien plus dur que prévu.</p><div class="scroll"><table class="tbl"><thead><tr><th>Jour</th><th>Séance</th><th class="n">Faits</th><th class="n">Visé</th><th class="n">Ressenti</th><th>Douleur</th><th>Commentaires</th></tr></thead><tbody>`+
-    (pass.length?pass.map(x=>{const d=parse(x.date),dur=durs.includes(x),notes=x.exos.filter(e=>e.note||e.rpe!=null||e.douleur).map(e=>esc(e.nom)+(e.rpe!=null&&e.rpe!==''?' RPE '+e.rpe:'')+(e.douleur?' ⚠️ '+esc(e.douleur):'')+(e.note?' : « '+esc(e.note)+' »':'')).join('<br>'),dz=[...new Set(x.exos.filter(e=>e.douleur).flatMap(e=>e.douleur.split(', ')))].join(', ');
+    (pass.length?pass.map(x=>{const d=parse(x.date),dur=durs.includes(x),notes=x.exos.filter(e=>e.note||e.rpe!=null||e.douleur).map(e=>esc(e.nom)+(e.rpe!=null&&e.rpe!==''?' RPE '+e.rpe:'')+(e.douleur?' ⚠️ '+esc(e.douleur):'')+(e.note?' : « '+esc(e.note)+' »':'')).join('<br>'),dz=[...new Set(x.exos.filter(e=>e.douleur).reduce((t,e)=>t.concat(e.douleur.split(', ')),[]))].join(', ');
       return `<tr${dur?' class="warn"':''}><td>${JOURS[d.getDay()].slice(0,3)} ${d.getDate()}/${d.getMonth()+1}</td><td>${esc(x.titre)}</td><td class="n">${x.faits}/${x.total}</td><td class="n">${esc(x.effort)}</td><td class="n">${x.rpeBilan||(x.rpeMoyExos?'<i>'+x.rpeMoyExos+'</i>':'–')}</td><td>${dz?'⚠️ '+esc(dz):''}</td><td style="min-width:220px">${x.commentaire?'« '+esc(x.commentaire)+' »':''}${x.commentaire&&notes?'<br>':''}${notes}${(x.commentaire||notes)?`<div class="rep">${x.reponse?'<b>Ta réponse :</b> '+esc(x.reponse)+' ':''}<button class="lk" data-rp="${x.date}">${x.reponse?'modifier':'Répondre'}</button><span hidden><input type="text" maxlength="300" value="${esc(x.reponse||'')}" placeholder="Réponse courte"><button class="lk" data-rs="${x.date}">Envoyer</button></span></div>`:''}</td></tr>`}).join(''):'<tr><td colspan="7">Aucune séance passée.</td></tr>')+`</tbody></table></div><p class="hint">Ressenti en italique = moyenne des RPE par exercice (pas de bilan ce jour-là).</p>`;
   h+=`<div id="fApercu"></div>`+profilHTML(r,true);
   F.innerHTML=h;apercu.box=$('#fApercu');apercu.email=email;loadApercu();
+}
+/* Charge : une ligne, fiche coach. % = par rapport à la valeur d'avant dans la ligne ; en couleur au-dessus de +20 %. */
+function chargeHTML(ch){
+  if(!ch)return'';const n=v=>Math.round(v).toLocaleString('fr-FR'),pc=(v,ref)=>{if(!(ref>0)||!(v>0))return'';const p=Math.round(100*(v-ref)/ref);return ` <span style="${p>20?'color:#ff6b5e;font-weight:700':''}">(${p>0?'+':''}${p} %)</span>`};
+  const P=ch.passee||{},C=ch.cette||{},N=ch.prochaine||{},se=x=>x.sansEffort?` <small>(${x.sansEffort} séance${x.sansEffort>1?'s':''} sans effort visé)</small>`:'';
+  let ref=0,a;
+  if(P.bilans){ref=P.reelle;a=`sem. passée <b>${n(P.reelle)}</b> réelle <small>(${P.bilans} bilan${P.bilans>1?'s':''} sur ${P.seances})</small>`}
+  else if(ch.base){ref=ch.base;a=`base <b>${n(ch.base)}</b>`}
+  else a='sem. passée : pas de bilan';
+  const b=C.prevue?`cette sem. <b>${n(C.prevue)}</b> prévue${pc(C.prevue,ref)}${se(C)}`:'cette sem. : rien de prévu',c=N.prevue?`sem. prochaine <b>${n(N.prevue)}</b> prévue${pc(N.prevue,C.prevue||ref)}${se(N)}`:'sem. prochaine : pas encore prévue';
+  return `<p class="hint">🏋️ Charge (RPE × min) : ${a} · ${b} · ${c}</p>`;
 }
 /* ===== tableau de bord ===== */
 async function loadDash(fromCache){
@@ -815,7 +897,12 @@ async function loadDash(fromCache){
     [g?g.chauds.length:'–',g?'prospects chauds (veulent être contactés)':'bilan grimpeur : lien à mettre dans Réglages']].map(x=>`<div class="kpi"><b>${esc(x[0])}</b><span>${esc(x[1])}</span>${x[2]!=null?`<div class="bar"><u style="width:${x[2]}%"></u></div>`:''}</div>`).join('');
   {const er=r.erreurs||[];$('#alerts').innerHTML=(er.length?`<li style="border-left-color:#c0392b"><details><summary>✏️ <b>${er.length}</b> erreur${er.length>1?'s':''} de saisie dans « Coaching - Planification »</summary>${er.map(a=>`<div style="margin-top:4px">${esc(a)}</div>`).join('')}</details></li>`:'')+r.alertes.map(a=>`<li>${esc(a)}</li>`).join('')+(!er.length&&!r.alertes.length?'<li style="border-left-color:var(--acc2)">Rien d\'urgent. Le détail de chaque coaché est dans sa fiche.</li>':'');}
   $('#tbl').innerHTML='<thead><tr><th>Coaché</th><th class="n">Score</th><th class="n">Bilans 7 j</th><th class="n">Sans bilan</th><th class="n">RPE moy.</th><th class="n">Douleur max</th><th class="n">Messages</th></tr></thead><tbody>'+
-    r.coaches.map(c=>`<tr class="${c.statut==='actif'&&(c.joursSansBilan>=10||c.douleurMax7>=5)?'warn':''}"><td><button class="lk" data-c="${esc(c.email)}" style="font-size:15px">${esc(c.prenom)}</button>${c.statut!=='actif'?' <small>('+esc(c.statut)+')</small>':''}${(c.alertesExos||[]).length?` <small title="à regarder dans sa fiche">· ${(c.alertesExos||[]).length} à regarder</small>`:''}</td><td class="n">${c.score==null?'–':c.score}</td><td class="n">${c.bilans7}/${c.prevus7}</td><td class="n">${c.joursSansBilan} j</td><td class="n">${c.rpe7==null?'–':c.rpe7}</td><td class="n">${c.douleurMax7}/10</td><td class="n">${c.nonLus||''}</td></tr>`).join('')+'</tbody>';
+    r.coaches.map(c=>`<tr class="${c.statut==='actif'&&(c.joursSansBilan>=10||c.douleurMax7>=5)?'warn':''}"><td><button class="lk" data-c="${esc(c.email)}" style="font-size:15px">${esc(c.prenom)}</button>${c.statut!=='actif'?' <small>('+esc(c.statut)+')</small>':''}${(c.alertesExos||[]).length?` <small title="à regarder dans sa fiche">· ${(c.alertesExos||[]).length} à regarder</small>`:''}${c.niveau||c.objectif?`<br><small class="hint">${c.niveau?esc(c.niveau):'niveau ?'} → ${c.objectif?esc(c.objectif.length>70?c.objectif.slice(0,68)+'…':c.objectif):'objectif à définir'}</small>`:''}</td><td class="n"${c.score!=null&&c.score<(r.scoreRouge||80)?' style="color:#ff6b5e;font-weight:800"':''}>${c.score==null?'–':c.score}</td><td class="n">${c.bilans7}/${c.prevus7}</td><td class="n">${c.joursSansBilan} j</td><td class="n">${c.rpe7==null?'–':c.rpe7}</td><td class="n">${c.douleurMax7}/10</td><td class="n">${c.nonLus||''}</td></tr>`).join('')+'</tbody>';
+  {const A=(r.coaches||[]).filter(c=>c.statut==='actif'),ok=A.filter(c=>c.dispos&&c.dispos.jours),non=A.filter(c=>!(c.dispos&&c.dispos.jours)),pl=A.filter(c=>c.dispos&&(c.dispos.semaines||[]).length);
+   $('#dispoG').innerHTML=A.length&&r.semaineDispo?`<details class="scard" style="margin-top:12px"><summary>🗓️ Disponibilités · semaine ${esc(semTxt(r.semaineDispo))} : <b>${ok.length}/${A.length}</b> ont répondu</summary>
+     ${ok.length?`<ul class="alerts">${ok.map(c=>`<li style="border-left-color:var(--acc2)"><b>${esc(c.prenom)}</b> : ${joursTxt(c.dispos.jours)}</li>`).join('')}</ul>`:''}
+     ${non.length?`<p class="hint">Pas encore répondu (limite ${esc(limTxt(r.limiteDispo))}) : ${non.map(c=>esc(c.prenom)).join(', ')}</p>`:''}
+     ${pl.length?`<p style="margin:6px 0 0"><b>Semaines à venir</b> : ${pl.map(c=>`${esc(c.prenom)} : ${c.dispos.semaines.map(x=>`${esc(jCourt(x.lundi))} ${esc(MC[parse(x.lundi).getMonth()])} ${esc(NIV[x.n])}${x.m?' ('+esc(x.m)+')':''}`).join(', ')}`).join(' · ')}</p>`:'<p class="hint">Semaines à venir : rien de signalé.</p>'}</details>`:''}
   const cm=r.commentaires||[];
   $('#comms').innerHTML=`<h2 style="font-size:28px;margin-top:24px">Derniers commentaires</h2>`+(cm.length?`<ul class="tasks">`+cm.map(c=>`<li class="task"><div class="trow"><div class="tx" style="padding-left:6px"><div class="ts">${esc(c.qui)} · ${esc(c.date)} · ${esc(c.seance)} · ${esc(c.quoi)}</div><div style="white-space:pre-wrap">${esc(c.texte)}</div></div></div></li>`).join('')+'</ul>':'<p class="hint">Aucun commentaire pour l\'instant.</p>');
   const rc=v=>v>=9?'#7a1c14':v>=7?'#0F2E24':'#5F8F6B',rs=r.rpes||[];$('#comms').insertAdjacentHTML('beforeend',rs.length?`<h2 style="font-size:28px;margin-top:24px">RPE des 14 derniers jours</h2><p class="hint">Par coaché et par séance. Foncé = dur (7-8), rouge = très dur (9-10).</p>`+rs.map(g=>`<div style="margin-bottom:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)"><div class="ts"><b>${esc(g.qui)}</b> · ${esc(g.date)} · ${esc(g.seance||'')}${g.global!=null?` · séance <b>${g.global}/10</b>`:''}${g.doigts!==''&&g.doigts!=null?` · doigts ${esc(g.doigts)}/10`:''}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${(g.items||[]).map(i=>`<span class="chip rchip" style="background:${rc(i.rpe)};color:#fff">${esc(i.nom)} <b>${i.rpe}</b></span>`).join('')}</div></div>`).join(''):'');const xs=r.exos||[];$('#comms').insertAdjacentHTML('beforeend',xs.length?`<h2 style="font-size:28px;margin-top:24px">Exercices (28 derniers jours)</h2><p class="hint">Tous les coachés. En haut : douleurs, puis les exercices les plus sautés. Écart = RPE ressenti moins effort visé (+ = plus dur que prévu).</p><div class="scroll"><table class="tbl"><thead><tr><th>Exercice</th><th class="n">Faits</th><th class="n">RPE moy.</th><th class="n">Écart</th><th class="n">Douleurs</th><th class="n">Comm.</th></tr></thead><tbody>`+xs.map(x=>`<tr${x.douleurs>=2||(x.ecart!=null&&Math.abs(x.ecart)>=3)?' class="warn"':''}><td>${esc(x.nom)}</td><td class="n">${x.prevus!=null?x.fait+'/'+x.prevus+(x.taux!=null?' <small>('+x.taux+' %)</small>':''):x.fait}</td><td class="n">${x.rpe==null?'–':x.rpe+' <small>('+x.n+')</small>'}</td><td class="n">${x.ecart==null?'–':(x.ecart>0?'+':'')+x.ecart}</td><td class="n">${x.douleurs||''}</td><td class="n">${x.notes||''}</td></tr>`).join('')+'</tbody></table></div>':'');
