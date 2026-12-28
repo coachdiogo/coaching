@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Appli coachés v1</title>
+<title>Carnet de grimpe</title>
 <meta name="claude:search" content="Appli mobile de coaching escalade, démo cliquable : séance du jour avec consignes et chrono, bilan RPE, score total, messagerie coach-coaché avec envoi de vidéos, et tableau de bord coach avec alertes. Bandeau vert forêt à courbes de niveau, accents vert lichen.">
 <meta name="theme-color" content="#0F2E24">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,7 +11,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Coaching">
+<meta name="apple-mobile-web-app-title" content="Carnet de grimpe">
+<meta name="application-name" content="Carnet de grimpe">
 <script>window.CONFIG=window.CONFIG||{}</script>
 <script src="config.js" onerror="void 0"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +41,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .ring b{position:absolute;top:0;left:0;right:0;height:72px;display:grid;place-items:center;font:800 27px "Barlow Condensed",sans-serif;color:#C8F051}
 .ring small{display:block;margin-top:4px;font-size:11px;line-height:1.2;white-space:nowrap;text-align:center}
 .days{display:flex;gap:4px;padding:14px 0 2px}
-.day{flex:1 1 0;min-width:0;border:0;border-radius:12px;background:rgba(238,235,228,.12);color:#EEEBE4;padding:6px 1px;min-height:58px;text-align:center}.rep{margin-top:6px;font-size:13px}.rep input{font:inherit;padding:4px 6px;width:70%;margin-right:4px}.repb{display:block;width:100%;text-align:left;border:0;font:inherit;font-weight:600}.lcard{background:#FFF7E8;border-left:4px solid #E8A33D;border-radius:12px;padding:12px 14px}.ts.last{font-size:12px;opacity:.75;margin-top:2px}.drow{padding:0 10px 10px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dbtn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;font-size:14px;border-radius:99px;padding:6px 12px}.dbtn.on{background:#C8F051;color:#0F2E24;border-color:#C8F051;font-weight:700;text-decoration:none}.drow .zones button{padding:5px 10px;font-size:13px}.zones{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.zones button,.yn button{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600}.zones button[aria-pressed=true],.yn button[aria-pressed=true]{background:#C8F051;color:#0F2E24;border-color:#C8F051}.yn{display:flex;gap:8px}.day em{display:block;font-style:normal;font-size:18px;line-height:1.3}
+.day{flex:1 1 0;min-width:0;border:0;border-radius:12px;background:rgba(238,235,228,.12);color:#EEEBE4;padding:6px 1px;min-height:58px;text-align:center}.rep{margin-top:6px;font-size:13px}.rep input{font:inherit;padding:4px 6px;width:70%;margin-right:4px}.repb{display:block;width:100%;text-align:left;border:0;font:inherit;font-weight:600}.lcard{background:transparent;border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:12px;padding:12px 14px;color:var(--ink)}.ts.last{font-size:12px;opacity:.75;margin-top:2px}.drow{padding:0 10px 10px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dbtn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;font-size:14px;border-radius:99px;padding:6px 12px}.dbtn.on{background:#C8F051;color:#0F2E24;border-color:#C8F051;font-weight:700;text-decoration:none}.drow .zones button{padding:5px 10px;font-size:13px}.zones{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.zones button,.yn button{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600}.zones button[aria-pressed=true],.yn button[aria-pressed=true]{background:#C8F051;color:#0F2E24;border-color:#C8F051}.yn{display:flex;gap:8px}.day em{display:block;font-style:normal;font-size:18px;line-height:1.3}
 .day span{display:block;font-size:11px;opacity:.9}.day strong{display:block;font:800 18px/1.1 "Barlow Condensed",sans-serif}#apercu .aprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}#apercu select{font:inherit;padding:6px 8px;border-radius:8px}#apercu .task.today{outline:2px solid #C8F05A}#hello .sig{opacity:.75;font-size:.9em}
 .day[aria-pressed=true]{background:#C8F051;color:#0F2E24}
 .day i{display:block;height:4px;margin:3px 10px 0;border-radius:2px;background:rgba(255,255,255,.35)}
@@ -115,6 +116,7 @@ body.kb .tm{display:none}
 .lk2{background:none!important;color:#C8F051!important;font:600 15px Inter,sans-serif!important;text-transform:none!important;text-decoration:underline;min-height:44px!important}
 #login input[hidden],#login form[hidden]{display:none}
 #lMsg{min-height:44px;margin-top:12px;font-size:14px}
+.part{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.85;margin-top:10px}.part input{width:auto;margin:0}.calb{padding:10px 16px 0}.calc{border:1px solid var(--acc2);border-radius:14px;padding:10px 12px}.calline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}.calline span{flex:1 1 140px}.calline .dbtn{text-decoration:none}.calr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;font-size:14px}.calr input{width:auto}
 .lk{background:none;border:0;color:var(--acc2);text-decoration:underline;padding:0;font-size:12px;min-height:auto}
 .tabs{display:flex;gap:6px;margin-top:12px}
 .tabs button{flex:1;min-height:44px;border:0;border-radius:12px;background:rgba(238,235,228,.12);color:#EEEBE4;font-weight:600;position:relative}
@@ -194,6 +196,7 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
     <input type="password" id="n2" autocomplete="new-password" placeholder="Le même, encore une fois" required minlength="8">
     <button id="nBtn">Enregistrer et entrer</button>
   </form>
+  <label class="part"><input type="checkbox" id="lPart"> Ordinateur partagé : me déconnecter en fermant</label>
   <div id="lMsg" aria-live="polite"></div>
 </div></div>
 <div class="demo" id="demo" hidden>Démo : lea@exemple.fr (coachée) ou coach@exemple.fr (toi), mot de passe grimpe2027. Rien n'est envoyé.</div>
@@ -220,8 +223,10 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
 <main class="wrap">
 <div class="view" id="vSeance">
   <div class="other" id="other" hidden></div>
+  <section class="sec calb" id="calBox" hidden></section>
   <section class="sec" id="repBan" hidden></section>
   <section class="sec" id="lendemain" hidden></section>
+  <section class="sec" id="retourBox" hidden></section>
   <section class="sec" id="repBox" hidden></section>
   <section class="sec" id="session"></section>
   <section class="sec bilan" id="bilan">
@@ -324,7 +329,7 @@ const loc=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const parse=j=>new Date(j+'T12:00:00');
 const hm=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0')};
 const IS_GAS=typeof google!=='undefined'&&!!google.script,API_URL=(window.CONFIG||{}).API_URL||'',IS_DEMO=!IS_GAS&&!API_URL;
-let tok='';try{tok=localStorage.getItem('coach-tok')||''}catch(e){}
+let tok='';try{tok=sessionStorage.getItem('coach-tok')||localStorage.getItem('coach-tok')||''}catch(e){try{tok=localStorage.getItem('coach-tok')||''}catch(x){}}
 let cur=loc(new Date()),D=null,draft={},view='',chatWith='',poll=null,fichier=null;
 
 /* ===== démo : même API que le serveur, données sur ce téléphone ===== */
@@ -374,16 +379,18 @@ const DEMO=(()=>{
     definirMotDePasse:(t,p)=>p.length<8?{erreur:'8 caractères minimum.'}:(st.pw=st.pw||{},st.pw[t==='demo-coach'?'coach@exemple.fr':'lea@exemple.fr']=p,save(),{ok:true}),
     deconnexion:()=>({ok:true}),
     verifierCode:(m,c)=>c.trim()==='123456'&&(m==='lea@exemple.fr'||m==='coach@exemple.fr')?{ok:true,token:m==='coach@exemple.fr'?'demo-coach':'demo-lea',creerMotDePasse:true}:{ok:false,msg:'Code faux.'},
+    envoyerRetour:()=>(st.retour=1,save(),{ok:true}),
+    planifierHeures:(t,h)=>(st.heures=h,save(),{ok:true,heures:h}),
     getJours:(t,ds)=>({jours:(ds||[]).map(d=>DEMO.getJour(t,d))}),
     getJour:(t,date)=>{const w=who();if(!w)return{deconnecte:true};if(w==='coach')return{coach:true,messagerie:false,prenom:'Coach',signature:'Grimpe constant, progresse vraiment.'};
       if(!date||date>DIM)date=AUJ;if(date<START)date=START;cur=date;const l=add(date,-((parse(date).getDay()+6)%7));
-      const sem=[...Array(7)].map((_,i)=>{const d=add(l,i),s=seance(d);return{date:d,code:s?s.code:'',titre:s?s.titre:'',type:s?typ(s.code):'repos',fait:s?s.taches.filter(x=>st.fait[d+'|'+x.code]).length+(st.bil[d]?1:0):0,total:s?s.taches.length+1:0}});
-      st.notes=st.notes||{};return{messagerie:false,email:'lea@exemple.fr',notes:Object.keys(st.notes).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.notes[k],o),{}),reponse:((st.rep||{})[date]&&((st.replu=st.replu||{})[date]=1,save()),(st.rep||{})[date]||''),nouvellesReponses:Object.keys(st.rep||{}).filter(d=>st.rep[d]&&d!==date&&!(st.replu||{})[d]).sort(),dernier:(()=>{const o={},sd=seance(date);if(!sd)return o;const w=new Set(sd.taches.map(t=>t.code));for(let i=1;i<=60&&w.size;i++){const j=add(date,-i),s=seance(j);if(!s)continue;s.taches.forEach(t=>{const k=j+'|'+t.code;if(!w.has(t.code))return;const r=(st.rpes||{})[k],n=(st.notes||{})[k]||'';if(!st.fait[k]&&r==null&&!n)return;o[t.code]={date:j,dose:t.dose||'',rpe:r==null?'':r,note:n,douleur:(st.dlr||{})[k]||''};w.delete(t.code)})}return o})(),lendemain:(()=>{for(let i=1;i<=3;i++){const j=add(AUJ,-i);if((st.fait&&Object.keys(st.fait).some(k=>k.startsWith(j+'|')&&st.fait[k]))||st.bil[j])return(st.dlr||{})[j+'|_lendemain']?null:j}return null})(),douleurs:Object.keys(st.dlr||{}).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.dlr[k],o),{}),rpes:Object.keys(st.rpes||{}).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.rpes[k],o),{}),sm:sm(),auj:AUJ,reposEntraine:!!(st.repos&&st.repos[date]),prenom:'Léa',signature:'Grimpe constant, progresse vraiment.',date,seance:seance(date),semaine:sem,fait:Object.keys(st.fait).filter(k=>k.startsWith(date+'|')&&st.fait[k]).map(k=>k.split('|')[1]),bilan:st.bil[date]||null,score:sm().score,nonLus:nl('coaché'),seuils:{gene:3,alerte:5}}},
+      const sem=[...Array(7)].map((_,i)=>{const d=add(l,i),s=seance(d);return{date:d,code:s?s.code:'',titre:s?s.titre:'',type:s?typ(s.code):'repos',duree:s?s.duree||'':'',fait:s?s.taches.filter(x=>st.fait[d+'|'+x.code]).length+(st.bil[d]?1:0):0,total:s?s.taches.length+1:0}});
+      st.notes=st.notes||{};return{heures:st.heures||{},retour:date===AUJ&&!st.retour?{jour:AUJ}:null,messagerie:false,email:'lea@exemple.fr',notes:Object.keys(st.notes).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.notes[k],o),{}),reponse:((st.rep||{})[date]&&((st.replu=st.replu||{})[date]=1,save()),(st.rep||{})[date]||''),nouvellesReponses:Object.keys(st.rep||{}).filter(d=>st.rep[d]&&d!==date&&!(st.replu||{})[d]).sort(),dernier:(()=>{const o={},sd=seance(date);if(!sd)return o;const w=new Set(sd.taches.map(t=>t.code));for(let i=1;i<=60&&w.size;i++){const j=add(date,-i),s=seance(j);if(!s)continue;s.taches.forEach(t=>{const k=j+'|'+t.code;if(!w.has(t.code))return;const r=(st.rpes||{})[k],n=(st.notes||{})[k]||'';if(!st.fait[k]&&r==null&&!n)return;o[t.code]={date:j,dose:t.dose||'',rpe:r==null?'':r,note:n,douleur:(st.dlr||{})[k]||''};w.delete(t.code)})}return o})(),lendemain:(()=>{for(let i=1;i<=3;i++){const j=add(AUJ,-i);if((st.fait&&Object.keys(st.fait).some(k=>k.startsWith(j+'|')&&st.fait[k]))||st.bil[j])return(st.dlr||{})[j+'|_lendemain']?null:j}return null})(),douleurs:Object.keys(st.dlr||{}).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.dlr[k],o),{}),rpes:Object.keys(st.rpes||{}).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.rpes[k],o),{}),sm:sm(),auj:AUJ,reposEntraine:!!(st.repos&&st.repos[date]),prenom:'Léa',signature:'Grimpe constant, progresse vraiment.',date,seance:seance(date),semaine:sem,fait:Object.keys(st.fait).filter(k=>k.startsWith(date+'|')&&st.fait[k]).map(k=>k.split('|')[1]),bilan:st.bil[date]||null,score:sm().score,nonLus:nl('coaché'),seuils:{gene:3,alerte:5}}},
     getProfil:(t,em)=>{const r=DEMO_API._getProfil();if(!em)return r;
       const su=[...Array(28)].map((_,i)=>add(AUJ,-i-1)).filter(d=>d>=START).map(d=>{const s=seance(d);if(!s)return null;const b=st.bil[d];
         const ex=s.taches.map(x=>({nom:x.nom,fait:!!st.fait[d+'|'+x.code],rpe:(st.rpes||{})[d+'|'+x.code],note:(st.notes||{})[d+'|'+x.code]||'',douleur:(st.dlr||{})[d+'|'+x.code]||''}));
         return{date:d,futur:false,titre:s.titre,type:typ(s.code),effort:s.effort||'',faits:ex.filter(e=>e.fait).length,total:ex.length,rpeBilan:b?b.rpe:'',rpeMoyExos:'',commentaire:b?b.commentaire||'':'',reponse:(st.rep||{})[d]||'',exos:ex.filter(e=>e.fait||e.rpe!=null||e.note||e.douleur)}}).filter(Boolean);
-      return Object.assign(r,{prenom:em==='lea@exemple.fr'?'Léa':em.split('@')[0],email:em,statut:'actif',debut:START,suivi:su,alertesExos:[{type:'lourd',texte:'Suspensions 20 mm : charge trop lourde ? RPE 9 le 19/12, 9 le 16/12 pour un effort visé de 6-7 (séance). À vérifier.'}]})},
+      return Object.assign(r,{heures:st.heures||{},prenom:em==='lea@exemple.fr'?'Léa':em.split('@')[0],email:em,statut:'actif',debut:START,suivi:su,alertesExos:[{type:'lourd',texte:'Suspensions 20 mm : charge trop lourde ? RPE 9 le 19/12, 9 le 16/12 pour un effort visé de 6-7 (séance). À vérifier.'}]})},
     _getProfil:()=>{const T=(d,q,t,r,c)=>({date:d,qualite:q,test:t,resultat:r,cote:c,repere:q==='Force doigts'?'124 %PC':q==='Force tirage'?'127 %PC':''}),d2=add(START,14);
       const hist=[];for(let d=parse(START);loc(d)<=AUJ;d.setMonth(d.getMonth()+1,1)){const s=sm(loc(d));hist.push({mois:s.mois,score:s.score,enCours:loc(d).slice(0,7)===AUJ.slice(0,7)})}
       return{sm:sm(),hist,cotes:['5a','5b','5c','6a','6a+','6b','6b+','6c','6c+','7a','7a+','7b','7b+','7c','7c+','8a','8a+','8b','8b+','8c'],cible:'7a',actuelle:'6b',vise:{'Force doigts':'7a','Technique':'7a+','Mental':'6c+'},
@@ -420,20 +427,34 @@ const DEMO=(()=>{
   return DEMO_API;
 })();
 const OFF={erreur:'Pas de réseau. Réessaie quand tu captes.',horsLigne:true};
-const VERSION_PAGE='2026-12-27a'; // à changer en même temps que VERSION_ dans Code.gs
+const VERSION_PAGE='2026-12-28b'; // à changer en même temps que VERSION_ dans Code.gs
 const SKEL='<div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk sk2"></div><div class="sk sk2"></div><div class="sk sk2"></div>';
 const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
   :IS_GAS?new Promise(res=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>res(String(e&&e.message||e).match(/network|réseau|NetworkError/i)?OFF:{erreur:'Erreur serveur : '+(e&&e.message||e)}))[fn](...a))
   :fetch(API_URL,{method:'POST',body:JSON.stringify({fn,args:a})}).then(r=>r.json()).catch(()=>OFF);
 /* ---- hors réseau : séance gardée en mémoire, coches et bilans mis en file puis envoyés au retour du réseau ---- */
-const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// Ordinateur partagé : tout est gardé dans l'onglet seulement (effacé à la fermeture), rien dans la mémoire durable du navigateur
+const STO=()=>{try{return sessionStorage.getItem('coach-partage')==='1'?sessionStorage:localStorage}catch(e){return localStorage}};
+const LS={get:(k,d)=>{try{return JSON.parse(STO().getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{STO().setItem(k,JSON.stringify(v))}catch(e){}}};
+// Efface tout ce qui appartient au compte (séances gardées, fiche, tableau de bord, heures, session). Garde la démo et le chrono.
+function purgeLocal(){[localStorage,sessionStorage].forEach(s=>{try{Object.keys(s).filter(k=>k.startsWith('coach-')&&k!=='coach-demo'&&k!=='coach-chrono').forEach(k=>s.removeItem(k))}catch(e){}})}
+// Nouvelle connexion : on envoie d'abord ce qui attendait (avec la session de son auteur), puis on repart de zéro
+async function connecte(t){const p=!!($('#lPart')&&$('#lPart').checked);await viderFile();purgeLocal();tok=t;D=null;BIB=null;
+  try{if(p){sessionStorage.setItem('coach-partage','1');sessionStorage.setItem('coach-tok',t)}else localStorage.setItem('coach-tok',t)}catch(x){}}
+const RECHARGE=()=>!IS_GAS&&!IS_DEMO;
+// Efface de l'écran tout ce qui venait du compte précédent (utile quand la page ne peut pas se recharger)
+function viderEcran(){['session','days','calBox','repBox','repBan','retourBox','lendemain','other','prof','fiche','alerts','kpis','tbl','comms','clist','chatThread','bList','hello','wkTxt','wkLoad','recru'].forEach(i=>{const e=document.getElementById(i);if(e)e.innerHTML=''});
+  ['com','dur'].forEach(i=>{const e=document.getElementById(i);if(e)e.value=''})}
 async function envoyer(fn,...a){const r=await api(fn,...a);if(r&&r.horsLigne){const q=LS.get('coach-file',[]);q.push([fn,a]);LS.set('coach-file',q);majFile();return{ok:true,enAttente:true}}return r}
 async function viderFile(){const q=LS.get('coach-file',[]);if(!q.length||IS_DEMO)return;const reste=[];for(const [fn,a] of q){const r=await api(fn,...a);if(r&&r.horsLigne)reste.push([fn,a])}LS.set('coach-file',reste);majFile()}
 function majFile(){const n=LS.get('coach-file',[]).length;const e=$('#file');if(e){e.hidden=!n;e.textContent=n+' envoi(s) en attente de réseau. Ils partiront tout seuls.'}}
 window.addEventListener('online',()=>{viderFile().then(()=>load())});
 $('#demo').hidden=!IS_DEMO;
 function showErr(m){const e=$('#err');e.hidden=!m;e.textContent=m||''}
-function logout(serveur){if(serveur&&tok)api('deconnexion',tok);BIB=null;try{localStorage.removeItem('coach-tok');Object.keys(localStorage).filter(k=>(k.startsWith('coach-jour-')||k==='coach-profil'||k==='coach-bib'||k==='coach-dash')).forEach(k=>localStorage.removeItem(k))}catch(e){}tok='';D=null;clearInterval(poll);ecran('fMdp');$('#login').classList.remove('off')}
+async function logout(serveur){
+  if(serveur){await viderFile();if(LS.get('coach-file',[]).length){showErr('Tes dernières saisies ne sont pas encore parties (pas de réseau). Reconnecte-toi au réseau, puis déconnecte-toi.');return}}
+  const t=tok;BIB=null;purgeLocal();viderEcran();tok='';D=null;clearInterval(poll);ecran('fMdp');$('#login').classList.remove('off');
+  if(serveur&&t){await api('deconnexion',t);if(RECHARGE())location.reload()}}
 
 /* ===== navigation ===== */
 function tabs(){const nl=D.coach?0:D.nonLus||0;
@@ -491,7 +512,7 @@ const api=(fn,...a)=>{const p=api0(fn,...a);p.then(r=>{if(r&&r.ok)apresEcriture(
 /* précharge TOUTE la semaine (jours passés + jours à venir), en parallèle : demain matin, la séance s'affiche sans attendre */
 async function prefetch(r){const liste=(r.semaine||[]).map(x=>x.date);
   // samedi ou dimanche (semaine suivante visible) : + les 7 jours suivants
-  const a=new Date((r.auj||r.date)+'T12:00:00'),wd=a.getDay();if(wd===6||wd===0){a.setDate(a.getDate()+(wd===6?2:1));for(let i=0;i<7;i++){const l=loc(a);if(liste.indexOf(l)<0)liste.push(l);a.setDate(a.getDate()+1)}}
+  const a=new Date((r.auj||r.date)+'T12:00:00'),fin=new Date(a);fin.setDate(fin.getDate()+(7-fin.getDay())%7);if(!r.futurOk&&r.limite&&r.limite>loc(fin)){a.setDate(a.getDate()+((8-a.getDay())%7||7));for(let i=0;i<7;i++){const l=loc(a);if(liste.indexOf(l)<0)liste.push(l);a.setDate(a.getDate()+1)}}
   const todo=liste.filter(d=>{if(d===r.date)return false;const o=LS.get('coach-jour-'+d,null);return !(o&&o.maj===r.auj)});if(!todo.length)return;
   // UN seul appel pour tous les jours manquants
   const y=await api('getJours',tok,todo);(y&&y.jours||[]).forEach((z,i)=>{if(z&&!z.erreur&&!z.horsLigne&&!z.deconnecte&&z.date===todo[i]){z.maj=r.auj;z._t=Date.now();LS.set('coach-jour-'+z.date,z)}})}
@@ -502,11 +523,43 @@ window.addEventListener('unhandledrejection',e=>{try{showErr('Erreur : '+((e.rea
 function renderLendemain(){const el=$('#lendemain'),j=D.lendemain;if(!j||D.date!==D.auj||D.coach){el.hidden=true;return}
   const d=parse(j),open=window._lOpen;el.hidden=false;
   el.innerHTML=`<div class="lcard"><b>Une douleur depuis ta séance de ${JOURS[d.getDay()].toLowerCase()} ?</b><div class="drow" style="padding:8px 0 0">${open?ZONES.map(x=>`<span class="zones"><button data-lz="${x}">${x}</button></span>`).join('')+'<button class="dbtn" data-lz="_annul">annuler</button>':'<button class="dbtn" data-lz="non" style="font-size:15px">Non, rien</button><button class="dbtn" data-lz="_oui" style="font-size:15px">Oui, où ?</button>'}</div></div>`}
+/* retour de la semaine : une question, une fois par semaine, facile à passer */
+function renderRetour(){const el=$('#retourBox'),x=D.retour;if(!x||D.coach||D.date!==D.auj){el.hidden=true;return}el.hidden=false;
+  el.innerHTML=`<div class="lcard"><b>Ton retour de la semaine</b><p class="hint" style="margin:4px 0 8px">L'appli et tes exercices : ce qui marche, ce qui coince ? Ton coach le lit avant de préparer ta semaine.</p><textarea id="retTxt" rows="3" maxlength="2000" style="width:100%"></textarea><div class="drow" style="padding:8px 0 0"><button class="dbtn" data-ret="envoyer" style="font-size:15px">Envoyer</button><button class="dbtn" data-ret="passer" style="font-size:15px">Pas cette semaine</button></div></div>`}
+/* Agenda : la personne choisit une heure par jour d'entraînement (retenue d'une semaine à l'autre, visible par le coach),
+   puis ajoute sa semaine à l'agenda du téléphone en une touche (fichier .ics servi par le serveur). Séparable du reste. */
+let calEdit=false;
+function renderCal(){const el=$('#calBox');if(!el)return;const auj=loc(new Date()),base=API_URL||D.exec||(IS_DEMO?'#demo':'');
+  const fut=(D.semaine||[]).filter(x=>x.code&&x.date>=auj);if(D.coach||!base||!fut.length){el.hidden=true;return}
+  const H=Object.assign({},LS.get('coach-cal-h2',{}),D.heures||{}),deja=LS.get('coach-cal',{}),k=x=>x.date+'|'+x.code,wd=x=>String(parse(x.date).getDay());
+  const reste=fut.filter(x=>!deja[k(x)]),choisi=fut.every(x=>H[wd(x)]);
+  if(!reste.length&&!calEdit){el.hidden=true;return}el.hidden=false;
+  const NOMT={grimpe:'Grimpe',renfo:'Renfo',mobilite:'Mobilité'},tit=x=>x.titre||NOMT[x.type]||'Séance',app=IS_GAS?'':location.origin+location.pathname,z=n=>String(n).padStart(2,'0');
+  const hr=x=>H[wd(x)]||'18:00',jr=x=>{const d=parse(x.date);return JOURS[d.getDay()].slice(0,3).toLowerCase()+' '+d.getDate()};
+  const ics=l=>base+'?ics=1&ev='+encodeURIComponent(JSON.stringify(l.map(x=>[x.date,hr(x),+x.duree||60,tit(x)])))+(app?'&l='+encodeURIComponent(app):'');
+  const gg=x=>{const a=parse(x.date),[h,m]=hr(x).split(':').map(Number);a.setHours(h,m,0,0);const b=new Date(a.getTime()+(+x.duree||60)*6e4),f=t=>t.getFullYear()+z(t.getMonth()+1)+z(t.getDate())+'T'+z(t.getHours())+z(t.getMinutes())+'00';
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Escalade · '+tit(x))+'&dates='+f(a)+'/'+f(b)+(app?'&details='+encodeURIComponent('Ta séance est dans Carnet de grimpe : '+app):'')};
+  if(calEdit||!choisi){const ici=fut.find(x=>x.date===cur);
+    el.innerHTML=`<div class="calc"><b>📅 À quelle heure tu t'entraînes ?</b><p class="hint" style="margin:2px 0 6px">Une fois suffit : l'appli garde tes heures pour les semaines suivantes, et ton coach les voit.</p>
+      ${fut.map(x=>`<label class="calr"><span>${esc(jr(x))} · ${esc(tit(x))}</span><input type="time" step="900" data-wd="${wd(x)}" value="${esc(hr(x))}"></label>`).join('')}
+      <div class="drow" style="padding:8px 0 2px;gap:12px;align-items:center"><button class="dbtn" id="calOk">Enregistrer mes heures</button>${choisi?'<button class="lk" id="calNo">Annuler</button>':''}</div>
+      ${ici?`<p class="hint" style="margin-top:6px">Juste aujourd'hui : <a class="lk" href="${esc(ics([ici]))}" target="_blank" rel="noopener" data-cal="${esc(k(ici))}">fichier agenda</a> · <a class="lk" href="${esc(gg(ici))}" target="_blank" rel="noopener" data-cal="${esc(k(ici))}">Google Agenda</a></p>`:''}</div>`;
+    $('#calOk').onclick=()=>{const n=Object.assign({},H);el.querySelectorAll('input[data-wd]').forEach(i=>{if(/^\d{1,2}:\d{2}$/.test(i.value))n[i.dataset.wd]=i.value});
+      D.heures=n;LS.set('coach-cal-h2',n);LS.set('coach-jour-'+cur,D);calEdit=false;renderCal();envoyer('planifierHeures',tok,n)};
+    if($('#calNo'))$('#calNo').onclick=()=>{calEdit=false;renderCal()};
+  }else{
+    el.innerHTML=`<div class="calc calline"><span>📅 ${reste.map(x=>esc(jr(x))+' '+esc(hr(x))).join(' · ')}</span>
+      <a class="dbtn" href="${esc(ics(reste))}" target="_blank" rel="noopener" data-cal="${esc(reste.map(k).join(','))}">Ajouter à mon agenda</a><button class="lk" id="calEd">changer</button></div>`;
+    $('#calEd').onclick=()=>{calEdit=true;renderCal()};
+  }
+  el.querySelectorAll('[data-cal]').forEach(a=>a.addEventListener('click',()=>{const d=LS.get('coach-cal',{});a.dataset.cal.split(',').forEach(x=>d[x]=1);
+    const vieux=loc(new Date(Date.now()-30*864e5));Object.keys(d).forEach(x=>{if(x.slice(0,10)<vieux)delete d[x]});LS.set('coach-cal',d);setTimeout(()=>{calEdit=false;renderCal()},600)}));
+}
 function render(){
   const d=parse(D.date);cur=D.date;
-  renderLendemain();
+  renderLendemain();renderRetour();renderCal();
   {const nr=(D.nouvellesReponses||[]).filter(x=>x!==D.date),rb=$('#repBan');rb.hidden=!nr.length;if(nr.length){const x=parse(nr[nr.length-1]);rb.innerHTML=`<button class="lcard repb" data-d="${nr[nr.length-1]}">💬 Ton coach t'a répondu (séance de ${JOURS[x.getDay()].toLowerCase()} ${x.getDate()}) : voir</button>`}
-   const bx=$('#repBox');bx.hidden=!D.reponse;if(D.reponse)bx.innerHTML=`<div class="lcard" style="background:#EEF6EA;border-left-color:#5F8F6B"><b>Ton coach :</b> ${esc(D.reponse)}</div>`;}
+   const bx=$('#repBox');bx.hidden=!D.reponse;if(D.reponse)bx.innerHTML=`<div class="lcard"><b>Ton coach :</b> ${esc(D.reponse)}</div>`;}
   const A=parse(loc(new Date()));
   {const o=$('#other'),diff=Math.round((d-A)/864e5);o.hidden=!diff;if(diff)o.innerHTML=`<span>${diff<0?'Séance passée':'Aperçu, à venir'} : <b>${JOURS[d.getDay()].toLowerCase()} ${d.getDate()} ${MOIS[d.getMonth()]}</b>${diff<0?' (tu peux encore cocher)':''}</span><button id="today">Revenir à aujourd'hui</button>`;}
   SEM=D.seance&&D.seance.semaine?'Semaine '+String(D.seance.semaine).replace(/^[A-Za-z]+\s*/,''):'';horloge();
@@ -564,6 +617,8 @@ document.addEventListener('click',async e=>{
   if(b.dataset.rp){const sp=b.nextElementSibling;sp.hidden=!sp.hidden;if(!sp.hidden)sp.querySelector('input').focus();return}
   if(b.dataset.rs){const inp=b.previousElementSibling,t=inp.value.trim(),em=apercu.email;b.disabled=true;const r=await api('repondre',tok,em,b.dataset.rs,t);b.disabled=false;
     if(!r||r.erreur){showErr((r&&r.erreur)||'Réponse non envoyée');return}const box=b.closest('.rep');box.innerHTML=t?'<b>Ta réponse :</b> '+esc(t)+' ✓':'Réponse retirée ✓';return}
+  if(b.dataset.ret){const pas=b.dataset.ret==='passer',t=pas?'':($('#retTxt').value||'').trim();if(!pas&&!t){showErr('Écris quelques mots, ou touche « Pas cette semaine ».');return}
+    D.retour=null;LS.set('coach-jour-'+cur,D);renderRetour();const r=await envoyer('envoyerRetour',tok,t,pas);if(r.erreur){showErr(r.erreur);return}if(!pas){const el=$('#retourBox');el.hidden=false;el.innerHTML='<div class="lcard">Merci, c\'est envoyé à ton coach.</div>';setTimeout(()=>{if(!D.retour)el.hidden=true},4000)}return}
   if(b.dataset.lz){const v=b.dataset.lz;if(v==='_oui'){window._lOpen=1;renderLendemain();return}if(v==='_annul'){window._lOpen=0;renderLendemain();return}
     const j=D.lendemain;D.lendemain=null;window._lOpen=0;LS.set('coach-jour-'+cur,D);renderLendemain();const r=await envoyer('douleurExercice',tok,j,'','_lendemain',v);if(r.erreur)showErr(r.erreur);return}
   if(b.dataset.dt){window._dOpen=window._dOpen===b.dataset.dt?null:b.dataset.dt;render();return}
@@ -681,7 +736,7 @@ async function loadProfil(force){const el=$('#prof'),c=LS.get('coach-profil',nul
   LS.set('coach-profil',{r,_t:Date.now()});if(view==='data')showProfil(r)}
 async function loadBib(){if(!BIB){const c=LS.get('coach-bib',null);if(c&&c.exos){BIB=c.exos;renderBib();if(Date.now()-c._t<3600000)return}else $('#bList').innerHTML=SKEL;
   const r=await api('getBibliotheque',tok);if(!r||r.deconnecte)return logout();if(r.erreur||r.horsLigne){if(!BIB)showErr(r.erreur||'Pas de réseau.');return}BIB=r.exos;LS.set('coach-bib',{exos:r.exos,_t:Date.now()})}renderBib()}
-function renderBib(){const q=$('#bQ').value.trim().toLowerCase(),l=BIB.filter(e=>!q||(e.nom+' '+e.cat+' '+e.consignes.join(' ')).toLowerCase().includes(q));
+function renderBib(){const q=$('#bQ').value.trim().toLowerCase(),l=BIB.filter(e=>!q||(e.nom+' '+e.code+' '+e.cat+' '+e.consignes.join(' ')).toLowerCase().includes(q));
   const cats=[...new Set(l.map(e=>e.cat))];
   $('#bList').innerHTML=l.length?cats.map(c=>`<h3 style="font-size:20px;margin-top:18px">${esc(c)}</h3><ul class="tasks">`+l.filter(e=>e.cat===c).map(e=>`<li class="task"><div class="trow"><div class="tx" style="padding-left:6px"><div class="tt">${esc(e.nom)}${e.drive||e.video?' <span class="chip">vidéo</span>':''}</div><div class="ts">${esc(e.dose)}</div></div></div>${fiche(e)}</li>`).join('')+'</ul>').join(''):'<p class="hint">Aucun exercice trouvé.</p>'}
 $('#bQ').addEventListener('input',()=>BIB&&renderBib());
@@ -696,7 +751,7 @@ async function loadApercu(){
   const L=parse(r.lundi),D7=new Date(L);D7.setDate(D7.getDate()+6),auj=loc(new Date());
   const lunAuj=(()=>{const x=new Date();x.setDate(x.getDate()-(x.getDay()+6)%7);return loc(x)})(),futur=r.lundi>lunAuj;
   box.innerHTML=`<h2 style="font-size:28px;margin-top:24px">Planning d'un coaché</h2>
-  <p class="hint">Lecture seule. ${futur?'<b>Semaine à venir : le coaché ne la voit pas encore.</b>':''} Pour modifier : onglets Séances, Semaine type ou Planning de l'Excel.</p>
+  <p class="hint">Lecture seule. ${futur?'<b>Semaine à venir : le coaché ne la voit pas encore.</b>':''} Pour modifier : onglets Séances, Semaine type ou Planning de « Coaching - Planification ».</p>
   <div class="aprow"><select id="apSel">${dash.coaches.map(c=>`<option value="${esc(c.email)}"${c.email===r.email?' selected':''}>${esc(c.prenom)}${c.statut!=='actif'?' ('+esc(c.statut)+')':''}</option>`).join('')}</select>
   <button class="wkarr" id="apPrev" aria-label="Semaine précédente">‹</button><b>${L.getDate()} ${MOIS[L.getMonth()]} → ${D7.getDate()} ${MOIS[D7.getMonth()]}</b><button class="wkarr" id="apNext" aria-label="Semaine suivante">›</button></div>
   <ul class="tasks">${r.jours.map(j=>{const d=parse(j.date);return `<li class="task${j.date===auj?' today':''}"><div class="tx" style="padding:8px 10px"><div class="ts">${JOURS[d.getDay()]} ${d.getDate()}${j.effort?' · effort '+esc(j.effort)+'/10':''}</div><b>${esc(j.titre||'Repos')}</b>${j.exos.length?'<div class="ts" style="margin-top:4px">'+j.exos.map(e=>esc(e.nom)+(e.dose?' <i>('+esc(e.dose)+')</i>':'')).join(' · ')+'</div>':''}${j.note?'<div class="ts" style="margin-top:4px">📝 '+esc(j.note)+'</div>':''}</div></li>`}).join('')}</ul>`;
@@ -728,7 +783,9 @@ async function loadFiche(email){
   const pct=pass.length?Math.round(100*pass.reduce((a,x)=>a+(x.total?x.faits/x.total:0),0)/pass.length):null;
   let h=`<button class="lk" id="fBack">← Tous les coachés</button>
   <h2 style="font-size:34px;margin:8px 0 2px">${esc(r.prenom||email)}</h2><p class="hint">${esc(email)} · ${esc(r.statut||'')}${r.debut?' · suivi depuis le '+esc(String(r.debut).slice(0,10)):''}${pct!=null?' · '+pct+' % des exercices faits sur 28 jours':''}</p>
+  ${(()=>{const hh=r.heures||{},o=[1,2,3,4,5,6,0].filter(j=>hh[j]);return o.length?`<p class="hint">📅 Heures prévues : ${o.map(j=>JOURS[j].slice(0,3).toLowerCase()+' '+esc(hh[j])).join(' · ')}</p>`:''})()}
   <h3 style="margin-top:14px">À regarder</h3>`+(flags.length?`<ul class="alerts">${flags.map(f=>`<li>${f}</li>`).join('')}</ul>`:'<p class="hint">Rien d\'anormal sur les 28 derniers jours.</p>');
+  const rt=r.retours||[];if(rt.length)h+=`<h3 style="margin-top:18px">Ses retours sur l'appli et les exercices</h3><ul class="alerts">${rt.map(x=>`<li style="border-left-color:var(--acc2)"><b>${esc(dateCourte(x.date))}</b> : « ${esc(x.texte)} »</li>`).join('')}</ul>`;
   h+=`<h3 style="margin-top:18px">Ses 28 derniers jours</h3><p class="hint">Effort visé (Excel) contre RPE ressenti (bilan). Rouge = bien plus dur que prévu.</p><div class="scroll"><table class="tbl"><thead><tr><th>Jour</th><th>Séance</th><th class="n">Faits</th><th class="n">Visé</th><th class="n">Ressenti</th><th>Douleur</th><th>Commentaires</th></tr></thead><tbody>`+
     (pass.length?pass.map(x=>{const d=parse(x.date),dur=durs.includes(x),notes=x.exos.filter(e=>e.note||e.rpe!=null||e.douleur).map(e=>esc(e.nom)+(e.rpe!=null&&e.rpe!==''?' RPE '+e.rpe:'')+(e.douleur?' ⚠️ '+esc(e.douleur):'')+(e.note?' : « '+esc(e.note)+' »':'')).join('<br>'),dz=[...new Set(x.exos.filter(e=>e.douleur).flatMap(e=>e.douleur.split(', ')))].join(', ');
       return `<tr${dur?' class="warn"':''}><td>${JOURS[d.getDay()].slice(0,3)} ${d.getDate()}/${d.getMonth()+1}</td><td>${esc(x.titre)}</td><td class="n">${x.faits}/${x.total}</td><td class="n">${esc(x.effort)}</td><td class="n">${x.rpeBilan||(x.rpeMoyExos?'<i>'+x.rpeMoyExos+'</i>':'–')}</td><td>${dz?'⚠️ '+esc(dz):''}</td><td style="min-width:220px">${x.commentaire?'« '+esc(x.commentaire)+' »':''}${x.commentaire&&notes?'<br>':''}${notes}${(x.commentaire||notes)?`<div class="rep">${x.reponse?'<b>Ta réponse :</b> '+esc(x.reponse)+' ':''}<button class="lk" data-rp="${x.date}">${x.reponse?'modifier':'Répondre'}</button><span hidden><input type="text" maxlength="300" value="${esc(x.reponse||'')}" placeholder="Réponse courte"><button class="lk" data-rs="${x.date}">Envoyer</button></span></div>`:''}</td></tr>`}).join(''):'<tr><td colspan="7">Aucune séance passée.</td></tr>')+`</tbody></table></div><p class="hint">Ressenti en italique = moyenne des RPE par exercice (pas de bilan ce jour-là).</p>`;
@@ -742,15 +799,16 @@ async function loadDash(fromCache){
   const k=r.kpi,pct=k.prevus7?Math.round(100*k.bilans7/k.prevus7):0,g=k.grimpeur;
   $('#kpis').innerHTML=[[k.actifs,'coachés actifs'],[k.nouveaux30,'nouveaux sur 30 jours'],[k.bilans7+'/'+k.prevus7,'bilans de séance sur 7 jours',pct],[k.scoreMoyen,'score du mois moyen',k.scoreMoyen],
     [g?g.chauds.length:'–',g?'prospects chauds (veulent être contactés)':'bilan grimpeur : lien à mettre dans Réglages']].map(x=>`<div class="kpi"><b>${esc(x[0])}</b><span>${esc(x[1])}</span>${x[2]!=null?`<div class="bar"><u style="width:${x[2]}%"></u></div>`:''}</div>`).join('');
-  $('#alerts').innerHTML=(r.erreurs||[]).map(a=>`<li style="border-left-color:#c0392b">✏️ Erreur de saisie · ${esc(a)}</li>`).join('')+r.alertes.map(a=>`<li>${esc(a)}</li>`).join('');
+  {const er=r.erreurs||[];$('#alerts').innerHTML=(er.length?`<li style="border-left-color:#c0392b"><details><summary>✏️ <b>${er.length}</b> erreur${er.length>1?'s':''} de saisie dans « Coaching - Planification »</summary>${er.map(a=>`<div style="margin-top:4px">${esc(a)}</div>`).join('')}</details></li>`:'')+r.alertes.map(a=>`<li>${esc(a)}</li>`).join('')+(!er.length&&!r.alertes.length?'<li style="border-left-color:var(--acc2)">Rien d\'urgent. Le détail de chaque coaché est dans sa fiche.</li>':'');}
   $('#tbl').innerHTML='<thead><tr><th>Coaché</th><th class="n">Score</th><th class="n">Bilans 7 j</th><th class="n">Sans bilan</th><th class="n">RPE moy.</th><th class="n">Douleur max</th><th class="n">Messages</th></tr></thead><tbody>'+
-    r.coaches.map(c=>`<tr class="${c.statut==='actif'&&(c.joursSansBilan>=10||c.douleurMax7>=5)?'warn':''}"><td><button class="lk" data-c="${esc(c.email)}" style="font-size:15px">${esc(c.prenom)}</button>${c.statut!=='actif'?' <small>('+esc(c.statut)+')</small>':''}</td><td class="n">${c.score==null?'–':c.score}</td><td class="n">${c.bilans7}/${c.prevus7}</td><td class="n">${c.joursSansBilan} j</td><td class="n">${c.rpe7==null?'–':c.rpe7}</td><td class="n">${c.douleurMax7}/10</td><td class="n">${c.nonLus||''}</td></tr>`).join('')+'</tbody>';
+    r.coaches.map(c=>`<tr class="${c.statut==='actif'&&(c.joursSansBilan>=10||c.douleurMax7>=5)?'warn':''}"><td><button class="lk" data-c="${esc(c.email)}" style="font-size:15px">${esc(c.prenom)}</button>${c.statut!=='actif'?' <small>('+esc(c.statut)+')</small>':''}${(c.alertesExos||[]).length?` <small title="à regarder dans sa fiche">· ${(c.alertesExos||[]).length} à regarder</small>`:''}</td><td class="n">${c.score==null?'–':c.score}</td><td class="n">${c.bilans7}/${c.prevus7}</td><td class="n">${c.joursSansBilan} j</td><td class="n">${c.rpe7==null?'–':c.rpe7}</td><td class="n">${c.douleurMax7}/10</td><td class="n">${c.nonLus||''}</td></tr>`).join('')+'</tbody>';
   const cm=r.commentaires||[];
   $('#comms').innerHTML=`<h2 style="font-size:28px;margin-top:24px">Derniers commentaires</h2>`+(cm.length?`<ul class="tasks">`+cm.map(c=>`<li class="task"><div class="trow"><div class="tx" style="padding-left:6px"><div class="ts">${esc(c.qui)} · ${esc(c.date)} · ${esc(c.seance)} · ${esc(c.quoi)}</div><div style="white-space:pre-wrap">${esc(c.texte)}</div></div></div></li>`).join('')+'</ul>':'<p class="hint">Aucun commentaire pour l\'instant.</p>');
   const rc=v=>v>=9?'#7a1c14':v>=7?'#0F2E24':'#5F8F6B',rs=r.rpes||[];$('#comms').insertAdjacentHTML('beforeend',rs.length?`<h2 style="font-size:28px;margin-top:24px">RPE des 14 derniers jours</h2><p class="hint">Par coaché et par séance. Foncé = dur (7-8), rouge = très dur (9-10).</p>`+rs.map(g=>`<div style="margin-bottom:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)"><div class="ts"><b>${esc(g.qui)}</b> · ${esc(g.date)} · ${esc(g.seance||'')}${g.global!=null?` · séance <b>${g.global}/10</b>`:''}${g.doigts!==''&&g.doigts!=null?` · doigts ${esc(g.doigts)}/10`:''}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${(g.items||[]).map(i=>`<span class="chip rchip" style="background:${rc(i.rpe)};color:#fff">${esc(i.nom)} <b>${i.rpe}</b></span>`).join('')}</div></div>`).join(''):'');const xs=r.exos||[];$('#comms').insertAdjacentHTML('beforeend',xs.length?`<h2 style="font-size:28px;margin-top:24px">Exercices (28 derniers jours)</h2><p class="hint">Tous les coachés. En haut : douleurs, puis les exercices les plus sautés. Écart = RPE ressenti moins effort visé (+ = plus dur que prévu).</p><div class="scroll"><table class="tbl"><thead><tr><th>Exercice</th><th class="n">Faits</th><th class="n">RPE moy.</th><th class="n">Écart</th><th class="n">Douleurs</th><th class="n">Comm.</th></tr></thead><tbody>`+xs.map(x=>`<tr${x.douleurs>=2||(x.ecart!=null&&Math.abs(x.ecart)>=3)?' class="warn"':''}><td>${esc(x.nom)}</td><td class="n">${x.prevus!=null?x.fait+'/'+x.prevus+(x.taux!=null?' <small>('+x.taux+' %)</small>':''):x.fait}</td><td class="n">${x.rpe==null?'–':x.rpe+' <small>('+x.n+')</small>'}</td><td class="n">${x.ecart==null?'–':(x.ecart>0?'+':'')+x.ecart}</td><td class="n">${x.douleurs||''}</td><td class="n">${x.notes||''}</td></tr>`).join('')+'</tbody></table></div>':'');
   $('#dashFoot').innerHTML=esc('Mis à jour : '+r.maj+'. Clique sur un prénom pour ouvrir sa fiche.')
-    +(r.version&&r.version!==VERSION_PAGE?'<br><b style="color:#E67E22">⚠️ La page ('+esc(VERSION_PAGE)+') et le serveur ('+esc(r.version)+') ne sont pas à la même version : refais le collage qui manque (GitHub ou Apps Script).</b>':'')
-    +(r.nbErreursTech?'<br><span style="opacity:.7">⚙️ '+r.nbErreursTech+' erreur'+(r.nbErreursTech>1?'s':'')+' technique'+(r.nbErreursTech>1?'s':'')+' cette semaine (onglet Erreurs des Données).</span>':'');
+    +(r.version&&r.version!==VERSION_PAGE?'<br><b style="color:#ff6b5e">⚠️ La page ('+esc(VERSION_PAGE)+') et le serveur ('+esc(r.version)+') ne sont pas à la même version : refais le collage qui manque (GitHub ou Apps Script).</b>':'')
+    +(r.nbErreursTech?'<br><span style="opacity:.7">⚙️ '+r.nbErreursTech+' erreur'+(r.nbErreursTech>1?'s':'')+' technique'+(r.nbErreursTech>1?'s':'')+' cette semaine (onglet Erreurs de « Coaching - Feedback client·es »).</span>':'')
+    +'<br><span style="opacity:.45;font-size:12px">version '+esc(VERSION_PAGE)+'</span>';
   apercu.email=apercu.email||(r.coaches.find(c=>c.statut==='actif')||r.coaches[0]||{}).email;loadApercu();
   const bars=(t,a)=>{if(!a||!a.length)return'';const mx=Math.max(...a.map(x=>x[1]));return `<h3 style="font-size:20px;margin-top:18px">${t}</h3>`+a.map(x=>`<div class="brow"><span>${esc(x[0])}</span><div class="bar"><u style="width:${Math.round(100*x[1]/mx)}%"></u></div><b>${x[1]}</b></div>`).join('')};
   $('#recru').innerHTML=g?`<h2 style="font-size:28px;margin-top:24px">Bilans et recrutement</h2><div class="kpis">`+[[g.j7,'bilans grimpeur cette semaine'],[g.j30,'sur 30 jours ('+g.total+' au total)'],[g.conversion+' %','bilan → coaché ('+g.convertis+' sur '+g.personnes+')',g.conversion],[g.demarrage?g.demarrage.total:'–','formulaires démarrage remplis']].map(x=>`<div class="kpi"><b>${esc(x[0])}</b><span>${esc(x[1])}</span>${x[2]!=null?`<div class="bar"><u style="width:${x[2]}%"></u></div>`:''}</div>`).join('')+'</div>'
@@ -763,18 +821,18 @@ function ecran(id,msg){forms.forEach(f=>$('#'+f).hidden=f!==id);$('#lMsg').textC
 $('#goCode').onclick=()=>{$('#cMail').value=$('#lMail').value;$('#lCode').hidden=true;$('#lCode').value='';$('#cBtn').textContent='Recevoir mon code';step=1;ecran('fCode')};
 $('#goMdp').onclick=()=>ecran('fMdp');
 $('#fMdp').addEventListener('submit',async e=>{e.preventDefault();$('#lBtn').disabled=true;
-  const r=await api('connexionMotDePasse',$('#lMail').value.trim().toLowerCase(),$('#lPw').value);$('#lBtn').disabled=false;
-  if(r.ok){tok=r.token;try{localStorage.setItem('coach-tok',tok)}catch(x){}$('#lPw').value='';view='';load()}else $('#lMsg').textContent=r.msg||r.erreur||''});
+  const r=await api('connexionMotDePasse',$('#lMail').value.trim().toLowerCase(),$('#lPw').value,!!$('#lPart').checked);$('#lBtn').disabled=false;
+  if(r.ok){await connecte(r.token);$('#lPw').value='';if(RECHARGE()){location.reload();return}view='';load()}else $('#lMsg').textContent=r.msg||r.erreur||''});
 let step=1,mail='';
 $('#fCode').addEventListener('submit',async e=>{e.preventDefault();$('#cBtn').disabled=true;
   if(step===1){mail=$('#cMail').value.trim().toLowerCase();const r=await api('demanderCode',mail);$('#cBtn').disabled=false;$('#lMsg').textContent=r.msg||r.erreur||'';
     if(r.ok){step=2;$('#lCode').hidden=false;$('#lCode').focus();$('#cBtn').textContent='Valider le code'}return}
-  const r=await api('verifierCode',mail,$('#lCode').value);$('#cBtn').disabled=false;
-  if(r.ok){tok=r.token;try{localStorage.setItem('coach-tok',tok)}catch(x){}ecran('fNew');$('#n1').focus()}else $('#lMsg').textContent=r.msg||r.erreur||''});
+  const r=await api('verifierCode',mail,$('#lCode').value,!!$('#lPart').checked);$('#cBtn').disabled=false;
+  if(r.ok){await connecte(r.token);ecran('fNew');$('#n1').focus()}else $('#lMsg').textContent=r.msg||r.erreur||''});
 $('#fNew').addEventListener('submit',async e=>{e.preventDefault();
   if($('#n1').value!==$('#n2').value){$('#lMsg').textContent='Les deux mots de passe ne sont pas pareils.';return}
   $('#nBtn').disabled=true;const r=await api('definirMotDePasse',tok,$('#n1').value);$('#nBtn').disabled=false;
-  if(r.ok){$('#n1').value=$('#n2').value='';ecran('fMdp');view='';load()}else $('#lMsg').textContent=r.erreur||'Erreur.'});
+  if(r.ok){$('#n1').value=$('#n2').value='';if(RECHARGE()){location.reload();return}ecran('fMdp');view='';load()}else $('#lMsg').textContent=r.erreur||'Erreur.'});
 $('#out').onclick=()=>logout(true);
 if(IS_DEMO)$('#lMsg').textContent='Démo : lea@exemple.fr ou coach@exemple.fr, mot de passe : grimpe2027 (ou « Première connexion » avec le code 123456).';
 
