@@ -46,7 +46,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .day i{display:block;height:4px;margin:3px 10px 0;border-radius:2px;background:rgba(255,255,255,.35)}
 .day[aria-pressed=true] i{background:rgba(15,46,36,.25)}
 .day i u{display:block;height:100%;border-radius:2px;background:#C8F051}.day[aria-pressed=true] i u{background:#0F2E24}
-.other{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 16px 0;padding:10px 12px;border-radius:12px;background:#FFF4E5;border:2px solid #e0703a;color:#5a2d0c;font-size:14px}.other[hidden]{display:none}.other button{border:0;border-radius:10px;background:#e0703a;color:#fff;font-weight:700;padding:8px 12px;min-height:40px}
+.other{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 16px 0;padding:10px 12px;border-radius:12px;background:transparent;border:2px solid var(--acc2);color:var(--ink);font-size:14px}.other[hidden]{display:none}.other button{border:0;border-radius:10px;background:#e0703a;color:#fff;font-weight:700;padding:8px 12px;min-height:40px}
 .wknav{display:flex;align-items:center;gap:4px}.wknav .days{flex:1;min-width:0}
 .wkarr{flex:none;width:26px;height:58px;margin-top:12px;border:0;border-radius:10px;background:rgba(238,235,228,.12);color:#EEEBE4;font:800 24px "Barlow Condensed",sans-serif;padding:0}.wkarr:disabled{opacity:.25}
 .week{display:flex;justify-content:space-between;font-size:13px;margin-top:10px;opacity:.95}
@@ -386,7 +386,7 @@ const DEMO=(()=>{
       return Object.assign(r,{prenom:em==='lea@exemple.fr'?'Léa':em.split('@')[0],email:em,statut:'actif',debut:START,suivi:su,alertesExos:[{type:'lourd',texte:'Suspensions 20 mm : charge trop lourde ? RPE 9 le 19/12, 9 le 16/12 pour un effort visé de 6-7 (séance). À vérifier.'}]})},
     _getProfil:()=>{const T=(d,q,t,r,c)=>({date:d,qualite:q,test:t,resultat:r,cote:c,repere:q==='Force doigts'?'124 %PC':q==='Force tirage'?'127 %PC':''}),d2=add(START,14);
       const hist=[];for(let d=parse(START);loc(d)<=AUJ;d.setMonth(d.getMonth()+1,1)){const s=sm(loc(d));hist.push({mois:s.mois,score:s.score,enCours:loc(d).slice(0,7)===AUJ.slice(0,7)})}
-      return{sm:sm(),hist,cotes:['5a','5b','5c','6a','6a+','6b','6b+','6c','6c+','7a','7a+','7b','7b+','7c','7c+','8a','8a+','8b','8b+','8c'],cible:'7a',
+      return{sm:sm(),hist,cotes:['5a','5b','5c','6a','6a+','6b','6b+','6c','6c+','7a','7a+','7b','7b+','7c','7c+','8a','8a+','8b','8b+','8c'],cible:'7a',actuelle:'6b',vise:{'Force doigts':'7a','Technique':'7a+','Mental':'6c+'},
       fiche:{bloc:'6c · flash 6b',voie:'6b+ · flash 6a+',freins:'Peur de la chute, manque de régularité',dispo:'Lundi soir, mercredi soir, samedi matin',tempsMax:'1 h 30',materiel:'Salle de bloc, poutre à la maison',corps:'58 kg · 165 cm · envergure 168 cm',sources:'bilan grimpeur du 18/11, démarrage du 02/12'},
       objectif:{resultat:'Enchaîner mon premier 7a en bloc avant fin avril',cible:'7a',butoir:'2027-04-30',changement:'Oser les mouvements dynamiques sans appréhension',pourquoi:'Je stagne en 6c depuis 2 ans, je veux savoir ce que je vaux avec un vrai plan.',mesure:'Je flashe les 6c de ma salle · je tiens 124 % sur la poutre',minimum:'3 blocs 6c+ enchaînés',seances:'3'},
       tests:[T(START,'Force doigts','T1 suspension 7 s, 20 mm','112 %','6b'),T(START,'Force tirage','T2 traction 2RM','121 %','6c'),T(START,'Endurance doigts','T3a 7/3 jusqu\'à l\'échec','14 suspensions','6b'),T(START,'Puissance','Bloc max dynamique','6a+ réussi','6a+'),T(START,'Technique','Vidéo 3 blocs, grille','pieds bruyants','6c'),T(START,'Mental','Chute haute volontaire','2 / 5 essais','6a'),
@@ -420,7 +420,7 @@ const DEMO=(()=>{
   return DEMO_API;
 })();
 const OFF={erreur:'Pas de réseau. Réessaie quand tu captes.',horsLigne:true};
-const VERSION_PAGE='2026-12-23d'; // à changer en même temps que VERSION_ dans Code.gs
+const VERSION_PAGE='2026-12-27a'; // à changer en même temps que VERSION_ dans Code.gs
 const SKEL='<div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk sk2"></div><div class="sk sk2"></div><div class="sk sk2"></div>';
 const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
   :IS_GAS?new Promise(res=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>res(String(e&&e.message||e).match(/network|réseau|NetworkError/i)?OFF:{erreur:'Erreur serveur : '+(e&&e.message||e)}))[fn](...a))
@@ -437,7 +437,7 @@ function logout(serveur){if(serveur&&tok)api('deconnexion',tok);BIB=null;try{loc
 
 /* ===== navigation ===== */
 function tabs(){const nl=D.coach?0:D.nonLus||0;
-  $('#tabs').innerHTML=(D.coach?[['dash','Tableau de bord'],['chat','Messages']]:[['seance','Séance'],['bib','Exercices'],['data','Tes données'],['chat','Messages'+(nl?`<span class="badge">${nl}</span>`:'')]]).filter(x=>x[0]!=='chat'||D.messagerie!==false).map(([k,v])=>`<button data-v="${k}" aria-pressed="${view===k}">${v}</button>`).join('')}
+  $('#tabs').innerHTML=(D.coach?[['dash','Tableau de bord'],['bib','Exercices'],['chat','Messages']]:[['seance','Séance'],['data','Tes données'],['chat','Messages'+(nl?`<span class="badge">${nl}</span>`:'')]]).filter(x=>x[0]!=='chat'||D.messagerie!==false).map(([k,v])=>`<button data-v="${k}" aria-pressed="${view===k}">${v}</button>`).join('')}
 function go(v){view=v;clearInterval(poll);
   $('#vSeance').hidden=v!=='seance';$('#vChat').hidden=v!=='chat';$('#vDash').hidden=v!=='dash';$('#vBib').hidden=v!=='bib';$('#vData').hidden=v!=='data';
   document.body.classList.toggle('nochrono',v!=='seance');tabs();
@@ -450,17 +450,28 @@ function show(r){
   D=r;initPush();
   $('#hello').innerHTML=(D.signature?'<span class="tag">'+esc(D.signature)+'</span>':'')+'Salut '+esc(String(D.prenom||'').trim().split(/\s+/)[0]);
   $('#cHead').hidden=$('#ringBox').hidden=!!D.coach;
-  if(D.coach){$('#dTitle').textContent='Espace coach';$('#dSub').textContent='';go(view==='chat'?'chat':'dash');return}
+  if(D.coach){$('#dTitle').textContent='Espace coach';horloge();go(view==='chat'?'chat':'dash');return}
   try{render()}catch(e){showErr('Erreur d\'affichage : '+e.message+'. Fais une capture pour ton coach.');return}
   if(!view||view==='dash')view='seance';go(view);
 }
+/* date et heure : toujours celles du téléphone. Un nouveau jour (minuit, ou appli rouverte le lendemain) recharge la séance du jour */
+let SEM='',jourVu=loc(new Date());
+function horloge(){const n=new Date(),h=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),j=JOURS[n.getDay()]+' '+n.getDate()+' '+MOIS[n.getMonth()];
+  if(D&&D.coach){$('#dSub').textContent=j+' · '+h;return}
+  $('#dTitle').textContent=j;$('#dSub').textContent=h+(SEM?' · '+SEM:'')}
+function nouveauJour(){const t=loc(new Date());if(t===jourVu)return false;if(!D||cur===jourVu)cur=t;jourVu=t;if(tok)load();return true}
+setInterval(()=>{horloge();nouveauJour()},20000);
+/* le téléphone garde souvent la page ouverte en arrière-plan : au retour, on remet l'heure, et la séance si le jour a changé ou si elle date de plus de 15 min */
+function auRetour(){if(document.hidden||!D)return;horloge();if(!nouveauJour()&&tok&&!D.coach&&view==='seance'&&!(D._t&&Date.now()-D._t<900000))load()}
+document.addEventListener('visibilitychange',auRetour);
+window.addEventListener('pageshow',e=>{if(e.persisted)auRetour()});
 let loadN=0;
 async function load(){
   if(!tok){logout();return}
   $('#login').classList.add('off');
   const n=++loadN,want=cur,c=LS.get('coach-jour-'+want,null);
   // affichage immédiat de ce que le téléphone a gardé, puis mise à jour dès que le serveur répond
-  if(c&&!c.coach){show(c);if(c._t&&Date.now()-c._t<180000){viderFile();return}} // reçu du serveur il y a moins de 3 min : pas de nouvel appel
+  if(c&&!c.coach){show(c);if(c._t&&Date.now()-c._t<180000&&c.auj===loc(new Date())){viderFile();return}} // reçu du serveur il y a moins de 3 min : pas de nouvel appel
   else if(!D||D.date!==want){$('#session').innerHTML=SKEL;$('#bilan').style.display='none'}
   let r=await api('getJour',tok,want);
   if(n!==loadN)return; // l'utilisateur a changé de jour entre-temps
@@ -496,15 +507,15 @@ function render(){
   renderLendemain();
   {const nr=(D.nouvellesReponses||[]).filter(x=>x!==D.date),rb=$('#repBan');rb.hidden=!nr.length;if(nr.length){const x=parse(nr[nr.length-1]);rb.innerHTML=`<button class="lcard repb" data-d="${nr[nr.length-1]}">💬 Ton coach t'a répondu (séance de ${JOURS[x.getDay()].toLowerCase()} ${x.getDate()}) : voir</button>`}
    const bx=$('#repBox');bx.hidden=!D.reponse;if(D.reponse)bx.innerHTML=`<div class="lcard" style="background:#EEF6EA;border-left-color:#5F8F6B"><b>Ton coach :</b> ${esc(D.reponse)}</div>`;}
-  const A=parse(D.auj||loc(new Date()));$('#dTitle').textContent=JOURS[A.getDay()]+' '+A.getDate()+' '+MOIS[A.getMonth()];
+  const A=parse(loc(new Date()));
   {const o=$('#other'),diff=Math.round((d-A)/864e5);o.hidden=!diff;if(diff)o.innerHTML=`<span>${diff<0?'Séance passée':'Aperçu, à venir'} : <b>${JOURS[d.getDay()].toLowerCase()} ${d.getDate()} ${MOIS[d.getMonth()]}</b>${diff<0?' (tu peux encore cocher)':''}</span><button id="today">Revenir à aujourd'hui</button>`;}
-  $('#dSub').textContent=D.seance&&D.seance.semaine?'Semaine '+String(D.seance.semaine).replace(/^[A-Za-z]+\s*/,''):'';
+  SEM=D.seance&&D.seance.semaine?'Semaine '+String(D.seance.semaine).replace(/^[A-Za-z]+\s*/,''):'';horloge();
   const sm=D.sm||{score:D.score,rouge:80},rouge=sm.score<=sm.rouge;
   $('#score').textContent=sm.score;$('#ringV').setAttribute('stroke-dashoffset',238.8*(1-sm.score/100));
   $('#ringV').setAttribute('stroke',rouge?'#ff6b5e':'#C8F051');$('#score').style.color=rouge?'#ff6b5e':'#C8F051';
   $('#scLab').textContent=sm.mois?'score '+sm.mois.split(' ')[0]:'score du mois';
   $('#ringBox').title=sm.perdus?sm.perdus+' point(s) perdu(s) sur '+sm.total+(sm.estime?' (semaines à venir estimées)':''):'';
-  {const auj=D.auj||loc(new Date()),lun=j=>{const x=parse(j);x.setDate(x.getDate()-(x.getDay()+6)%7);return loc(x)};$('#wkNext').disabled=!D.futurOk&&lun(D.date)>=lun(D.limite||auj);}
+  {const auj=loc(new Date()),lun=j=>{const x=parse(j);x.setDate(x.getDate()-(x.getDay()+6)%7);return loc(x)};$('#wkNext').disabled=!D.futurOk&&lun(D.date)>=lun(D.limite||auj);}
   const EMO={grimpe:'🧗',renfo:'💪',mobilite:'🧘',repos:'💤'},NOMT={grimpe:'Grimpe',renfo:'Renfo',mobilite:'Mobilité',repos:'Repos'};
   $('#days').innerHTML=D.semaine.map(x=>{const dd=parse(x.date),p=x.total?Math.round(100*x.fait/x.total):0,t=x.code?(x.type||'grimpe'):'repos';return `<button class="day" data-d="${x.date}" aria-pressed="${x.date===cur}" title="${esc(x.titre||NOMT[t])}" aria-label="${JOURS[dd.getDay()]} ${dd.getDate()} : ${esc(x.titre||NOMT[t])}"><span>${JOURS[dd.getDay()].slice(0,3)}</span><strong>${dd.getDate()}</strong><em>${EMO[t]||'🧗'}</em><i><u style="width:${p}%"></u></i></button>`}).join('');
   const s=D.seance,sec=$('#session');$('#bilan').style.display=s?'':'none';
@@ -543,8 +554,9 @@ document.addEventListener('click',async e=>{
   if(b.dataset.c){chatWith=b.dataset.c;go('chat');return}
   if(b.id==='fBack'){$('#fiche').hidden=true;$('#dashMain').hidden=false;apercu.box=null;loadApercu();window.scrollTo(0,0);return}
   if(b.dataset.d){cur=b.dataset.d;load();return}
-  if(b.id==='today'){cur=D.auj||loc(new Date());load();return}
-  if(b.id==='wkPrev'||b.id==='wkNext'){const x=parse(cur);x.setDate(x.getDate()+(b.id==='wkPrev'?-7:7));const auj=D.auj||loc(new Date());cur=(!D.futurOk&&loc(x)>(D.limite||auj))?auj:loc(x);load();return}
+  if(b.id==='today'){cur=loc(new Date());load();return}
+  if(b.id==='wkPrev'||b.id==='wkNext'){const x=parse(cur);x.setDate(x.getDate()+(b.id==='wkPrev'?-7:7));const auj=loc(new Date());cur=(!D.futurOk&&loc(x)>(D.limite||auj))?auj:loc(x);load();return}
+  if((b.dataset.k||b.dataset.rx||b.dataset.dz||b.id==='repos')&&D&&!D.coach&&cur>loc(new Date())){showErr('Séance à venir : tu pourras la cocher le jour même.');return}
   if(b.dataset.k){const c=b.dataset.k,f=!D.fait.includes(c);f?D.fait.push(c):D.fait.splice(D.fait.indexOf(c),1);const x=D.semaine.find(x=>x.date===cur);if(x)x.fait+=f?1:-1;render();
     LS.set('coach-jour-'+cur,D);const r=await envoyer('cocher',tok,cur,D.seance.code,c,f);if(r.erreur)showErr(r.erreur);else if(r.sm&&D){D.sm=r.sm;D.score=r.sm.score;LS.set('coach-jour-'+cur,D);render()}return}
   if(b.dataset.cm){const ed=b.closest('li').querySelector('.cedit');ed.hidden=!ed.hidden;if(!ed.hidden)ed.querySelector('input').focus();return}
@@ -572,6 +584,7 @@ document.addEventListener('click',async e=>{
   if(b.dataset.p){draft.douleur=+b.dataset.p;for(const x of $('#pain').children)x.setAttribute('aria-pressed',x===b);const sv=D.seuils;$('#painH').textContent=draft.douleur>=sv.alerte?'Stop doigts : ton coach est prévenu':draft.douleur>=sv.gene?'Gêne : même charge doigts la semaine prochaine':'OK';return}
 });
 $('#send').onclick=async()=>{
+  if(cur>loc(new Date())){showErr('Séance à venir : tu pourras envoyer ton bilan le jour même.');return}
   if(!draft.rpe){$('#sent').textContent='Choisis ton RPE avant d\'envoyer.';return}
   draft.duree=+$('#dur').value||+D.seance.duree||0;draft.commentaire=$('#com').value.trim();
   $('#send').disabled=true;$('#sent').textContent='Envoi…';
@@ -619,26 +632,29 @@ function profilData(r){const C=r.cotes||[],ix=c=>C.indexOf(c),t=(r.tests||[]).fi
   return{C,ix,dates,q,at,lastOf}}
 function radarVide(q){const n=q.length;if(n<3)return'';const R=110,c=150,pt=(i,f)=>{const a=-Math.PI/2+2*Math.PI*i/n;return[c+R*f*Math.cos(a),c+R*f*Math.sin(a)]},poly=f=>q.map((_,i)=>pt(i,f).map(x=>x.toFixed(1)).join(',')).join(' ');
   return `<svg viewBox="-40 0 380 300" class="radar" role="img" aria-label="Profil vide : ${q.length} qualités">${[1,.66,.33].map(f=>`<polygon points="${poly(f)}" fill="none" stroke="currentColor" stroke-opacity=".25"/>`).join('')}${q.map((k,i)=>{const[x,y]=pt(i,1),[lx,ly]=pt(i,1.18);return`<line x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity=".2"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">${esc(k)}</text>`}).join('')}</svg>`}
-function tableVide(q){if(!q.length)return'';return `<table class="tbl"><tr><th>Qualité</th><th>Dernier test</th></tr>${q.map(k=>`<tr><td>${esc(k)}</td><td>—</td></tr>`).join('')}</table>`}
+function tableVide(q,r){if(!q.length)return'';const v=r&&q.some(k=>viseDe(r,k));return `<table class="tbl"><tr><th>Qualité</th><th>Dernier test</th>${v?'<th>Visé</th>':''}</tr>${q.map(k=>`<tr><td>${esc(k)}</td><td>—</td>${v?`<td><b>${esc(viseDe(r,k)||'–')}</b></td>`:''}</tr>`).join('')}</table>`}
+/* profil visé : la cotation saisie par le coach pour cette qualité (Objectifs, colonne « visé … »), sinon la cotation visée de l'objectif */
+function viseDe(r,k){return (r.vise||{})[k]||r.cible||''}
 function radar(r,P){const{C,ix,dates,q,lastOf}=P,n=q.length;if(n<3)return'';
   const last=q.map(k=>lastOf(k)),dl=dates[dates.length-1],prev=q.map(k=>{const l=lastOf(k);return l?lastOf(k,l.date):null}),hasPrev=prev.some(Boolean);
-  const all=[...last,...prev].filter(Boolean).map(x=>ix(x.cote)).concat(r.cible?[ix(r.cible)]:[]);
+  const vs=q.map(k=>viseDe(r,k)),hasV=vs.every(Boolean),hasT=last.some(Boolean);
+  const all=[...last,...prev].filter(Boolean).map(x=>ix(x.cote)).concat(vs.filter(Boolean).map(ix));if(!all.length)return radarVide(q);
   const lo=Math.max(0,Math.min(...all)-2),hi=Math.min(C.length-1,Math.max(...all)+1),R=110,c=150;
   const pt=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/n,f=(v-lo)/(hi-lo);return[c+R*f*Math.cos(a),c+R*f*Math.sin(a)]},poly=vs=>vs.map((v,i)=>pt(i,v).map(x=>x.toFixed(1)).join(',')).join(' ');
   let g='';for(let v=lo+1;v<=hi;v++){g+=`<polygon points="${poly(q.map(()=>v))}" fill="none" stroke="var(--line)" stroke-width="1"/>`;const[x,y]=pt(0,v);g+=`<text x="${x+4}" y="${y+3}" font-size="9" fill="var(--mut)">${C[v]}</text>`}
   g+=q.map((k,i)=>{const[x,y]=pt(i,hi);return`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--line)"/>`}).join('');
-  if(r.cible)g+=`<polygon points="${poly(q.map(()=>ix(r.cible)))}" fill="none" stroke="#e0703a" stroke-width="2" stroke-dasharray="3 4"/>`;
+  if(hasV)g+=`<polygon points="${poly(vs.map(ix))}" fill="rgba(255,255,255,.06)" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>`+vs.map((v,i)=>{const[x,y]=pt(i,ix(v));return`<circle cx="${x}" cy="${y}" r="3" fill="currentColor"/>`}).join('');
   if(hasPrev)g+=`<polygon points="${poly(prev.map((x,i)=>x?ix(x.cote):(last[i]?ix(last[i].cote):lo)))}" fill="none" stroke="#5F8F6B" stroke-width="2" stroke-dasharray="6 4"/>`;
-  const lv=last.map(x=>x?ix(x.cote):lo);g+=`<polygon points="${poly(lv)}" fill="rgba(200,240,81,.45)" stroke="var(--acc2)" stroke-width="2.5"/>`+lv.map((v,i)=>{const[x,y]=pt(i,v);return`<circle cx="${x}" cy="${y}" r="4" fill="var(--acc2)"/>`}).join('');
-  g+=q.map((k,i)=>{const a=-Math.PI/2+2*Math.PI*i/n,x=c+(R+30)*Math.cos(a),y=c+(R+24)*Math.sin(a);return`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">${esc(k)}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--acc2)">${last[i]?last[i].cote:'–'}</text>`}).join('');
+  const lv=last.map(x=>x?ix(x.cote):lo);if(hasT)g+=`<polygon points="${poly(lv)}" fill="rgba(200,240,81,.45)" stroke="var(--acc2)" stroke-width="2.5"/>`+lv.map((v,i)=>{const[x,y]=pt(i,v);return`<circle cx="${x}" cy="${y}" r="4" fill="var(--acc2)"/>`}).join('');
+  g+=q.map((k,i)=>{const a=-Math.PI/2+2*Math.PI*i/n,x=c+(R+30)*Math.cos(a),y=c+(R+24)*Math.sin(a);return`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">${esc(k)}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--acc2)">${last[i]?last[i].cote:'–'}${vs[i]?`<tspan font-size="11" font-weight="600" fill="currentColor" fill-opacity=".75"> → ${esc(vs[i])}</tspan>`:''}</text>`}).join('');
   return`<svg viewBox="-40 -20 380 350" style="width:100%;max-width:400px;display:block;margin:6px auto 0" role="img" aria-label="Profil de grimpeur en cotations">${g}</svg>
-  <p class="hint" style="text-align:center"><span style="color:var(--acc2)">■</span> derniers tests${hasPrev?' · <span style="color:#5F8F6B">- -</span> tests d\'avant':''}${r.cible?' · <span style="color:#e0703a">···</span> objectif '+esc(r.cible):''}</p>`}
+  <p class="hint" style="text-align:center">${hasT?'<span style="color:var(--acc2)">■</span> derniers tests':''}${hasPrev?' · <span style="color:#5F8F6B">- -</span> tests d\'avant':''}${hasV?(hasT?' · ':'')+'<b>- -</b> profil visé'+(r.cible?' (objectif '+esc(r.cible)+')':''):''}</p>`}
 function tableTests(r,P){const{ix,dates,q,at}=P;if(!dates.length)return'';const ds=dates.slice(-3);
-  return`<div class="scroll"><table class="tbl ttests"><thead><tr><th>Qualité · test</th>${ds.map(d=>`<th>${esc(d.slice(8,10)+'/'+d.slice(5,7))}</th>`).join('')}${r.cible?`<th>Objectif ${esc(r.cible)}</th>`:''}</tr></thead><tbody>`+
+  return`<div class="scroll"><table class="tbl ttests"><thead><tr><th>Qualité · test</th>${ds.map(d=>`<th>${esc(d.slice(8,10)+'/'+d.slice(5,7))}</th>`).join('')}${q.some(k=>viseDe(r,k))?`<th>Visé</th>`:''}</tr></thead><tbody>`+
   q.map(k=>{const cells=ds.map(d=>at(d,k)),l=[...cells].reverse().find(Boolean),p=cells.length>1?cells[cells.length-2]:null,lc=cells[cells.length-1];
     const fl=lc&&p&&ix(lc.cote)>=0&&ix(p.cote)>=0?(ix(lc.cote)>ix(p.cote)?' <b style="color:#3a7d44">▲</b>':ix(lc.cote)<ix(p.cote)?' <b style="color:#c0392b">▼</b>':' ='):'';
-    const gap=r.cible&&l&&ix(l.cote)>=0?ix(l.cote)-ix(r.cible):null;
-    return`<tr><td><b>${esc(k)}</b><br><span class="hint">${esc(l?l.test:'')}</span></td>${cells.map((x,i)=>`<td>${x?`${esc(x.resultat)}<br><b>${esc(x.cote||'–')}</b>${i===cells.length-1?fl:''}`:'–'}</td>`).join('')}${r.cible?`<td>${l&&l.repere?esc(l.repere)+'<br>':''}${gap==null?'–':gap>=0?'<b style="color:#3a7d44">✓ atteint</b>':`<b>${-gap} cotation${gap<-1?'s':''} à gagner</b>`}</td>`:''}</tr>`}).join('')+'</tbody></table></div>'}
+    const vk=viseDe(r,k),gap=vk&&l&&ix(l.cote)>=0?ix(l.cote)-ix(vk):null;
+    return`<tr><td><b>${esc(k)}</b><br><span class="hint">${esc(l?l.test:'')}</span></td>${cells.map((x,i)=>`<td>${x?`${esc(x.resultat)}<br><b>${esc(x.cote||'–')}</b>${i===cells.length-1?fl:''}`:'–'}</td>`).join('')}${q.some(k=>viseDe(r,k))?`<td><b>${esc(vk||'–')}</b><br>${l&&l.repere&&!(r.vise||{})[k]?esc(l.repere)+'<br>':''}${gap==null?'':gap>=0?'<b style="color:#3a7d44">✓ atteint</b>':`<b>${-gap} cotation${gap<-1?'s':''} à gagner</b>`}</td>`:''}</tr>`}).join('')+'</tbody></table></div>'}
 function dateCourte(v){v=String(v||'');let m=v.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return m[3]+'/'+m[2]+'/'+m[1];m=v.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{1,2}) (\d{4})/);if(m)return m[2].padStart(2,'0')+'/'+String('JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[1])/3+1).padStart(2,'0')+'/'+m[3];const d=new Date(v);if(!isNaN(d)&&/\d{1,2}:\d\d|GMT|T\d/.test(v))return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();return v.replace(/\s+\d{1,2}:\d\d(:\d\d)?.*$/,'')}
 function profilHTML(r,C){
   const sm=r.sm||{},rouge=sm.score<=sm.rouge,P=profilData(r),o=r.objectif,col=v=>v<=(sm.rouge||80)?'#ff6b5e':'#C8F051';
@@ -646,11 +662,12 @@ function profilHTML(r,C){
     <p>${sm.debut&&sm.debut>loc(new Date())?`Ton coaching commence le <b>${esc(dateCourte(sm.debut))}</b> : ton score démarrera ce jour-là, à 100.`:sm.passees?`<b>${sm.completes}</b> séance${sm.completes>1?'s':''} complète${sm.completes>1?'s':''} sur <b>${sm.passees}</b> passée${sm.passees>1?'s':''}${sm.manquees?` · ${sm.manquees} ratée${sm.manquees>1?'s':''}`:''}${sm.debut&&sm.debut>(sm.premier||'')?`<br><span class="hint">Ton coaching a commencé le ${esc(dateCourte(sm.debut))} : le score compte à partir de ce jour-là.</span>`:''}`:sm.debut&&sm.debut>(sm.premier||'')?`Ton coaching a commencé le <b>${esc(dateCourte(sm.debut))}</b> : tout est encore à 100.`:'Le mois commence : tout est encore à 100.'}</p>
     <p class="hint">Tout le monde part de 100 le 1er du mois. Chaque jour passé, ce qui n'a pas été fait baisse le score (grimpe ×3, renfo ×2, mobilité et repos ×1). Aujourd'hui ne compte qu'une fois la journée finie.</p></div>`;
   const hs=r.hist||[];if(hs.length)h+=`<h3 style="margin-top:16px">Tous tes mois</h3><div class="hist">`+hs.slice().reverse().map(x=>`<div class="hrow"><span>${esc(x.mois)}${x.enCours?' <i>(en cours)</i>':''}</span><div class="sbar"><u style="width:${x.score}%;background:${col(x.score)}"></u></div><b>${x.score}</b></div>`).join('')+'</div>';
-  h+=`<h2 style="font-size:30px;margin-top:24px">Ton objectif</h2>`+(o?`<div class="scard"><p style="font-size:18px;margin:0"><b>${esc(o.resultat)}</b></p><div class="ochips">${o.cible?`<span>🎯 <b>${esc(o.cible)}</b></span>`:''}${o.butoir?`<span>📅 <b>${esc(dateCourte(o.butoir))}</b></span>`:''}${o.seances?`<span><b>${esc(o.seances)}</b> séances / sem.</span>`:''}</div>${o.changement?`<p class="oq">Ce que tu veux avoir changé dans 4 mois</p><p class="oa">${esc(o.changement)}</p>`:''}${o.pourquoi?`<p class="oq">Pourquoi c'est important pour toi</p><p class="oa">${esc(o.pourquoi)}</p>`:''}</div>`:'<p class="hint">Ton objectif apparaîtra ici dès que ton coach l\'aura noté à partir de ton bilan.</p>');
+  h+=`<h2 style="font-size:30px;margin-top:24px">Ton objectif</h2>`+(o?`<div class="scard"><p style="font-size:18px;margin:0"><b>${esc(o.resultat)}</b></p><div class="ochips">${r.actuelle?`<span>Niveau <b>${esc(r.actuelle)}</b></span>`:''}${r.apresTests?`<span>Après tests <b>${esc(r.apresTests)}</b></span>`:''}${o.cible?`<span>🎯 <b>${esc(o.cible)}</b></span>`:''}${o.butoir?`<span>📅 <b>${esc(dateCourte(o.butoir))}</b></span>`:''}${o.seances?`<span><b>${esc(o.seances)}</b> séances / sem.</span>`:''}</div>${o.changement?`<p class="oq">Ce que tu veux avoir changé dans 4 mois</p><p class="oa">${esc(o.changement)}</p>`:''}${o.pourquoi?`<p class="oq">Pourquoi c'est important pour toi</p><p class="oa">${esc(o.pourquoi)}</p>`:''}</div>`:'<p class="hint">Ton objectif apparaîtra ici dès que ton coach l\'aura noté à partir de ton bilan.</p>');
   const f=r.fiche;if(f){const it=[['Bloc',f.bloc],['Voie',f.voie],['Tes freins',f.freins],['Quand tu t\'entraînes',f.dispo],['Temps max par séance',f.tempsMax],['Ton matériel',f.materiel],['Ton corps',f.corps]].filter(x=>x[1]);
     if(it.length)h+=`<h2 style="font-size:30px;margin-top:24px">Ta fiche</h2><div class="scard"><dl class="fiche">${it.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${f.sources?`<p class="hint">D'après ton ${esc(f.sources)}. Quelque chose a changé ? Dis-le à ton coach.</p>`:''}</div>`}
   h+=`<h2 style="font-size:30px;margin-top:24px">Ton profil de grimpeur</h2>`;
-  if(!(P.q.length>=3&&P.dates.length))h+=`<p class="hint">Pas encore de test : ton profil se remplira après tes premiers tests, chaque qualité traduite en cotation.</p>`+radarVide(r.qualites||[])+`<h3 style="margin-top:14px">Résultats des tests</h3>`+tableVide(r.qualites||[]);
+  const aVise=P.q.length>=3&&P.q.some(k=>viseDe(r,k));
+  if(!(P.q.length>=3&&P.dates.length))h+=(aVise?`<p class="hint">La ligne pointillée montre le profil visé par ton coach pour ton objectif. Tes tests de la semaine 5 dessineront ton point de départ.</p>`+radar(r,P):`<p class="hint">Pas encore de test : ton profil se remplira après tes premiers tests, chaque qualité traduite en cotation.</p>`+radarVide(r.qualites||[]))+`<h3 style="margin-top:14px">Résultats des tests</h3>`+tableVide(r.qualites||[],r);
   else h+=`<p class="hint">Chaque qualité traduite en cotation : « ta force de doigts est celle d'un grimpeur de 6c ». Plus la pointe va loin, plus la qualité est forte.</p>`+radar(r,P)+`<h3 style="margin-top:14px">Résultats des tests</h3>`+tableTests(r,P)+`<p class="hint">Doigts et tirage : cotation calculée sur la grille publiée (% du poids de corps). Les autres qualités : estimation de ton coach à partir du test.</p>`;
   if(C)[['Tous tes mois','Tous ses mois'],['Ton objectif','Objectif'],['Ta fiche','Fiche'],['Ton profil de grimpeur','Profil de grimpeur'],['Tes freins','Freins'],['Ton matériel','Matériel'],['Ton corps','Corps'],["Quand tu t\'entraînes",'Disponibilités'],["Quand tu t'entraînes",'Disponibilités']].forEach(([a,b])=>{h=h.split(a).join(b)});
   return h}
