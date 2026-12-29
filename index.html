@@ -461,7 +461,7 @@ const DEMO=(()=>{
   return DEMO_API;
 })();
 const OFF={erreur:'Pas de réseau. Réessaie quand tu captes.',horsLigne:true};
-const VERSION_PAGE='2026-12-28l'; // à changer en même temps que VERSION_ dans Code.gs
+const VERSION_PAGE='2026-12-29a'; // à changer en même temps que VERSION_ dans Code.gs
 const SKEL='<div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk sk2"></div><div class="sk sk2"></div><div class="sk sk2"></div>';
 const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
   :IS_GAS?new Promise(res=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>res(String(e&&e.message||e).match(/network|réseau|NetworkError/i)?OFF:{erreur:'Erreur serveur : '+(e&&e.message||e)}))[fn](...a))
@@ -821,7 +821,7 @@ function dspRowHTML(ds,rep,ouvert,smTxt){const l=ds.semaine,tt=`<b>Tes dispos</b
 function profilHTML(r,C){
   const sm=r.sm||{},rouge=sm.score<=sm.rouge,P=profilData(r),o=r.objectif,col=v=>v<=(sm.rouge||80)?'#ff6b5e':'#C8F051';
   let h=dispoHTML(r,C,'haut')+`<h2 id="pScore" style="font-size:30px${dispoHTML(r,C,'haut')?';margin-top:24px':''}">Score ${esc((sm.mois||'du mois').split(' ')[0])}</h2><div class="scard"><div class="snum" style="color:${rouge?'#ff6b5e':'var(--acc2)'}">${sm.score}<small>/100</small></div><div class="sbar"><u style="width:${sm.score}%;background:${col(sm.score)}"></u></div>
-    <p>${sm.debut&&sm.debut>loc(new Date())?`Ton coaching commence le <b>${esc(dateCourte(sm.debut))}</b> : ton score démarrera ce jour-là, à 100.`:sm.passees?`<b>${sm.completes}</b> séance${sm.completes>1?'s':''} complète${sm.completes>1?'s':''} sur <b>${sm.passees}</b> passée${sm.passees>1?'s':''}${sm.manquees?` · ${sm.manquees} ratée${sm.manquees>1?'s':''}`:''}${sm.debut&&sm.debut>(sm.premier||'')?`<br><span class="hint">Ton coaching a commencé le ${esc(dateCourte(sm.debut))} : le score compte à partir de ce jour-là.</span>`:''}`:sm.debut&&sm.debut>(sm.premier||'')?`Ton coaching a commencé le <b>${esc(dateCourte(sm.debut))}</b> : tout est encore à 100.`:'Le mois commence : tout est encore à 100.'}</p>
+    <p>${sm.debut&&sm.debut>loc(new Date())?`Ton coaching commence le <b>${esc(dateCourte(sm.debut))}</b> : ton score démarrera ce jour-là, à 100.`:sm.passees?`<b>${sm.completes}</b> séance${sm.completes>1?'s':''} complète${sm.completes>1?'s':''} sur <b>${sm.passees}</b> passée${sm.passees>1?'s':''}${sm.manquees?` · ${sm.manquees} ratée${sm.manquees>1?'s':''}`:''}${C&&sm.debut&&sm.debut>(sm.premier||'')?`<br><span class="hint">Début le ${esc(dateCourte(sm.debut))} : les jours d'avant comptent comme réussis.</span>`:''}`:sm.debut&&sm.debut>(sm.premier||'')?`Ton coaching a commencé le <b>${esc(dateCourte(sm.debut))}</b> : tout est encore à 100.`:'Le mois commence : tout est encore à 100.'}</p>
     <p class="hint">Tout le monde part de 100 le 1er du mois. Chaque jour passé, ce qui n'a pas été fait baisse le score (grimpe ×3, renfo ×2, mobilité et repos ×1). Aujourd'hui ne compte qu'une fois la journée finie.</p></div>`;
   const hs=r.hist||[];if(hs.length)h+=`<h3 style="margin-top:16px">Tous tes mois</h3><div class="hist">`+hs.slice().reverse().map(x=>`<div class="hrow"><span>${esc(x.mois)}${x.enCours?' <i>(en cours)</i>':''}</span><div class="sbar"><u style="width:${x.score}%;background:${col(x.score)}"></u></div><b>${x.score}</b></div>`).join('')+'</div>';
   const hScore=h;h='';
