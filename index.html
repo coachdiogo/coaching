@@ -23,6 +23,7 @@ document.body.appendChild(d);document.getElementById('__lien').appendChild(docum
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 /* VOICE: DA Coach Diogo v3 « Performance naturelle » : outdoor, pro, tutoiement
    IDEA: la fiche de séance au pied du mur, sur une carte à courbes de niveau
    PICTURE: l'anneau de score lichen sur bandeau forêt, la liste des tâches, le chrono en bas
@@ -112,6 +113,13 @@ body.kb .tm{display:none}
 .tset input{width:100%;margin-top:2px;padding:8px;border-radius:10px;border:1px solid #3a3f46;background:#22262b;color:#fff;font:16px Inter,sans-serif}
 .tm.work{background:#0F2E24;box-shadow:inset 0 5px 0 #C8F051}.tm.rest{background:#24425E;box-shadow:inset 0 5px 0 #8EC5FF}
 .tph{display:none;font:800 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 6px}.tm.work .tph,.tm.rest .tph{display:block}.tm.work .tph{color:#C8F051}.tm.rest .tph{color:#8EC5FF}
+.tm.prep{background:#1E2421;box-shadow:inset 0 5px 0 #EEEBE4}.tm.prep .tph{display:block;color:#fff}
+.tm.run .tph{text-align:center;font-size:30px;margin:2px 0 0}
+.tm.run .tbar{flex-wrap:wrap;justify-content:center;gap:6px 10px}
+.tm.run .tbar .big{flex-basis:100%;text-align:center;font-size:84px;line-height:1;min-width:0}
+.tm.run .tlab{flex-basis:100%;text-align:center;font-size:18px;font-weight:700;opacity:1;margin:0 0 6px}
+.tm.run #tGo{flex:1;min-height:52px;font-size:18px}
+.tm.run #tOpen,.tm.run .tpanel{display:none!important}
 @media (prefers-reduced-motion:no-preference){.ring circle.v{transition:stroke-dashoffset .5s ease}.task{transition:background .2s}}
 #login{position:fixed;inset:0;z-index:9;background:#0F2E24;color:#EEEBE4;display:flex;align-items:center;justify-content:center;padding:24px}
 #login.off{display:none}
@@ -129,7 +137,7 @@ body.kb .tm{display:none}
 .part{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.85;margin-top:10px}.part input{width:auto;margin:0}.calb{padding:10px 16px 0}.calc{border:1px solid var(--acc2);border-radius:14px;padding:10px 12px}.calline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}.calline span{flex:1 1 140px}.calline .dbtn{text-decoration:none}
 .pbtn,.sbtn,.lk,.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;font:600 14px Inter,sans-serif;line-height:1.15;text-decoration:none;white-space:nowrap;width:auto;margin:0;cursor:pointer}
 .pbtn{border:0;background:var(--acc2);color:var(--bg);font-weight:700}.sbtn,.lk,.dbtn{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
-.outw{display:flex;justify-content:center;padding:22px 0 6px}
+.outw{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:22px 0 6px}
 .dbtn.on{background:#C8F051;color:#0F2E24;border-color:#C8F051;font-weight:700;text-decoration:none}
 .dcard{padding:4px 14px}.dcard>*+*{border-top:1px solid var(--line)}.drw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 0}.drw>div:first-child{flex:1 1 150px;min-width:0}.drw .hint{display:block;margin:2px 0 0;min-height:0}.dbts{display:flex;gap:8px;flex-wrap:wrap}.dopen{padding:12px 0}
 .calv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px}.calr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;font-size:14px}.calr input{width:auto;-webkit-appearance:none;appearance:none;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font:15px Inter,sans-serif;min-height:36px}
@@ -213,7 +221,6 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
     <input type="password" id="n2" autocomplete="new-password" placeholder="Le même, encore une fois" required minlength="8">
     <button id="nBtn">Enregistrer et entrer</button>
   </form>
-  <label class="part"><input type="checkbox" id="lPart"> Ordinateur partagé : me déconnecter en fermant</label>
   <div id="lMsg" aria-live="polite"></div>
 </div></div>
 <div class="demo" id="demo" hidden>Démo : lea@exemple.fr (coachée) ou coach@exemple.fr (toi), mot de passe grimpe2027. Rien n'est envoyé.</div>
@@ -299,7 +306,7 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
       <li><b>Combien de temps</b> : effacées 3 ans après la fin de ton suivi.</li>
       <li><b>Tes droits</b> : voir, corriger ou faire effacer tes données, retirer ton accord. Un simple message WhatsApp suffit.</li>
     </ul></details>
-    <div class="outw"><button class="sbtn" id="out">Se déconnecter</button></div>
+    <div class="outw"><button class="sbtn" id="reload">Recharger l'appli</button><button class="sbtn" id="out">Se déconnecter</button></div>
   </section>
 </div>
 <div class="view" id="vDash" hidden>
@@ -315,7 +322,7 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
     <div id="recru"></div>
     <p class="foot" style="padding:12px 0" id="dashFoot"></p>
     </div>
-    <div class="outw"><button class="sbtn" id="outC">Se déconnecter</button></div>
+    <div class="outw"><button class="sbtn" id="reloadC">Recharger l'appli</button><button class="sbtn" id="outC">Se déconnecter</button></div>
   </section>
 </div>
 <p class="foot" id="file" hidden></p>
@@ -336,6 +343,8 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
       <label>Travail (s)<input type="number" id="tW" inputmode="numeric" min="1"></label>
       <label>Repos (s)<input type="number" id="tR" inputmode="numeric" min="0"></label>
       <label>Séries<input type="number" id="tN" inputmode="numeric" min="1"></label>
+      <label>Blocs<input type="number" id="tB" inputmode="numeric" min="1"></label>
+      <label>Repos entre blocs (s)<input type="number" id="tRB" inputmode="numeric" min="0"></label>
     </div>
     <div class="tbar" style="margin-top:10px"><button class="sec2" id="tReset" style="flex:1">Remettre à zéro</button></div>
   </div>
@@ -461,7 +470,7 @@ const DEMO=(()=>{
   return DEMO_API;
 })();
 const OFF={erreur:'Pas de réseau. Réessaie quand tu captes.',horsLigne:true};
-const VERSION_PAGE='2026-12-29a'; // à changer en même temps que VERSION_ dans Code.gs
+const VERSION_PAGE='2026-12-30b'; // à changer en même temps que VERSION_ dans Code.gs
 const SKEL='<div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk sk2"></div><div class="sk sk2"></div><div class="sk sk2"></div>';
 const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
   :IS_GAS?new Promise(res=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>res(String(e&&e.message||e).match(/network|réseau|NetworkError/i)?OFF:{erreur:'Erreur serveur : '+(e&&e.message||e)}))[fn](...a))
@@ -473,7 +482,7 @@ const LS={get:(k,d)=>{try{const x=JSON.parse(STO().getItem(k));return x==null?d:
 // Efface tout ce qui appartient au compte (séances gardées, fiche, tableau de bord, heures, session). Garde la démo et le chrono.
 function purgeLocal(){[localStorage,sessionStorage].forEach(s=>{try{Object.keys(s).filter(k=>k.startsWith('coach-')&&k!=='coach-demo'&&k!=='coach-chrono').forEach(k=>s.removeItem(k))}catch(e){}})}
 // Nouvelle connexion : on envoie d'abord ce qui attendait (avec la session de son auteur), puis on repart de zéro
-async function connecte(t){const p=!!($('#lPart')&&$('#lPart').checked);await viderFile();purgeLocal();tok=t;D=null;BIB=null;
+async function connecte(t){const p=false;await viderFile();purgeLocal();tok=t;D=null;BIB=null;
   try{if(p){sessionStorage.setItem('coach-partage','1');sessionStorage.setItem('coach-tok',t)}else localStorage.setItem('coach-tok',t)}catch(x){}}
 const RECHARGE=()=>!IS_GAS&&!IS_DEMO;
 // Efface de l'écran tout ce qui venait du compte précédent (utile quand la page ne peut pas se recharger)
@@ -913,7 +922,7 @@ async function loadFiche(email){
   const ratees=pass.filter(x=>x.faits===0&&!x.rpeBilan);if(ratees.length)flags.push(`<b>${ratees.length}</b> séance${ratees.length>1?'s':''} sans rien de coché sur 28 jours`);
   const pct=pass.length?Math.round(100*pass.reduce((a,x)=>a+(x.total?x.faits/x.total:0),0)/pass.length):null;
   let h=`<button class="lk" id="fBack">← Tous les coachés</button>
-  <h2 style="font-size:34px;margin:8px 0 2px">${esc(r.prenom||email)}</h2><p class="hint">${esc(email)} · ${esc(r.statut||'')}${r.debut?' · suivi depuis le '+esc(String(r.debut).slice(0,10)):''}${pct!=null?' · '+pct+' % des exercices faits sur 28 jours':''}</p>
+  <h2 style="font-size:34px;margin:8px 0 2px">${esc(r.prenom||email)}</h2><p class="hint">${esc(email)} · ${esc(r.statut||'')}${r.debut?' · suivi depuis le '+esc(String(r.debut).slice(0,10)):''}${pct!=null?' · '+pct+' % des exercices faits sur 28 jours':''}</p>${/^https:\/\/docs\.google\.com\//.test(r.page||'')?`<p class="hint">📄 <a href="${esc(r.page)}" target="_blank" rel="noopener">Sa page dans Coaching - Planification</a> (mise à jour toute seule, 5 min après chaque saisie)</p>`:''}
   ${(()=>{const W=Array.isArray(r.heures)?r.heures:[],f=(w,lab)=>{if(!w)return'';const c=w.choisies;if(!c||!Object.keys(c).length)return lab==='cette semaine'?`<p class="hint">📅 Heures prévues ${lab} : pas encore choisies</p>`:'';
       return `<p class="hint">📅 Heures prévues ${lab} : ${Object.keys(c).sort().map(d=>{const x=parse(d);return JOURS[x.getDay()].slice(0,3).toLowerCase()+' '+x.getDate()+' '+esc(c[d])}).join(' · ')}</p>`};return f(W[0],'cette semaine')+f(W[1],'semaine prochaine')})()}
   ${chargeHTML(r.charge)}
@@ -941,8 +950,9 @@ async function loadDash(fromCache){
   if(!fromCache){const c=LS.get('coach-dash',null);if(c&&c.coach){await loadDash(c);$('#dashFoot').textContent='Mise à jour…'}}
   const r=fromCache||await api('getTableauDeBord',tok);if(!fromCache&&r&&r.coach&&!r.erreur)LS.set('coach-dash',r);if(r.deconnecte)return logout();if(r.erreur)return showErr(r.erreur);dash=r;
   const k=r.kpi,pct=k.prevus7?Math.round(100*k.bilans7/k.prevus7):0,g=k.grimpeur;
-  $('#kpis').innerHTML=[[k.actifs,'coachés actifs'],[k.nouveaux30,'nouveaux sur 30 jours'],[k.bilans7+'/'+k.prevus7,'bilans de séance sur 7 jours',pct],[k.scoreMoyen,'score du mois moyen',k.scoreMoyen],
+  $('#kpis').innerHTML=[[k.actifs,'coachés actifs'],[k.nouveaux30,'nouveaux sur 30 jours'],[k.bilans7+'/'+k.prevus7,'bilans de séance sur 7 jours',pct],
     [g?g.chauds.length:'–',g?'prospects chauds (veulent être contactés)':'bilan grimpeur : lien à mettre dans Réglages']].map(x=>`<div class="kpi"><b>${esc(x[0])}</b><span>${esc(x[1])}</span>${x[2]!=null?`<div class="bar"><u style="width:${x[2]}%"></u></div>`:''}</div>`).join('');
+  {const rb=$('#ringBox'),sc=+k.scoreMoyen||0;rb.hidden=!k.actifs;if(k.actifs){const rouge=sc<80;$('#score').textContent=sc;$('#scLab').textContent='score moyen';$('#ringV').setAttribute('stroke-dashoffset',238.8*(1-sc/100));$('#ringV').setAttribute('stroke',rouge?'#ff6b5e':'#C8F051');$('#score').style.color=rouge?'#ff6b5e':'#C8F051';rb.setAttribute('aria-label','Score moyen de tes coaché·es : voir le tableau');rb.title='Moyenne des scores du mois de tes '+k.actifs+' coaché·es actif·ves'}}
   {const er=r.erreurs||[];$('#alerts').innerHTML=(er.length?`<li style="border-left-color:#c0392b"><details><summary>✏️ <b>${er.length}</b> erreur${er.length>1?'s':''} de saisie dans « Coaching - Planification »</summary>${er.map(a=>`<div style="margin-top:4px">${esc(a)}</div>`).join('')}</details></li>`:'')+r.alertes.map(a=>`<li>${esc(a)}</li>`).join('')+(!er.length&&!r.alertes.length?'<li style="border-left-color:var(--acc2)">Rien d\'urgent. Le détail de chaque coaché est dans sa fiche.</li>':'');}
   $('#tbl').innerHTML='<thead><tr><th>Coaché</th><th class="n">Score</th><th class="n">Bilans 7 j</th><th class="n">Sans bilan</th><th class="n">RPE moy.</th><th class="n">Douleur max</th><th class="n">Messages</th></tr></thead><tbody>'+
     r.coaches.map(c=>`<tr class="${c.statut==='actif'&&(c.joursSansBilan>=10||c.douleurMax7>=5)?'warn':''}"><td><button class="nm" data-c="${esc(c.email)}">${esc(c.prenom)}</button>${c.statut!=='actif'?' <small>('+esc(c.statut)+')</small>':''}${(c.alertesExos||[]).length?` <small title="à regarder dans sa fiche">· ${(c.alertesExos||[]).length} à regarder</small>`:''}${c.niveau||c.objectif?`<br><small class="hint">${c.niveau?esc(c.niveau):'niveau ?'} → ${c.objectif?esc(c.objectif.length>70?c.objectif.slice(0,68)+'…':c.objectif):'objectif à définir'}</small>`:''}</td><td class="n"${c.score!=null&&c.score<(r.scoreRouge||80)?' style="color:#ff6b5e;font-weight:800"':''}>${c.score==null?'–':c.score}</td><td class="n">${c.bilans7}/${c.prevus7}</td><td class="n">${c.joursSansBilan} j</td><td class="n">${c.rpe7==null?'–':c.rpe7}</td><td class="n">${c.douleurMax7}/10</td><td class="n">${c.nonLus||''}</td></tr>`).join('')+'</tbody>';
@@ -970,13 +980,13 @@ function ecran(id,msg){forms.forEach(f=>$('#'+f).hidden=f!==id);$('#lMsg').textC
 $('#goCode').onclick=()=>{$('#cMail').value=$('#lMail').value;$('#lCode').hidden=true;$('#lCode').value='';$('#cBtn').textContent='Recevoir mon code';step=1;ecran('fCode')};
 $('#goMdp').onclick=()=>ecran('fMdp');
 $('#fMdp').addEventListener('submit',async e=>{e.preventDefault();$('#lBtn').disabled=true;
-  const r=await api('connexionMotDePasse',$('#lMail').value.trim().toLowerCase(),$('#lPw').value,!!$('#lPart').checked);$('#lBtn').disabled=false;
+  const r=await api('connexionMotDePasse',$('#lMail').value.trim().toLowerCase(),$('#lPw').value,false);$('#lBtn').disabled=false;
   if(r.ok){await connecte(r.token);$('#lPw').value='';if(RECHARGE()){location.reload();return}view='';load()}else $('#lMsg').textContent=r.msg||r.erreur||''});
 let step=1,mail='';
 $('#fCode').addEventListener('submit',async e=>{e.preventDefault();$('#cBtn').disabled=true;
   if(step===1){mail=$('#cMail').value.trim().toLowerCase();const r=await api('demanderCode',mail);$('#cBtn').disabled=false;$('#lMsg').textContent=r.msg||r.erreur||'';
     if(r.ok){step=2;$('#lCode').hidden=false;$('#lCode').focus();$('#cBtn').textContent='Valider le code'}return}
-  const r=await api('verifierCode',mail,$('#lCode').value,!!$('#lPart').checked);$('#cBtn').disabled=false;
+  const r=await api('verifierCode',mail,$('#lCode').value,false);$('#cBtn').disabled=false;
   if(r.ok){await connecte(r.token);ecran('fNew');$('#n1').focus()}else $('#lMsg').textContent=r.msg||r.erreur||''});
 $('#fNew').addEventListener('submit',async e=>{e.preventDefault();
   if($('#n1').value!==$('#n2').value){$('#lMsg').textContent='Les deux mots de passe ne sont pas pareils.';return}
@@ -1021,20 +1031,22 @@ majFile();
 /* ---- chrono ---- */
 
 const MODES={chrono:'Chrono',repos:'Repos',series:'Séries',tabata:'Tabata'};
-let tm={m:'chrono',w:20,r:10,n:8,lab:'Chrono'},run=false,ph='work',rem=0,rnd=1,el=0,last=0,iv=null,ac=null;
+let tm={m:'chrono',w:20,r:10,n:8,b:1,rb:60,lab:'Chrono'},run=false,ph='work',rem=0,rnd=1,blk=1,fresh=true,el=0,last=0,iv=null,ac=null;const PREP=15;
+/* son : réveille l'audio à chaque toucher du chrono (iPhone le met en pause) ; « playback » = le son passe même avec l'iPhone en silencieux (iOS 17+) */
+function sonPret(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime);o.start();o.stop(ac.currentTime+d)}catch(e){}try{navigator.vibrate&&navigator.vibrate(d*1000)}catch(e){}}
 /* sons différents : travail = 2 bips aigus courts, repos = 1 son grave et long */
 function sonTravail(){if(muet)return;beep(1046,.12);setTimeout(()=>beep(1046,.12),180);try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}
 function sonRepos(){if(muet)return;beep(330,.7);try{navigator.vibrate&&navigator.vibrate(600)}catch(e){}}
-function loadT(p){stop();tm=Object.assign({},p);if(tm.m==='tabata'){tm.w=tm.w||20;tm.r=tm.r||10;tm.n=tm.n||8}reset();syncSet()}
-function reset(){stop();rnd=1;el=0;ph=tm.m==='repos'?'rest':'work';rem=tm.m==='repos'?tm.r:tm.w;paint()}
+function loadT(p){stop();tm=Object.assign({},p);if(tm.m==='tabata'){tm.w=tm.w||20;tm.r=tm.r||10;tm.n=tm.n||8}tm.b=Math.max(1,+tm.b||1);tm.rb=tm.rb==null||tm.rb===''?60:Math.max(0,+tm.rb||0);reset();syncSet()}
+function reset(){stop();rnd=1;blk=1;fresh=true;el=0;ph=tm.m==='repos'?'rest':'work';rem=tm.m==='repos'?tm.r:tm.w;paint()}
 function stop(){run=false;clearInterval(iv);$('#tGo').textContent='Go'}
 function paint(){
-  const box=$('#tm');box.classList.toggle('work',run&&(tm.m==='series'||tm.m==='tabata')&&ph==='work');box.classList.toggle('rest',run&&ph==='rest'&&tm.m!=='chrono');$('#tPh').textContent=ph==='work'?'Travail':'Repos';
+  const box=$('#tm');box.classList.toggle('run',run);box.classList.toggle('prep',run&&ph==='prep');box.classList.toggle('work',run&&(tm.m==='series'||tm.m==='tabata')&&ph==='work');box.classList.toggle('rest',run&&(ph==='rest'||ph==='bloc')&&tm.m!=='chrono');$('#tPh').textContent=ph==='prep'?'Prépare-toi':ph==='work'?'Travail':ph==='bloc'?'Repos entre blocs':'Repos';
   $('#tClock').textContent=tm.m==='chrono'?fmt(el):fmt(rem);
   const multi=tm.m==='series'||tm.m==='tabata';
-  $('#tLab').textContent=(tm.lab||MODES[tm.m])+(multi?' · '+(ph==='work'?'Travail':'Repos')+' · série '+rnd+'/'+tm.n:tm.m==='repos'?' · compte à rebours':'');
+  const nb=Math.max(1,+tm.b||1);$('#tLab').textContent=(run&&multi?'':(tm.lab||MODES[tm.m])+(multi?' · ':''))+(multi?'Série '+rnd+'/'+tm.n+(nb>1?' · Bloc '+blk+'/'+nb:''):tm.m==='repos'?' · compte à rebours':'');
   for(const x of $('#modes').children)x.setAttribute('aria-pressed',x.dataset.m===tm.m);
   $('#tset').style.display=tm.m==='chrono'?'none':'grid';
 }
@@ -1046,31 +1058,37 @@ function avancer(dt){
   if(aft!==before&&aft<=3&&aft>0)beep(660,.12);
   if(rem<=0){
     if(tm.m==='repos'){beep(990,.5);stop();rem=0;return}
+    if(ph==='prep'){ph='work';rem+=tm.w;sonTravail();return}
     if(ph==='work'){
-      if(rnd>=tm.n){beep(990,.7);stop();rem=0;return}
+      if(rnd>=tm.n){
+        if(blk<Math.max(1,+tm.b||1)){if(+tm.rb>0){ph='bloc';rem+=+tm.rb;sonRepos()}else{blk++;rnd=1;rem+=tm.w;sonTravail()}return}
+        beep(990,.7);stop();rem=0;return}
       if(tm.r>0){ph='rest';rem+=tm.r;sonRepos()}else{rnd++;rem+=tm.w;sonTravail()}
-    }else{rnd++;ph='work';rem+=tm.w;sonTravail()}
+    }else if(ph==='bloc'){blk++;rnd=1;ph='work';rem+=tm.w;sonTravail()}
+    else{rnd++;ph='work';rem+=tm.w;sonTravail()}
   }
 }
-$('#tGo').onclick=()=>{if(run){stop();paint();return}if(tm.m!=='chrono'&&rem<=0)reset();run=true;last=performance.now();$('#tGo').textContent='Pause';beep(880,.08);iv=setInterval(tick,200);paint()};
-$('#tReset').onclick=reset;
+$('#tGo').onclick=()=>{if(run){stop();paint();return}sonPret();if(tm.m!=='chrono'&&rem<=0)reset();if(fresh&&(tm.m==='series'||tm.m==='tabata')){ph='prep';rem=PREP}fresh=false;openT(false);run=true;last=performance.now();$('#tGo').textContent='Pause';beep(880,.08);iv=setInterval(tick,200);paint()};
+$('#tReset').onclick=reset;$('#tm').addEventListener('pointerdown',sonPret);
 function openT(o){const b=$('#tm');b.classList.toggle('open',o);$('#tOpen').setAttribute('aria-expanded',o);$('#tOpen').textContent=o?'Fermer':'Régler'}
 $('#tOpen').onclick=()=>openT(!$('#tm').classList.contains('open'));
-$('#ringBox').addEventListener('click',()=>{if(!D||D.coach)return;window._toScore=1;go('data');scrollTo(0,0)});
+$('#ringBox').addEventListener('click',()=>{if(!D)return;if(D.coach){const t=$('#tbl');t&&t.scrollIntoView({block:'start'});return}window._toScore=1;go('data');scrollTo(0,0)});
 $('#modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button data-m="${k}">${v}</button>`).join('');
-$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const m=b.dataset.m;loadT(m==='tabata'?{m,w:20,r:10,n:8}:m==='series'?{m,w:30,r:30,n:5}:m==='repos'?{m,w:0,r:120,n:1}:{m,w:0,r:0,n:1})});
-function syncSet(){$('#tW').value=tm.w;$('#tR').value=tm.r;$('#tN').value=tm.n;$('#tW').parentElement.style.display=tm.m==='repos'?'none':'';$('#tN').parentElement.style.display=tm.m==='repos'?'none':''}
-['tW','tR','tN'].forEach(id=>$('#'+id).addEventListener('change',()=>{tm.w=Math.max(1,+$('#tW').value||1);tm.r=Math.max(0,+$('#tR').value||0);tm.n=Math.max(1,+$('#tN').value||1);tm.lab='';reset()}));
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const m=b.dataset.m;loadT(m==='tabata'?{m,w:20,r:10,n:8,b:1,rb:60}:m==='series'?{m,w:30,r:30,n:5,b:1,rb:60}:m==='repos'?{m,w:0,r:120,n:1}:{m,w:0,r:0,n:1})});
+function syncSet(){$('#tW').value=tm.w;$('#tR').value=tm.r;$('#tN').value=tm.n;$('#tB').value=Math.max(1,+tm.b||1);$('#tRB').value=tm.rb==null?60:tm.rb;$('#tW').parentElement.style.display=tm.m==='repos'?'none':'';$('#tN').parentElement.style.display=tm.m==='repos'?'none':'';const mb=tm.m==='series'||tm.m==='tabata';$('#tB').parentElement.style.display=mb?'':'none';$('#tRB').parentElement.style.display=mb?'':'none'}
+['tW','tR','tN','tB','tRB'].forEach(id=>$('#'+id).addEventListener('change',()=>{tm.w=Math.max(1,+$('#tW').value||1);tm.r=Math.max(0,+$('#tR').value||0);tm.n=Math.max(1,+$('#tN').value||1);tm.b=Math.max(1,+$('#tB').value||1);tm.rb=Math.max(0,+$('#tRB').value||0);tm.lab='';reset()}));
 /* mémoire du chrono : réglages + état gardés sur le téléphone, même si l'appli se recharge ou si l'écran se verrouille */
-function saveT(){try{localStorage.setItem('coach-chrono',JSON.stringify({tm,run,ph,rem,rnd,el,at:Date.now()}))}catch(e){}}
+function saveT(){try{localStorage.setItem('coach-chrono',JSON.stringify({tm,run,ph,rem,rnd,blk,fresh,el,at:Date.now()}))}catch(e){}}
 (function(){let o=null;try{o=JSON.parse(localStorage.getItem('coach-chrono')||'null')}catch(e){}
   if(!o||!o.tm){loadT({m:'chrono',w:0,r:0,n:1});return}
-  tm=o.tm;ph=o.ph;rem=o.rem;rnd=o.rnd;el=o.el;syncSet();
+  tm=o.tm;ph=o.ph;rem=o.rem;rnd=o.rnd;blk=o.blk||1;fresh=o.fresh!==false&&!o.run&&o.rem===(o.tm.m==='repos'?o.tm.r:o.tm.w)&&o.rnd===1;el=o.el;syncSet();
   if(o.run){let dt=Math.min((Date.now()-o.at)/1000,6*3600);muet=true;run=true;while(dt>0&&run){const d=Math.min(1,dt);avancer(d);dt-=d}muet=false;
     if(run){last=performance.now();$('#tGo').textContent='Pause';iv=setInterval(tick,200)}}
   paint();})();
 ['tGo','tReset'].forEach(id=>$('#'+id).addEventListener('click',()=>setTimeout(saveT,0)));
-$('#modes').addEventListener('click',()=>setTimeout(saveT,0));['tW','tR','tN'].forEach(id=>$('#'+id).addEventListener('change',()=>setTimeout(saveT,0)));
+$('#modes').addEventListener('click',()=>setTimeout(saveT,0));['tW','tR','tN','tB','tRB'].forEach(id=>$('#'+id).addEventListener('change',()=>setTimeout(saveT,0)));
+/* Recharger : la séance gardée, le brouillon du bilan, le chrono et les envois en attente sont sur le téléphone, rien ne se perd */
+['reload','reloadC'].forEach(id=>{const b=$('#'+id);b&&b.addEventListener('click',()=>{try{saveT()}catch(e){}if(RECHARGE()){location.reload();return}if(D&&D.coach)loadDash();else load()})});
 load();
 }
 
