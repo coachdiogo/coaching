@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carnet de grimpe</title>
-<meta name="claude:search" content="Appli mobile de coaching escalade, démo cliquable : séance du jour avec consignes et chrono, bilan RPE, score total, messagerie coach-coaché avec envoi de vidéos, et tableau de bord coach avec alertes. Bandeau vert forêt à courbes de niveau, accents vert lichen.">
+<meta name="claude:search" content="Appli mobile de coaching escalade, démo cliquable : séance du jour avec consignes, vidéo et chrono, bilan RPE, score du mois, disponibilités et profil de tests. Bandeau vert forêt à courbes de niveau, accents vert lichen.">
 <meta name="theme-color" content="#0F2E24">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -24,14 +24,14 @@ document.body.appendChild(d);document.getElementById('__lien').appendChild(docum
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
-/* VOICE: DA Coach Diogo v3 « Performance naturelle » : outdoor, pro, tutoiement
-   IDEA: la fiche de séance au pied du mur, sur une carte à courbes de niveau
-   PICTURE: l'anneau de score lichen sur bandeau forêt, la liste des tâches, le chrono en bas
-   COLOUR and TYPE: forêt #0F2E24, lichen #C8F051, pierre #EEEBE4, mousse #5F8F6B, granite #1E2421 ; Barlow Condensed ExtraBold capitales + Inter
-   LAYOUT: une colonne mobile, bandeau du jour, séance, bilan, chrono collé en bas */
+/* VOICE: DA Coach Diogo v3 « Performance naturelle » : outdoor,pro,tutoiement
+   IDEA: la fiche de séance au pied du mur,sur une carte à courbes de niveau
+   PICTURE: l'anneau de score lichen sur bandeau forêt,la liste des tâches,le chrono en bas
+   COLOUR and TYPE: forêt #0F2E24,lichen #C8F051,pierre #EEEBE4,mousse #5F8F6B,granite #1E2421 ; Barlow Condensed ExtraBold capitales + Inter
+   LAYOUT: une colonne mobile,bandeau du jour,séance,bilan,chrono collé en bas */
 :root{color-scheme:light dark;--bg:light-dark(#EEEBE4,#0b211a);--ink:light-dark(#1E2421,#EEEBE4);--mut:light-dark(#5b6b64,#9aa8a2);--line:light-dark(#d6d2c7,#24443a);--card:light-dark(#f7f5f0,#12362b);--acc:#0F2E24;--lic:#C8F051;--acc2:light-dark(#3f6e4b,#C8F051);--ok:#5F8F6B}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-/* anciens téléphones (sans light-dark()) : mêmes couleurs, choisies par le thème du téléphone */
+/* anciens téléphones (sans light-dark()) : mêmes couleurs,choisies par le thème du téléphone */
 @supports not (color:light-dark(#000,#fff)){:root{--bg:#EEEBE4;--ink:#1E2421;--mut:#5b6b64;--line:#d6d2c7;--card:#f7f5f0;--acc2:#3f6e4b}@media(prefers-color-scheme:dark){:root{--bg:#0b211a;--ink:#EEEBE4;--mut:#9aa8a2;--line:#24443a;--card:#12362b;--acc2:#C8F051}}:root[data-theme=light]{--bg:#EEEBE4;--ink:#1E2421;--mut:#5b6b64;--line:#d6d2c7;--card:#f7f5f0;--acc2:#3f6e4b}:root[data-theme=dark]{--bg:#0b211a;--ink:#EEEBE4;--mut:#9aa8a2;--line:#24443a;--card:#12362b;--acc2:#C8F051}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
@@ -50,7 +50,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .ring small{display:block;margin-top:4px;font-size:11px;line-height:1.2;white-space:nowrap;text-align:center}
 .days{display:flex;gap:4px;padding:14px 0 2px}
 .day{flex:1 1 0;min-width:0;border:0;border-radius:12px;background:rgba(238,235,228,.12);color:#EEEBE4;padding:6px 1px;min-height:58px;text-align:center}.rep{margin-top:6px;font-size:13px}.rep input{font:inherit;padding:4px 6px;width:70%;margin-right:4px}.repb{display:block;width:100%;text-align:left;border:0;font:inherit;font-weight:600}.lcard{background:transparent;border:1px solid var(--line);border-left:4px solid var(--acc2);border-radius:12px;padding:12px 14px;color:var(--ink)}.ts.last{font-size:12px;opacity:.75;margin-top:2px}.drow{padding:0 10px 10px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.drow .zones button{padding:5px 10px;font-size:13px}.zones{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.zones button,.yn button{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600}.zones button[aria-pressed=true],.yn button[aria-pressed=true]{background:#C8F051;color:#0F2E24;border-color:#C8F051}.yn{display:flex;gap:8px}.day em{display:block;font-style:normal;font-size:18px;line-height:1.3}
-.day span{display:block;font-size:11px;opacity:.9}.day strong{display:block;font:800 18px/1.1 "Barlow Condensed",sans-serif}#apercu .aprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}#apercu select{font:inherit;padding:6px 8px;border-radius:8px}#apercu .task.today{outline:2px solid #C8F05A}#hello .sig{opacity:.75;font-size:.9em}
+.day span{display:block;font-size:11px;opacity:.9}.day strong{display:block;font:800 18px/1.1 "Barlow Condensed",sans-serif}
 .day[aria-pressed=true]{background:#C8F051;color:#0F2E24}
 .day i{display:block;height:4px;margin:3px 10px 0;border-radius:2px;background:rgba(255,255,255,.35)}
 .day[aria-pressed=true] i{background:rgba(15,46,36,.25)}
@@ -101,7 +101,7 @@ body.kb .tm{display:none}
 .tbar{display:flex;align-items:center;gap:10px}
 .tbar .big{font-size:40px;font-variant-numeric:tabular-nums;flex:none;min-width:110px}
 .tlab{flex:1;font-size:13px;line-height:1.3;opacity:.85}
-.tbar button,.tctl button{min-height:44px;border-radius:12px;border:0;padding:0 14px;font-weight:600}
+.tbar button{min-height:44px;border-radius:12px;border:0;padding:0 14px;font-weight:600}
 .go{background:#C8F051;color:#0F2E24}.sec2{background:#2c3036;color:#fff}
 .tpanel{display:none;padding-top:10px}
 .tm.open .tpanel{display:block}
@@ -133,7 +133,7 @@ body.kb .tm{display:none}
 #login input[hidden],#login form[hidden]{display:none}
 #lMsg{min-height:44px;margin-top:12px;font-size:14px}
 .dnote{gap:4px;flex-wrap:wrap;align-items:center}.dnote button{min-width:34px;padding:6px 0;border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:8px}.dnote button[aria-pressed=true]{border-color:#ff6b5e;color:#ff6b5e;font-weight:700}
-.chipb{border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:99px;padding:6px 12px;font-size:13px}.chipb[aria-pressed=true]{border-color:var(--acc2);color:var(--acc2);font-weight:700}.dsp{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dday{border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:12px;padding:7px 0;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1;min-width:0}.dday small{font:500 11px Inter,sans-serif;color:var(--mut)}.dday b{font:700 18px Inter,sans-serif}.dday[aria-pressed=true]{border-color:var(--acc2);background:var(--acc2);color:var(--bg)}.dday[aria-pressed=true] small{color:var(--bg)}.dsph{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}.dsph label{display:flex;align-items:center;gap:6px;font-size:14px}.dsph label[hidden],.dtxt[hidden]{display:none}.dsw{position:relative;display:inline-block}.dsw::after{content:'▾';position:absolute;right:9px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--mut);font-size:12px}.dsel,.dtxt{-webkit-appearance:none;appearance:none;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;font:15px Inter,sans-serif;margin:0;box-shadow:none}.dsel{padding:6px 26px 6px 10px;width:auto}.dtxt{padding:8px 10px;width:100%}.dtxt::placeholder{color:var(--mut)}.dseg{display:inline-flex;flex:0 0 auto;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}.dseg button{background:transparent;color:inherit;border:0;padding:7px 10px;font:600 13px Inter,sans-serif;white-space:nowrap}.dseg button+button{border-left:1.5px solid var(--line)}.dseg button[aria-pressed=true]{background:var(--acc2);color:var(--bg)}.dmini{display:flex;align-items:center;gap:10px;padding:10px 14px}.dmini>div{flex:1;min-width:0;font-size:14px}.dspr input:disabled{opacity:.35}.dspw{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.dspw>span:first-child{flex:1 0 100%}
+.dsp{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dday{border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:12px;padding:7px 0;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1;min-width:0}.dday small{font:500 11px Inter,sans-serif;color:var(--mut)}.dday b{font:700 18px Inter,sans-serif}.dday[aria-pressed=true]{border-color:var(--acc2);background:var(--acc2);color:var(--bg)}.dday[aria-pressed=true] small{color:var(--bg)}.dsph{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}.dsph label{display:flex;align-items:center;gap:6px;font-size:14px}.dsph label[hidden],.dtxt[hidden]{display:none}.dsw{position:relative;display:inline-block}.dsw::after{content:'▾';position:absolute;right:9px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--mut);font-size:12px}.dsel,.dtxt{-webkit-appearance:none;appearance:none;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;font:15px Inter,sans-serif;margin:0;box-shadow:none}.dsel{padding:6px 26px 6px 10px;width:auto}.dtxt{padding:8px 10px;width:100%}.dtxt::placeholder{color:var(--mut)}.dseg{display:inline-flex;flex:0 0 auto;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}.dseg button{background:transparent;color:inherit;border:0;padding:7px 10px;font:600 13px Inter,sans-serif;white-space:nowrap}.dseg button+button{border-left:1.5px solid var(--line)}.dseg button[aria-pressed=true]{background:var(--acc2);color:var(--bg)}.dspw{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.dspw>span:first-child{flex:1 0 100%}
 .part{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.85;margin-top:10px}.part input{width:auto;margin:0}.calb{padding:10px 16px 0}.calc{border:1px solid var(--acc2);border-radius:14px;padding:10px 12px}.calline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}.calline span{flex:1 1 140px}.calline .dbtn{text-decoration:none}
 .pbtn,.sbtn,.lk,.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;font:600 14px Inter,sans-serif;line-height:1.15;text-decoration:none;white-space:nowrap;width:auto;margin:0;cursor:pointer}
 .pbtn{border:0;background:var(--acc2);color:var(--bg);font-weight:700}.sbtn,.lk,.dbtn{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
@@ -141,49 +141,48 @@ body.kb .tm{display:none}
 .dbtn.on{background:#C8F051;color:#0F2E24;border-color:#C8F051;font-weight:700;text-decoration:none}
 .dcard{padding:4px 14px}.dcard>*+*{border-top:1px solid var(--line)}.drw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 0}.drw>div:first-child{flex:1 1 150px;min-width:0}.drw .hint{display:block;margin:2px 0 0;min-height:0}.dbts{display:flex;gap:8px;flex-wrap:wrap}.dopen{padding:12px 0}
 .calv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px}.calr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;font-size:14px}.calr input{width:auto;-webkit-appearance:none;appearance:none;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font:15px Inter,sans-serif;min-height:36px}
-.nm{background:none;border:0;color:var(--acc2);text-decoration:underline;padding:0;font-size:15px;min-height:auto}
+
 .tabs{display:flex;gap:6px;margin-top:12px}
 .tabs button{flex:1;min-height:44px;border:0;border-radius:12px;background:rgba(238,235,228,.12);color:#EEEBE4;font-weight:600;position:relative}
 .tabs button[aria-pressed=true]{background:#C8F051;color:#0F2E24}
-.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#b3261e;color:#fff;font-size:12px;margin-left:6px;padding:0 5px}
+
 .view[hidden]{display:none}
 body.nochrono{padding-bottom:20px}body.nochrono .tm{display:none}
-.msgs{display:flex;flex-direction:column;gap:8px;padding:12px 16px;min-height:40vh}
-.bub{max-width:82%;padding:9px 12px;border-radius:16px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
-.bub.me{align-self:flex-end;background:#0F2E24;color:#EEEBE4;border-bottom-right-radius:4px}
-.bub.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
-.bub small{display:block;font-size:11px;opacity:.7;margin-top:3px}
-.bub a{color:inherit;font-weight:600}
-.bub.me a{color:#C8F051}
-.compose{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;align-items:flex-end}
-.compose textarea{min-height:44px;height:44px;flex:1}
-.compose .ib{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
-.compose .sd{flex:none;height:44px;border:0;border-radius:12px;background:#C8F051;color:#0F2E24;font-weight:700;padding:0 14px}
-.fileinfo{font-size:13px;color:var(--mut);padding:0 16px}
-.clist{list-style:none;margin:0;padding:8px 16px;display:grid;gap:8px}
-.clist button{width:100%;min-height:56px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
-.back{background:none;border:0;color:var(--acc2);font-weight:600;min-height:44px;padding:0 16px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.kpi b{display:block;font:800 clamp(30px,8vw,40px)/1 "Barlow Condensed",sans-serif}
-.kpi span{font-size:13px;color:var(--mut)}
-.bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.bar u{display:block;height:100%;background:#5F8F6B}
-.alerts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
-.alerts li{background:#fdecea;color:#7a1c14;border-left:4px solid #b3261e;padding:8px 12px;border-radius:0 10px 10px 0;font-size:15px}
-:root[data-theme=dark] .alerts li{background:#3a1512;color:#ffd9d4}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .alerts li{background:#3a1512;color:#ffd9d4}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
 .tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
 .tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tbl tr.warn td:first-child{border-left:4px solid #b3261e}
+
 .scroll{overflow-x:auto}
-.brow{display:grid;grid-template-columns:minmax(0,9em) 1fr 2.5em;gap:8px;align-items:center;font-size:14px;margin-top:6px}.brow .bar{margin:0;height:10px}.brow b{text-align:right;font-variant-numeric:tabular-nums}
-.ib.rec{background:#b3261e;color:#fff;border-color:#b3261e}
-.bub audio{width:220px;max-width:100%;height:36px;margin-top:4px}
-.tnote{margin-top:10px}.tnote textarea{min-height:64px}.nsave{margin-top:6px;min-height:44px;border:0;border-radius:12px;background:#0F2E24;color:#EEEBE4;font-weight:600;padding:0 14px}
-.scard{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;margin-top:10px}.snum{font:800 54px/1 "Barlow Condensed",sans-serif}.snum small{font-size:20px;opacity:.85}.sbar{height:10px;border-radius:5px;background:var(--line);margin:10px 0}.sbar u{display:block;height:100%;border-radius:5px}.scard p{margin:6px 0 0}.hist{margin-top:6px}.hrow{display:grid;grid-template-columns:130px 1fr 34px;align-items:center;gap:8px;font-size:14px;padding:3px 0}.hrow .sbar{margin:0}.hrow i{color:var(--mut);font-size:12px}.ogrid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.ogrid div{flex:1 0 90px;background:var(--card);border-radius:10px;padding:8px}.ogrid span{display:block;font-size:12px;color:var(--mut)}.ogrid b{font:800 22px "Barlow Condensed",sans-serif}.fiche{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0}.fiche dt{color:var(--mut);font-size:13px}.fiche dd{margin:0;font-size:14px}
+
+
+
+.nsave{margin-top:6px;min-height:44px;border:0;border-radius:12px;background:#0F2E24;color:#EEEBE4;font-weight:600;padding:0 14px}
+.scard{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;margin-top:10px}.snum{font:800 54px/1 "Barlow Condensed",sans-serif}.snum small{font-size:20px;opacity:.85}.sbar{height:10px;border-radius:5px;background:var(--line);margin:10px 0}.sbar u{display:block;height:100%;border-radius:5px}.scard p{margin:6px 0 0}.hist{margin-top:6px}.hrow{display:grid;grid-template-columns:130px 1fr 34px;align-items:center;gap:8px;font-size:14px;padding:3px 0}.hrow .sbar{margin:0}.hrow i{color:var(--mut);font-size:12px}.fiche{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0}.fiche dt{color:var(--mut);font-size:13px}.fiche dd{margin:0;font-size:14px}
 .ttests td,.ttests th{vertical-align:top;font-size:13px}
-.dlist{margin:12px 0 0 18px;padding:0}.dlist li{margin:0 0 10px;line-height:1.45}
+
 .rrow{display:flex;align-items:center;gap:3px;padding:0 10px 10px 14px;flex-wrap:wrap}.rrow span{font-size:12px;color:var(--mut);margin-right:4px}
 .rrow button{width:27px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;padding:0}
 .rrow button[aria-pressed=true]{background:#0F2E24;color:#C8F051;border-color:#0F2E24}
@@ -223,7 +222,7 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
   </form>
   <div id="lMsg" aria-live="polite"></div>
 </div></div>
-<div class="demo" id="demo" hidden>Démo : lea@exemple.fr (coachée) ou coach@exemple.fr (toi), mot de passe grimpe2027. Rien n'est envoyé.</div>
+<div class="demo" id="demo" hidden>Démo : lea@exemple.fr, mot de passe grimpe2027 (ou « Première connexion » avec le code 123456). Rien n'est envoyé.</div>
 <header class="top"><div class="wrap">
   <div class="row">
     <div style="flex:1">
@@ -271,29 +270,6 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
   </section>
 </div>
 
-<div class="view" id="vChat" hidden>
-  <div id="chatPick"><ul class="clist" id="clist"></ul></div>
-  <div id="chatThread">
-    <button class="back" id="back" hidden>← Tous les coachés</button>
-    <div class="msgs" id="msgs" aria-live="polite"></div>
-    <div class="fileinfo" id="finfo"></div>
-    <p class="fileinfo"><a id="dvLink" target="_blank" rel="noopener" hidden>Longue vidéo ? Dépose-la dans ton dossier vidéos (appli Google Drive, sans limite de taille)</a></p>
-    <form class="compose" id="cForm">
-      <label class="ib" aria-label="Joindre une vidéo, une photo ou un vocal"><input type="file" id="cFile" accept="video/*,image/*,audio/*" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12l-8.5 8.5a5 5 0 01-7-7L14 5a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 8"/></svg></label>
-      <button type="button" class="ib" id="cMic" aria-label="Message vocal : appuie pour enregistrer, appuie encore pour envoyer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
-      <textarea id="cTxt" placeholder="Ton message…" rows="1"></textarea>
-      <button class="sd" id="cSend">Envoyer</button>
-    </form>
-  </div>
-</div>
-
-<div class="view" id="vBib" hidden>
-  <section class="sec">
-    <h2 style="font-size:30px">Bibliothèque d'exercices</h2>
-    <input type="search" id="bQ" placeholder="Chercher : pompes, poutre, mobilité…" style="margin-top:12px;width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
-    <div id="bList"></div>
-  </section>
-</div>
 <div class="view" id="vData" hidden>
   <section class="sec">
     <div id="prof"></div>
@@ -307,22 +283,7 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
       <li><b>Tes droits</b> : voir, corriger ou faire effacer tes données, retirer ton accord. Un simple message WhatsApp suffit.</li>
     </ul></details>
     <div class="outw"><button class="sbtn" id="reload">Recharger l'appli</button><button class="sbtn" id="out">Se déconnecter</button></div>
-  </section>
-</div>
-<div class="view" id="vDash" hidden>
-  <section class="sec">
-    <div id="fiche" hidden></div>
-    <div id="dashMain">
-    <div class="kpis" id="kpis"></div>
-    <ul class="alerts" id="alerts"></ul>
-    <div id="dispoG"></div>
-    <div class="scroll"><table class="tbl" id="tbl"></table></div>
-    <div id="comms"></div>
-    <div id="apercu"></div>
-    <div id="recru"></div>
-    <p class="foot" style="padding:12px 0" id="dashFoot"></p>
-    </div>
-    <div class="outw"><button class="sbtn" id="reloadC">Recharger l'appli</button><button class="sbtn" id="outC">Se déconnecter</button></div>
+    <p class="foot" id="ver"></p>
   </section>
 </div>
 <p class="foot" id="file" hidden></p>
@@ -359,134 +320,105 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const loc=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const parse=j=>new Date(j+'T12:00:00');
-const hm=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0')};
 const IS_GAS=typeof google!=='undefined'&&!!google.script,API_URL=(window.CONFIG||{}).API_URL||'',IS_DEMO=!IS_GAS&&!API_URL;
-let tok='';try{tok=sessionStorage.getItem('coach-tok')||localStorage.getItem('coach-tok')||''}catch(e){try{tok=localStorage.getItem('coach-tok')||''}catch(x){}}
-let cur=loc(new Date()),D=null,draft={},view='',chatWith='',poll=null,fichier=null;
+let tok='';try{tok=localStorage.getItem('coach-tok')||''}catch(e){}
+let cur=loc(new Date()),D=null,draft={},view='';
 
 /* ===== démo : même API que le serveur, données sur ce téléphone ===== */
 const DEMO=(()=>{
-  const T=(m,w,r,n)=>({m,w,r,n});
-  const X={EX01:['Échauffement base','14 min · étapes obligatoires',T('chrono',0,0,1),'Cardio 3 min puis quadrupédie 1 min|Circuit de rotations, squat cosaque 5/côté, pont fessier 8/côté|Pompes 8-10, Y 10, dead bug 8/côté|Tractions scapulaires 10, extenseurs des doigts ×20'],
-  EX02:['Module bloc','10 min · du facile au moyen',T('repos',0,60,1),'Tractions 5 → 3 → 2|3-4 blocs faciles puis moyens'],
-  EX03:['Technique : pieds silencieux','20 min',T('repos',0,1200,1),'4-5 blocs faciles|Pied qui fait du bruit : on redescend et on refait'],
-  EX05:['Volume blocs','8-12 blocs · 2-3 niveaux sous ton max',T('repos',0,150,1),'Repos 2-3 min entre deux blocs'],
-  EX06:['Retour au calme + notes','5 min',T('aucun',0,0,1),'Marche, étirements doux|Remplis le bilan'],
-  EX07:['Check-list avant séance dure','1 min',T('aucun',0,0,1),'Peau ? Doigts > 2/10 ? Sommeil < 6 h ?|2 oui sur 3 : on échange avec G1'],
-  EX08:['Micro-puissance','5 min',T('series',10,50,5),'5 efforts explosifs|10 s effort, 50 s repos'],
-  EX09:['Blocs variés 60-70 %','45 min · 3 essais max',T('repos',0,180,1),'Varie les styles|3 min de repos'],
-  EX10:['Grimpe dans ton style évité','60 min',T('repos',0,3600,1),'Dalle, dièdre ou dévers|Le confort, pas la perf'],
-  EX11:['Pompes en déficit','1 × 6-10',T('repos',0,90,1),'Garde 1-2 reps en réserve'],
-  EX14:['Rotation externe + Y','1 × 10-15',T('repos',0,90,1),'Descente 3 s'],
-  EX16:['Routine mobilité','9 min',T('series',45,15,9),'Un exercice par intervalle']};
-  const S={G1:['Technique + volume',90,'5-6','Thème : pieds silencieux.',['EX01','EX02','EX03','EX05','EX06']],G2:['Blocs variés',90,'6','Pas encore de circuit.',['EX07','EX01','EX02','EX08','EX09','EX06']],
-    G3:['Grimpe opposée + renfo',85,'5','1 série par poste.',['EX01','EX10','EX11','EX14']],M:['Mobilité maison',9,'2','Jour sans grimpe.',['EX16']]};
-  /* Démo calée sur la vraie date : cycle commencé il y a 3 semaines, semaine type lun G1 · mar M · mer G2 · ven M · sam G3 */
+  /* exercices : nom → [dose, consignes séparées par |, 1 = a une vidéo] ; code = 'Libre_' + nom, comme le serveur */
+  const X={'Échauffement base':['14 min · étapes obligatoires','Cardio 3 min puis quadrupédie 1 min|Circuit de rotations, squat cosaque 5/côté, pont fessier 8/côté|Pompes 8-10, Y 10, dead bug 8/côté|Tractions scapulaires 10, extenseurs des doigts ×20',1],
+    'Module bloc':['10 min · du facile au moyen','Tractions 5 → 3 → 2|3-4 blocs faciles puis moyens',0],
+    'Technique : pieds silencieux':['20 min','4-5 blocs faciles|Pied qui fait du bruit : on redescend et on refait',0],
+    'Volume blocs':['8-12 blocs · 2-3 niveaux sous ton max','Repos 2-3 min entre deux blocs',0],
+    'Retour au calme + notes':['5 min','Marche, étirements doux|Remplis le bilan',0],
+    'Check-list avant séance dure':['1 min','Peau ? Doigts > 2/10 ? Sommeil < 6 h ?|2 oui sur 3 : on fait la séance technique à la place',0],
+    'Micro-puissance':['5 min','5 efforts explosifs|10 s effort, 50 s repos',0],
+    'Blocs variés 60-70 %':['45 min · 3 essais max','Varie les styles|3 min de repos',0],
+    'Grimpe dans ton style évité':['60 min','Dalle, dièdre ou dévers|Le confort, pas la perf',0],
+    'Pompes en déficit':['1 × 6-10','Garde 1-2 reps en réserve',1],
+    'Rotation externe + Y':['1 × 10-15','Descente 3 s',1],
+    'Routine mobilité':['9 min','Un exercice par intervalle',1]};
+  /* séances : [titre, durée, effort, consigne, type, exercices] */
+  const S={technique:['Technique + volume',90,'5-6','Thème : pieds silencieux.','grimpe',['Échauffement base','Module bloc','Technique : pieds silencieux','Volume blocs','Retour au calme + notes']],
+    blocs:['Blocs variés',90,'6','Pas encore de circuit.','grimpe',['Check-list avant séance dure','Échauffement base','Module bloc','Micro-puissance','Blocs variés 60-70 %','Retour au calme + notes']],
+    opposee:['Grimpe opposée + renfo',85,'5','1 série par poste.','grimpe',['Échauffement base','Grimpe dans ton style évité','Pompes en déficit','Rotation externe + Y']],
+    mobilite:['Mobilité maison',9,'2','Jour sans grimpe.','mobilite',['Routine mobilité']]};
+  const cle=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[\s_]+/g,'_');
+  /* Démo calée sur la vraie date : cycle commencé il y a 3 semaines, semaine type lun technique · mar mobilité · mer blocs · ven mobilité · sam opposée */
   const add=(j,n)=>{const x=parse(j);x.setDate(x.getDate()+n);return loc(x)},AUJ=loc(new Date()),LUN=add(AUJ,-((parse(AUJ).getDay()+6)%7)),DIM=add(LUN,6),START=add(LUN,-21);
-  const WKT={1:'G1',2:'M',3:'G2',5:'M',6:'G3'},plan=d=>d<START?'':WKT[parse(d).getDay()]||'',semN=d=>Math.floor((parse(d)-parse(START))/6048e5)+1;
+  const WKT={1:'technique',2:'mobilite',3:'blocs',5:'mobilite',6:'opposee'},plan=d=>d<START?'':WKT[parse(d).getDay()]||'',semN=d=>Math.floor((parse(d)-parse(START))/6048e5)+1;
   const NP={[LUN]:'Ton coude a parlé vendredi : poignée de moto en rouge cette semaine, pas en verte.'};
   const K='coach-demo';let st;try{st=JSON.parse(localStorage.getItem(K))}catch(e){}
-  if(st&&st.v!==2)st=null;
-  st=st||{v:2,notes:{},fait:{},bil:{},msg:[{t:Date.now()-864e5,de:'coach',texte:'Salut Léa ! Ta S1 est en ligne. Envoie-moi la vidéo du bloc test lundi.'}],vuCoach:0,vuCoache:0};
+  if(st&&st.v!==3)st=null;
+  st=st||{v:3,notes:{},fait:{},bil:{}};
   const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
-  const CAT={EX01:'échauffement',EX02:'échauffement',EX03:'technique',EX05:'grimpe',EX06:'retour au calme',EX07:'sécurité',EX08:'puissance',EX09:'grimpe',EX10:'grimpe',EX11:'antagonistes',EX14:'antagonistes',EX16:'mobilité'},VID={EX01:1,EX11:1,EX14:1,EX16:1};
-  const RX={EX01:1,EX02:1,EX05:1,EX08:1,EX09:1,EX10:1,EX11:1,EX14:1};const seance=d=>{const c=plan(d);if(!c)return null;const s=S[c];return{code:c,titre:s[0],duree:s[1],effort:s[2],note:s[3],notePerso:NP[d]||'',semaine:'S'+semN(d),taches:s[4].map(e=>({code:e,nom:X[e][0],dose:X[e][1],chrono:X[e][2],consignes:X[e][3].split('|'),video:'',drive:VID[e]?'demo':'',fiche:e==='EX01'?'#fiche-echauffement':'',rpe:!!RX[e]}))}};
+  const seance=d=>{const c=plan(d);if(!c)return null;const s=S[c];return{code:s[0],type:s[4],titre:s[0],duree:s[1],effort:s[2],note:s[3],notePerso:NP[d]||'',semaine:'S'+semN(d),
+    taches:s[5].map(n=>({code:'Libre_'+cle(n),nom:n,dose:X[n][0],consignes:X[n][1].split('|'),video:'',drive:X[n][2]?'demo':'',rpe:true}))}};
   /* Historique de démo : les semaines passées sont pré-remplies (quelques oublis, une séance ratée) */
   if(!st.seed){st.seed=1;for(let d=START,n=0;d<AUJ;d=add(d,1),n++){const x=seance(d);if(!x)continue;if(n===9)continue;
     x.taches.forEach((t,i)=>{if((n+i)%6!==3){st.fait[d+'|'+t.code]=true;if(t.rpe){st.rpes=st.rpes||{};st.rpes[d+'|'+t.code]=4+(n+i)%5}}});
     if(n%4!==2)st.bil[d]={rpe:5+n%3,douleur:n%5===1?3:1,duree:x.duree,commentaire:''}}save()}
   /* même calcul que le serveur : mois en cours, jours passés comparés à aujourd'hui (le jour affiché ne change rien) */
-  const W={grimpe:3,renfo:2,mobilite:1,repos:1},typ=c=>c[0]==='G'?'grimpe':c[0]==='R'?'renfo':'mobilite';
+  const W={grimpe:3,renfo:2,mobilite:1,repos:1};
   const sm=ref=>{const auj=AUJ,R=ref||AUJ,y=parse(R).getFullYear(),m=parse(R).getMonth(),nj=new Date(y,m+1,0).getDate();let tot=0,perdu=0,pa=0,co=0,ma=0;
     for(let i=1;i<=nj;i++){const d=loc(new Date(y,m,i,12));if(d<START)continue;const s=seance(d),passe=d<auj;
       if(!s){tot+=W.repos;if(passe&&st.repos&&st.repos[d])perdu+=W.repos;continue}
-      const w=W[typ(s.code)];tot+=w;if(!passe)continue;const n=s.taches.length+1,f=s.taches.filter(x=>st.fait[d+'|'+x.code]).length+(st.bil[d]?1:0);perdu+=w*(1-f/n);pa++;if(f>=n)co++;if(!f)ma++}
-    return{score:tot?Math.max(0,Math.round(100*(1-perdu/tot))):100,perdus:Math.round(perdu*10)/10,total:tot,estime:true,mois:MOIS[m]+' '+y,rouge:80,passees:pa,completes:co,manquees:ma}};
+      const w=W[s.type];tot+=w;if(!passe)continue;const n=s.taches.length+1,f=s.taches.filter(x=>st.fait[d+'|'+x.code]).length+(st.bil[d]?1:0);perdu+=w*(1-f/n);pa++;if(f>=n)co++;if(!f)ma++}
+    return{score:tot?Math.max(0,Math.round(100*(1-perdu/tot))):100,perdus:Math.round(perdu*10)/10,total:tot,mois:MOIS[m]+' '+y,rouge:80,passees:pa,completes:co,manquees:ma}};
   const score=j=>sm(j).score;
-  const who=()=>tok==='demo-coach'?'coach':tok==='demo-lea'?'lea':null;
-  const nl=cote=>st.msg.filter(m=>m.de!==cote&&m.t>(cote==='coach'?st.vuCoach:st.vuCoache)).length;
+  // démo : disponibilités (semaine prochaine jusqu'à vendredi 12 h, + 4 semaines)
+  const dspD=()=>{const l0=add(AUJ,-((parse(AUJ).getDay()+6)%7)),l=add(l0,7),lim=add(l0,4)+' 12',S=st.dsp||{},av={},p=Object.keys(S).filter(x=>x<l).sort().pop();if(p)Object.keys(S[p].j).forEach(d=>av[parse(d).getDay()]=S[p].j[d]);
+    return{semaine:l,limite:lim,jours:S[l]?S[l].j:null,le:S[l]?S[l].le:'',avant:av,
+      semaines:[1,2,3,4].map(i=>{const w=add(l,7*i),x=(st.dspS||{})[w]||{};return{lundi:w,n:x.n||'',m:x.m||''}})}};
   const DEMO_API={
     demanderCode:m=>({ok:true,msg:'Si cet email est inscrit, tu reçois un code dans 1 minute. (Démo : 123456)'}),
-    connexionMotDePasse:(m,p)=>(m==='lea@exemple.fr'||m==='coach@exemple.fr')&&p===(st.pw&&st.pw[m]||'grimpe2027')?{ok:true,token:m==='coach@exemple.fr'?'demo-coach':'demo-lea'}:{ok:false,msg:'Email ou mot de passe incorrect.'},
-    definirMotDePasse:(t,p)=>p.length<8?{erreur:'8 caractères minimum.'}:(st.pw=st.pw||{},st.pw[t==='demo-coach'?'coach@exemple.fr':'lea@exemple.fr']=p,save(),{ok:true}),
+    connexionMotDePasse:(m,p)=>m==='lea@exemple.fr'&&p===(st.pw||'grimpe2027')?{ok:true,token:'demo-lea'}:{ok:false,msg:'Email ou mot de passe incorrect.'},
+    definirMotDePasse:(t,p)=>p.length<8?{erreur:'8 caractères minimum.'}:(st.pw=p,save(),{ok:true}),
     deconnexion:()=>({ok:true}),
-    verifierCode:(m,c)=>c.trim()==='123456'&&(m==='lea@exemple.fr'||m==='coach@exemple.fr')?{ok:true,token:m==='coach@exemple.fr'?'demo-coach':'demo-lea',creerMotDePasse:true}:{ok:false,msg:'Code faux.'},
+    verifierCode:(m,c)=>c.trim()==='123456'&&m==='lea@exemple.fr'?{ok:true,token:'demo-lea',creerMotDePasse:true}:{ok:false,msg:'Code faux.'},
     envoyerRetour:()=>(st.retour=1,save(),{ok:true}),
     planifierHeures:(t,l,h)=>(st.hs=st.hs||{},st.hs[l]=h,save(),{ok:true,heures:h}),
     getJours:(t,ds)=>({jours:(ds||[]).map(d=>DEMO.getJour(t,d))}),
-    getJour:(t,date)=>{const w=who();if(!w)return{deconnecte:true};if(w==='coach')return{coach:true,messagerie:false,prenom:'Coach',signature:'Grimpe constant, progresse vraiment.'};
+    getJour:(t,date)=>{if(t!=='demo-lea')return{deconnecte:true};
       if(!date||date>DIM)date=AUJ;if(date<START)date=START;const l=add(date,-((parse(date).getDay()+6)%7));
-      const sem=[...Array(7)].map((_,i)=>{const d=add(l,i),s=seance(d);return{date:d,code:s?s.code:'',titre:s?s.titre:'',type:s?typ(s.code):'repos',duree:s?s.duree||'':'',fait:s?s.taches.filter(x=>st.fait[d+'|'+x.code]).length+(st.bil[d]?1:0):0,total:s?s.taches.length+1:0}});
-      st.notes=st.notes||{};const hsem=(lu)=>{const S=st.hs||{},p=Object.keys(S).filter(x=>x<lu).sort().pop(),av={};if(p)Object.keys(S[p]).forEach(d=>av[parse(d).getDay()]=S[p][d]);return{semaine:lu,choisies:S[lu]||null,avant:av,suivanteChoisie:!!S[add(lu,7)]}};return{heures:hsem(l),retour:date===AUJ&&!st.retour?{jour:AUJ}:null,messagerie:false,email:'lea@exemple.fr',notes:Object.keys(st.notes).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.notes[k],o),{}),reponse:((st.rep||{})[date]&&((st.replu=st.replu||{})[date]=1,save()),(st.rep||{})[date]||''),nouvellesReponses:Object.keys(st.rep||{}).filter(d=>st.rep[d]&&d!==date&&!(st.replu||{})[d]).sort(),dernier:(()=>{const o={},sd=seance(date);if(!sd)return o;const w=new Set(sd.taches.map(t=>t.code));for(let i=1;i<=60&&w.size;i++){const j=add(date,-i),s=seance(j);if(!s)continue;s.taches.forEach(t=>{const k=j+'|'+t.code;if(!w.has(t.code))return;const r=(st.rpes||{})[k],n=(st.notes||{})[k]||'';if(!st.fait[k]&&r==null&&!n)return;o[t.code]={date:j,dose:t.dose||'',rpe:r==null?'':r,note:n,douleur:(st.dlr||{})[k]||''};w.delete(t.code)})}return o})(),lendemain:(()=>{for(let i=1;i<=3;i++){const j=add(AUJ,-i);if((st.fait&&Object.keys(st.fait).some(k=>k.startsWith(j+'|')&&st.fait[k]))||st.bil[j])return(st.dlr||{})[j+'|_lendemain']?null:j}return null})(),douleurs:Object.keys(st.dlr||{}).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.dlr[k],o),{}),rpes:Object.keys(st.rpes||{}).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.rpes[k],o),{}),sm:sm(),auj:AUJ,reposEntraine:!!(st.repos&&st.repos[date]),prenom:'Léa',signature:'Grimpe constant, progresse vraiment.',date,seance:seance(date),semaine:sem,fait:Object.keys(st.fait).filter(k=>k.startsWith(date+'|')&&st.fait[k]).map(k=>k.split('|')[1]),bilan:st.bil[date]||null,score:sm().score,nonLus:nl('coaché'),seuils:{gene:3,alerte:5}}},
-    getProfil:(t,em)=>{const r=DEMO_API._getProfil();if(!em)return r;
-      const su=[...Array(28)].map((_,i)=>add(AUJ,-i-1)).filter(d=>d>=START).map(d=>{const s=seance(d);if(!s)return null;const b=st.bil[d];
-        const ex=s.taches.map(x=>({nom:x.nom,fait:!!st.fait[d+'|'+x.code],rpe:(st.rpes||{})[d+'|'+x.code],note:(st.notes||{})[d+'|'+x.code]||'',douleur:(st.dlr||{})[d+'|'+x.code]||''}));
-        return{date:d,futur:false,titre:s.titre,type:typ(s.code),effort:s.effort||'',faits:ex.filter(e=>e.fait).length,total:ex.length,rpeBilan:b?b.rpe:'',rpeMoyExos:'',commentaire:b?b.commentaire||'':'',reponse:(st.rep||{})[d]||'',exos:ex.filter(e=>e.fait||e.rpe!=null||e.note||e.douleur)}}).filter(Boolean);
-      return Object.assign(r,{heures:(()=>{const S=st.hs||{},l0=add(AUJ,-((parse(AUJ).getDay()+6)%7));return[{semaine:l0,choisies:S[l0]||null},{semaine:add(l0,7),choisies:S[add(l0,7)]||null}]})(),prenom:em==='lea@exemple.fr'?'Léa':em.split('@')[0],email:em,statut:'actif',debut:START,suivi:su,alertesExos:[{type:'lourd',texte:'Suspensions 20 mm : charge trop lourde ? RPE 9 le 19/12, 9 le 16/12 pour un effort visé de 6-7 (séance). À vérifier.'}]})},
+      const sem=[...Array(7)].map((_,i)=>{const d=add(l,i),s=seance(d);return{date:d,code:s?s.code:'',titre:s?s.titre:'',type:s?s.type:'repos',duree:s?s.duree||'':'',fait:s?s.taches.filter(x=>st.fait[d+'|'+x.code]).length+(st.bil[d]?1:0):0,total:s?s.taches.length+1:0}});
+      st.notes=st.notes||{};const hsem=(lu)=>{const S=st.hs||{},p=Object.keys(S).filter(x=>x<lu).sort().pop(),av={};if(p)Object.keys(S[p]).forEach(d=>av[parse(d).getDay()]=S[p][d]);const w=(st.dsp||{})[lu],dispo={};if(w)Object.keys(w.j).forEach(k=>{if(/^\d/.test(w.j[k]))dispo[k]=w.j[k]});return{semaine:lu,choisies:S[lu]||null,avant:av,suivanteChoisie:!!S[add(lu,7)],dispo}};return{heures:hsem(l),retour:date===AUJ&&!st.retour?{jour:AUJ}:null,email:'lea@exemple.fr',notes:Object.keys(st.notes).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.notes[k],o),{}),reponse:((st.rep||{})[date]&&((st.replu=st.replu||{})[date]=1,save()),(st.rep||{})[date]||''),nouvellesReponses:Object.keys(st.rep||{}).filter(d=>st.rep[d]&&d!==date&&!(st.replu||{})[d]).sort(),dernier:(()=>{const o={},sd=seance(date);if(!sd)return o;const w=new Set(sd.taches.map(t=>t.code));for(let i=1;i<=60&&w.size;i++){const j=add(date,-i),s=seance(j);if(!s)continue;s.taches.forEach(t=>{const k=j+'|'+t.code;if(!w.has(t.code))return;const r=(st.rpes||{})[k],n=(st.notes||{})[k]||'';if(!st.fait[k]&&r==null&&!n)return;o[t.code.toLowerCase()]={date:j,dose:t.dose||'',rpe:r==null?'':r,note:n,douleur:(st.dlr||{})[k]||''};w.delete(t.code)})}return o})(),lendemain:(()=>{for(let i=1;i<=3;i++){const j=add(AUJ,-i);if((st.fait&&Object.keys(st.fait).some(k=>k.startsWith(j+'|')&&st.fait[k]))||st.bil[j])return(st.dlr||{})[j+'|_lendemain']?null:j}return null})(),douleurs:Object.keys(st.dlr||{}).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.dlr[k],o),{}),rpes:Object.keys(st.rpes||{}).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.rpes[k],o),{}),sm:sm(),auj:AUJ,reposEntraine:!!(st.repos&&st.repos[date]),prenom:'Léa',signature:'Grimpe constant, progresse vraiment.',date,seance:seance(date),semaine:sem,fait:Object.keys(st.fait).filter(k=>k.startsWith(date+'|')&&st.fait[k]).map(k=>k.split('|')[1]),bilan:st.bil[date]||null,score:sm().score,dispoDemande:(x=>x.jours?'':x.semaine+'|'+x.limite)(dspD()),version:VERSION_PAGE,seuils:{gene:3,alerte:5}}},
+    getProfil:()=>DEMO_API._getProfil(),
     _getProfil:()=>{const T=(d,q,t,r,c)=>({date:d,qualite:q,test:t,resultat:r,cote:c,repere:q==='Force doigts'?'124 %PC':q==='Force tirage'?'127 %PC':''}),d2=add(START,14);
       const hist=[];for(let d=parse(START);loc(d)<=AUJ;d.setMonth(d.getMonth()+1,1)){const s=sm(loc(d));hist.push({mois:s.mois,score:s.score,enCours:loc(d).slice(0,7)===AUJ.slice(0,7)})}
-      return{sm:sm(),hist,cotes:['5a','5b','5c','6a','6a+','6b','6b+','6c','6c+','7a','7a+','7b','7b+','7c','7c+','8a','8a+','8b','8b+','8c'],cible:'7a',actuelle:'6b',qualites:['Force doigts','Force tirage','Endurance','Puissance','Technique','Tactique','Mental'],vise:{'Force doigts':'7a','Technique':'7a+','Tactique':'7a','Mental':'6c+'},
+      return{sm:sm(),hist,dispos:dspD(),cotes:['5a','5b','5c','6a','6a+','6b','6b+','6c','6c+','7a','7a+','7b','7b+','7c','7c+','8a','8a+','8b','8b+','8c'],cible:'7a',actuelle:'6b',qualites:['Force doigts','Force tirage','Endurance','Puissance','Technique','Tactique','Mental'],vise:{'Force doigts':'7a','Technique':'7a+','Tactique':'7a','Mental':'6c+'},
       fiche:{bloc:'6c · flash 6b',voie:'6b+ · flash 6a+',freins:'Peur de la chute, manque de régularité',dispo:'Lundi soir, mercredi soir, samedi matin',tempsMax:'1 h 30',materiel:'Salle de bloc, poutre à la maison',corps:'58 kg · 165 cm · envergure 168 cm · ape index +3 cm',semaines:'Semaine 6 (8-14 févr.), semaine 11',detailSem:'Le jeudi je finis tard',complements:'non',sante:{medical:'non',blessures:'Poulie A2 main gauche en 2024, guérie',doigts:'1/5',actuelle:'Épaule droite · en grimpant : 2/10 · suivi : non'},sources:'bilan grimpeur du 18/11, démarrage du 02/12'},
-      objectif:{resultat:'Enchaîner mon premier 7a en bloc avant fin avril',cible:'7a',butoir:'2027-04-30',changement:'Oser les mouvements dynamiques sans appréhension',pourquoi:'Je stagne en 6c depuis 2 ans, je veux savoir ce que je vaux avec un vrai plan.',mesure:'Je flashe les 6c de ma salle · je tiens 124 % sur la poutre',minimum:'3 blocs 6c+ enchaînés',seances:'3'},
+      objectif:{resultat:'Enchaîner mon premier 7a en bloc avant fin avril',cible:'7a',butoir:'2027-04-30',changement:'Oser les mouvements dynamiques sans appréhension',pourquoi:'Je stagne en 6c depuis 2 ans, je veux savoir ce que je vaux avec un vrai plan.',mesure:'Je flashe les 6c de ma salle · je tiens 124 % sur la poutre',minimum:'3 blocs 6c+ enchaînés'},
       tests:[T(START,'Force doigts','T1 suspension 7 s, 20 mm','112 %','6b'),T(START,'Force tirage','T2 traction 2RM','121 %','6c'),T(START,'Endurance','T3a 7/3 jusqu\'à l\'échec','14 suspensions','6b'),T(START,'Puissance','Bloc max dynamique','6a+ réussi','6a+'),T(START,'Technique','Vidéo 3 blocs, grille','pieds bruyants','6c'),T(START,'Mental','Chute haute volontaire','2 / 5 essais','6a'),
         T(d2,'Force doigts','T1 suspension 7 s, 20 mm','118 %','6c'),T(d2,'Force tirage','T2 traction 2RM','124 %','6c+'),T(d2,'Endurance','T3a 7/3 jusqu\'à l\'échec','18 suspensions','6b+'),T(d2,'Puissance','Bloc max dynamique','6b réussi','6b'),T(d2,'Technique','Vidéo 3 blocs, grille','pieds plus précis','6c+'),T(d2,'Mental','Chute haute volontaire','4 / 5 essais','6b')].filter(t=>t.date<=AUJ)}},
-    getBibliotheque:()=>({exos:Object.keys(X).map(e=>({code:e,nom:X[e][0],cat:CAT[e],dose:X[e][1],consignes:X[e][3].split('|'),video:'',drive:VID[e]?'demo':'',fiche:e==='EX01'?'#fiche-echauffement':''}))}),
-    repondre:(t,em,d,x)=>{st.rep=st.rep||{};st.rep[d]=x;save();return{ok:true}},
     douleurExercice:(t,d,c,e,v)=>{st.dlr=st.dlr||{};if(v)st.dlr[d+'|'+e]=v;else delete st.dlr[d+'|'+e];save();return{ok:true}},
     rpeExercice:(t,d,c,e,v)=>{st.rpes=st.rpes||{};st.rpes[d+'|'+e]=v;save();return{ok:true}},
     declarerRepos:(t,d,e)=>{st.repos=st.repos||{};st.repos[d]=e;save();return{ok:true}},
     noterExercice:(t,d,c,e,x)=>{st.notes=st.notes||{};st.notes[d+'|'+e]=x;save();return{ok:true}},
     cocher:(t,d,c,e,f)=>{st.fait[d+'|'+e]=f;save();return{ok:true}},
     envoyerBilan:(t,d,c,b)=>{st.bil[d]={rpe:b.rpe,douleur:b.douleur,duree:b.duree,commentaire:b.commentaire,zone:b.zone||''};save();return{ok:true}},
-    getMessages:()=>{const w=who();if(w==='coach')st.vuCoach=Date.now();else st.vuCoache=Date.now();save();return{moi:w==='coach'?'coach':'coaché',messages:st.msg,dossier:'https://drive.google.com/'}},
-    envoyerMessage:(t,e,texte,f)=>{const w=who();st.msg.push({t:Date.now(),de:w==='coach'?'coach':'coaché',texte,lien:f?'#':'',nom:f?f.nom+' (démo : pas envoyé)':''});save();return DEMO.getMessages()},
-    getApercu:(t,em,l)=>{const x=parse(l||AUJ);x.setDate(x.getDate()-(x.getDay()+6)%7);const L=loc(x);return{email:em,lundi:L,jours:[...Array(7)].map((_,i)=>{const d=add(L,i),s=seance(d);return{date:d,titre:s?s.titre:'',code:s?s.code:'',effort:s?s.effort:'',note:s?s.note||'':'',exos:s?s.taches.map(t=>({nom:t.nom,dose:t.dose||''})):[]}})}},
-    getTableauDeBord:()=>{const b=Object.values(st.bil);const lea={prenom:'Léa',email:'lea@exemple.fr',statut:'actif',score:sm().score,dernier:Object.keys(st.bil).sort().pop()||'',joursSansBilan:Object.keys(st.bil).length?0:3,bilans7:b.length,prevus7:5,rpe7:b.length?Math.round(10*b.reduce((a,x)=>a+x.rpe,0)/b.length)/10:null,douleurMax7:b.reduce((a,x)=>Math.max(a,x.douleur||0),0),nonLus:nl('coach')};
-      const autres=[{prenom:'Tom',email:'tom@exemple.fr',statut:'actif',score:92,dernier:add(AUJ,-2),joursSansBilan:1,bilans7:3,prevus7:3,rpe7:6.3,douleurMax7:2,nonLus:0},{prenom:'Inès',email:'ines@exemple.fr',statut:'actif',score:64,dernier:add(AUJ,-5),joursSansBilan:4,bilans7:2,prevus7:4,rpe7:7.5,douleurMax7:5,nonLus:1},{prenom:'Hugo',email:'hugo@exemple.fr',statut:'actif',score:31,dernier:'2026-12-30',joursSansBilan:11,bilans7:0,prevus7:3,rpe7:null,douleurMax7:0,nonLus:0},{prenom:'Sarah',email:'sarah@exemple.fr',statut:'pause',score:null,dernier:'2026-12-20',joursSansBilan:21,bilans7:0,prevus7:0,rpe7:null,douleurMax7:0,nonLus:0}];
-      const c=[lea,...autres],a=c.filter(x=>x.statut==='actif'),al=[];
-      a.forEach(x=>{if(x.douleurMax7>=6)al.push(x.prenom+' : douleur doigts '+x.douleurMax7+'/10 cette semaine (bilan)');});al.push('2 bilans « À contacter » (Suivi prospects) : Camille, Yanis');
-      const ex=Object.keys(X).reduce((o,k)=>(o[k]=X[k][0],o),{}),cm=[...Object.entries(st.notes||{}).filter(x=>x[1]).map(([k,v])=>({qui:'Léa',date:k.split('|')[0],seance:plan(k.split('|')[0]),quoi:ex[k.split('|')[1]]||'',texte:v})),
-        ...Object.entries(st.bil).filter(x=>x[1].commentaire).map(([d,b])=>({qui:'Léa',date:d,seance:plan(d),quoi:'Bilan · RPE '+b.rpe,texte:b.commentaire})),
-        {qui:'Inès',date:add(AUJ,-5),seance:'G2',quoi:'Bilan · RPE 8 · doigts 5/10',texte:'Réglette du 3e bloc : petite douleur annulaire gauche. J\'ai arrêté les réglettes après.'},
-        {qui:'Tom',date:add(AUJ,-6),seance:'G3',quoi:'Pompes en déficit',texte:'2 × 10 avec 8 kg, facile. Je monte la semaine prochaine ?'}];
-      const rp=Object.entries(st.rpes||{}),exos=[{code:'EX11',nom:'Pompes en déficit',fait:9,notes:2,n:8,rpe:7.9},{code:'EX09',nom:'Blocs variés 60-70 %',fait:11,notes:1,n:10,rpe:6.8},{code:'EX14',nom:'Rotation externe + Y',fait:4,notes:3,n:4,rpe:6.5},{code:'EX01',nom:'Échauffement base',fait:14,notes:0,n:12,rpe:3.1}];
-      const g={};rp.forEach(([k,v])=>{const[d,e]=k.split('|');(g[d]=g[d]||{qui:'Léa',date:d,seance:plan(d),items:[]}).items.push({nom:ex[e]||e,rpe:v})});Object.entries(st.bil).forEach(([d,b])=>{(g[d]=g[d]||{qui:'Léa',date:d,seance:plan(d),items:[]}).global=b.rpe;g[d].doigts=b.douleur});
-      const rpes=[...Object.values(g),{qui:'Tom',date:add(AUJ,-6),seance:'G3',global:7,doigts:2,items:[{nom:'Échauffement base',rpe:3},{nom:'Grimpe opposée',rpe:7},{nom:'Pompes en déficit',rpe:8}]},{qui:'Inès',date:add(AUJ,-5),seance:'G2',global:8,doigts:5,items:[{nom:'Échauffement base',rpe:4},{nom:'Bloc limite',rpe:9},{nom:'Blocs variés 60-70 %',rpe:7}]}].sort((a,b)=>a.date<b.date?1:-1);
-      return{coach:true,commentaires:cm,exos,rpes,maj:'démo',kpi:{actifs:a.length,nouveaux30:5,bilans7:a.reduce((s,x)=>s+x.bilans7,0),prevus7:a.reduce((s,x)=>s+x.prevus7,0),scoreMoyen:Math.round(a.reduce((s,x)=>s+x.score,0)/a.length),
-        grimpeur:{total:23,j7:4,j30:11,personnes:22,convertis:5,conversion:23,demarrage:{total:4,manquants:['Hugo']},chauds:[{nom:'Camille R.',date:add(AUJ,-4),quand:'dès que possible',budget:'80 à 120 €'}],sources:[['Instagram (reel)',9],['Bouche à oreille',6],['Salle',4],['Story / pub',3]],bloc:[['6a-6b',8],['6c-7a',7],['5c et moins',5],['7a+ et plus',3]],voie:[['6b-6c',9],['6a et moins',8],['7a et plus',5]],budget:[['80 à 120 €',9],['50 à 80 €',7],['120 à 150 €',4],['Moins de 50 €',2]]}},coaches:c,alertes:al}}
+
+    envoyerDispos:(t,l,j,sem)=>{const d=dspD(),n=new Date(),now=loc(n)+' '+String(n.getHours()).padStart(2,'0'),ferme=now>=d.limite;if(ferme)return{erreur:'C\'est fermé : ton coach prépare ta semaine. Si quelque chose change, préviens-le directement.',ferme:true};if(l!==d.semaine)return{erreur:'Semaine non prévue.'};
+    st.dsp=st.dsp||{};st.dsp[l]={j:j,le:AUJ};st.dspS=Object.assign(st.dspS||{},sem||{});save();return{ok:true,jours:j,semaines:sem}}
   };
-  // démo : disponibilités (semaine prochaine jusqu'à vendredi 12 h, + 4 semaines)
-  const dspD=()=>{const l0=add(AUJ,-((parse(AUJ).getDay()+6)%7)),l=add(l0,7),lim=add(l0,4)+' 12',S=st.dsp||{},av={},p=Object.keys(S).filter(x=>x<l).sort().pop();if(p)Object.keys(S[p].j).forEach(d=>av[parse(d).getDay()]=S[p].j[d]);
-    return{semaine:l,limite:lim,jours:S[l]?S[l].j:null,le:S[l]?S[l].le:'',avant:av,
-      semaines:[1,2,3,4].map(i=>{const w=add(l,7*i),x=(st.dspS||{})[w]||{};return{lundi:w,n:x.n||'',m:x.m||''}})}};
-  DEMO_API.envoyerDispos=(t,l,j,sm)=>{const d=dspD(),n=new Date(),now=loc(n)+' '+String(n.getHours()).padStart(2,'0'),ferme=now>=d.limite;if(ferme)return{erreur:'C\'est fermé : ton coach prépare ta semaine. Si quelque chose change, écris-lui un message.',ferme:true};if(l!==d.semaine)return{erreur:'Semaine non prévue.'};
-    st.dsp=st.dsp||{};st.dsp[l]={j:j,le:AUJ};st.dspS=Object.assign(st.dspS||{},sm||{});save();return{ok:true,jours:j,semaines:sm}};
-  const gj0=DEMO_API.getJour;DEMO_API.getJour=(t,d)=>{const r=gj0(t,d);if(r&&!r.coach&&!r.deconnecte){const x=dspD();r.dispoDemande=x.jours?'':x.semaine+'|'+x.limite;if(r.heures){const S=st.dsp||{},w=S[r.heures.semaine];r.heures.dispo={};if(w)Object.keys(w.j).forEach(k=>{if(/^\d/.test(w.j[k]))r.heures.dispo[k]=w.j[k]})}}return r};
-  const gp0=DEMO_API._getProfil;DEMO_API._getProfil=()=>Object.assign(gp0(),{dispos:dspD(),creneaux:'3'});
-  const gpp=DEMO_API.getProfil;DEMO_API.getProfil=(t,em)=>{const r=gpp(t,em);if(!em&&r){delete r.creneaux;if(r.objectif)delete r.objectif.seances}if(em&&r)r.charge={passee:{reelle:2310,bilans:2,seances:3,sansEffort:0},cette:{prevue:2600,seances:3,sansEffort:0},prochaine:{prevue:3150,seances:3,sansEffort:1},base:null};return r};
-  const gt0=DEMO_API.getTableauDeBord;DEMO_API.getTableauDeBord=()=>{const r=gt0(),x=dspD();r.semaineDispo=x.semaine;r.limiteDispo=x.limite;
-    (r.coaches||[]).forEach(c=>{if(c.email==='lea@exemple.fr')c.dispos={jours:x.jours,le:x.le,semaines:x.semaines.filter(y=>y.n&&y.n!=='normal')};
-      else if(c.prenom==='Tom'){const j={};[0,2,5].forEach(i=>j[add(x.semaine,i)]=i===0?'19:00':'oui');[1,3,4,6].forEach(i=>j[add(x.semaine,i)]='non');c.dispos={jours:j,le:add(AUJ,-1),semaines:[{lundi:add(x.semaine,14),n:'peu',m:'déplacement'}]}}});return r};
   return DEMO_API;
 })();
 const OFF={erreur:'Pas de réseau. Réessaie quand tu captes.',horsLigne:true};
-const VERSION_PAGE='2026-12-31o'; // à changer en même temps que VERSION_ dans Code.gs
+const VERSION_PAGE='2026-12-31p'; // à changer en même temps que VERSION_ dans Code.gs
 const SKEL='<div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk sk2"></div><div class="sk sk2"></div><div class="sk sk2"></div>';
 const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
   :IS_GAS?new Promise(res=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>res(String(e&&e.message||e).match(/network|réseau|NetworkError/i)?OFF:{erreur:'Erreur serveur : '+(e&&e.message||e)}))[fn](...a))
   :fetch(API_URL,{method:'POST',body:JSON.stringify({fn,args:a})}).then(r=>r.json()).catch(()=>OFF);
 /* ---- hors réseau : séance gardée en mémoire, coches et bilans mis en file puis envoyés au retour du réseau ---- */
-// Ordinateur partagé : tout est gardé dans l'onglet seulement (effacé à la fermeture), rien dans la mémoire durable du navigateur
-const STO=()=>{try{return sessionStorage.getItem('coach-partage')==='1'?sessionStorage:localStorage}catch(e){return localStorage}};
-const LS={get:(k,d)=>{try{const x=JSON.parse(STO().getItem(k));return x==null?d:x}catch(e){return d}},set:(k,v)=>{try{STO().setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{STO().removeItem(k)}catch(e){}}};
-// Efface tout ce qui appartient au compte (séances gardées, fiche, tableau de bord, heures, session). Garde la démo et le chrono.
-function purgeLocal(){[localStorage,sessionStorage].forEach(s=>{try{Object.keys(s).filter(k=>k.startsWith('coach-')&&k!=='coach-demo'&&k!=='coach-chrono').forEach(k=>s.removeItem(k))}catch(e){}})}
+const LS={get:(k,d)=>{try{const x=JSON.parse(localStorage.getItem(k));return x==null?d:x}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+// Efface tout ce qui appartient au compte (séances gardées, profil, heures, session). Garde la démo et le chrono.
+function purgeLocal(){try{Object.keys(localStorage).filter(k=>k.startsWith('coach-')&&k!=='coach-demo'&&k!=='coach-chrono').forEach(k=>localStorage.removeItem(k))}catch(e){}}
 // Nouvelle connexion : on envoie d'abord ce qui attendait (avec la session de son auteur), puis on repart de zéro
-async function connecte(t){const p=false;await viderFile();purgeLocal();tok=t;D=null;BIB=null;
-  try{if(p){sessionStorage.setItem('coach-partage','1');sessionStorage.setItem('coach-tok',t)}else localStorage.setItem('coach-tok',t)}catch(x){}}
+async function connecte(t){await viderFile();purgeLocal();tok=t;D=null;try{localStorage.setItem('coach-tok',t)}catch(x){}}
 const RECHARGE=()=>!IS_GAS&&!IS_DEMO;
 // Efface de l'écran tout ce qui venait du compte précédent (utile quand la page ne peut pas se recharger)
-function viderEcran(){['session','days','repBox','repBan','retourBox','lendemain','other','prof','fiche','alerts','kpis','tbl','comms','clist','chatThread','bList','hello','wkTxt','wkLoad','recru'].forEach(i=>{const e=document.getElementById(i);if(e)e.innerHTML=''});
+function viderEcran(){['session','days','repBox','repBan','retourBox','lendemain','other','prof','hello','wkTxt','wkLoad'].forEach(i=>{const e=document.getElementById(i);if(e)e.innerHTML=''});
   ['com','dur'].forEach(i=>{const e=document.getElementById(i);if(e)e.value=''})}
 async function envoyer(fn,...a){const r=await api(fn,...a);if(r&&r.horsLigne){const q=LS.get('coach-file',[]);q.push([fn,a]);LS.set('coach-file',q);majFile();return{ok:true,enAttente:true}}return r}
 async function viderFile(){const q=LS.get('coach-file',[]);if(!q.length||IS_DEMO)return;const reste=[];for(const [fn,a] of q){const r=await api(fn,...a);if(r&&r.horsLigne)reste.push([fn,a])}LS.set('coach-file',reste);majFile()}
@@ -496,37 +428,32 @@ $('#demo').hidden=!IS_DEMO;
 function showErr(m){const e=$('#err');e.hidden=!m;e.textContent=m||''}
 async function logout(serveur){
   if(serveur){await viderFile();if(LS.get('coach-file',[]).length){showErr('Tes dernières saisies ne sont pas encore parties (pas de réseau). Reconnecte-toi au réseau, puis déconnecte-toi.');return}}
-  const t=tok;BIB=null;purgeLocal();viderEcran();tok='';D=null;clearInterval(poll);ecran('fMdp');$('#login').classList.remove('off');
+  const t=tok;purgeLocal();viderEcran();tok='';D=null;ecran('fMdp');$('#login').classList.remove('off');
   if(serveur&&t){await api('deconnexion',t);if(RECHARGE())location.reload()}}
 
 /* ===== navigation ===== */
-function tabs(){const nl=D.coach?0:D.nonLus||0;
-  $('#tabs').innerHTML=(D.coach?[['dash','Tableau de bord'],['bib','Exercices'],['chat','Messages']]:[['seance','Séance'],['data','Tes données'],['chat','Messages'+(nl?`<span class="badge">${nl}</span>`:'')]]).filter(x=>x[0]!=='chat'||D.messagerie!==false).map(([k,v])=>`<button data-v="${k}" aria-pressed="${view===k}">${v}</button>`).join('')}
-function go(v){view=v;clearInterval(poll);
-  $('#vSeance').hidden=v!=='seance';$('#vChat').hidden=v!=='chat';$('#vDash').hidden=v!=='dash';$('#vBib').hidden=v!=='bib';$('#vData').hidden=v!=='data';
+function tabs(){
+  $('#tabs').innerHTML=[['seance','Séance'],['data','Tes données']].map(([k,v])=>`<button data-v="${k}" aria-pressed="${view===k}">${v}</button>`).join('')}
+function go(v){view=v;
+  $('#vSeance').hidden=v!=='seance';$('#vData').hidden=v!=='data';
   document.body.classList.toggle('nochrono',v!=='seance');tabs();
-  if(v==='chat'){if(D.coach&&!chatWith)return renderPick();openChat(D.coach?chatWith:'');poll=setInterval(()=>refreshChat(),15000)}
-  if(v==='dash')loadDash();
-  if(v==='bib')loadBib();
   if(v==='data')loadProfil();
 }
 function show(r){
   D=r;initPush();
   $('#hello').innerHTML=(D.signature?'<span class="tag">'+esc(D.signature)+'</span>':'')+'Salut '+esc(String(D.prenom||'').trim().split(/\s+/)[0]);
-  $('#cHead').hidden=$('#ringBox').hidden=!!D.coach;
-  if(D.coach){$('#dTitle').textContent='Espace coach';horloge();go(view==='chat'?'chat':'dash');return}
+  $('#ver').innerHTML='version '+esc(VERSION_PAGE)+(D.version&&D.version!==VERSION_PAGE?` · <b style="color:#ff6b5e">serveur ${esc(D.version)} : la page et le serveur ne sont pas à la même version</b>`:'');
   try{render()}catch(e){showErr('Erreur d\'affichage : '+e.message+'. Fais une capture pour ton coach.');return}
-  if(!view||view==='dash')view='seance';go(view);
+  go(view||'seance');
 }
 /* date et heure : toujours celles du téléphone. Un nouveau jour (minuit, ou appli rouverte le lendemain) recharge la séance du jour */
 let SEM='',jourVu=loc(new Date());
 function horloge(){const n=new Date(),h=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),j=JOURS[n.getDay()]+' '+n.getDate()+' '+MOIS[n.getMonth()];
-  if(D&&D.coach){$('#dSub').textContent=j+' · '+h;return}
   $('#dTitle').textContent=j;$('#dSub').textContent=h+(SEM?' · '+SEM:'')}
 function nouveauJour(){const t=loc(new Date());if(t===jourVu)return false;if(!D||cur===jourVu)cur=t;jourVu=t;if(tok)load();return true}
 setInterval(()=>{horloge();nouveauJour()},20000);
 /* le téléphone garde souvent la page ouverte en arrière-plan : au retour, on remet l'heure, et la séance si le jour a changé ou si elle date de plus de 15 min */
-function auRetour(){if(document.hidden||!D)return;horloge();if(!nouveauJour()&&tok&&!D.coach&&view==='seance'&&!(D._t&&Date.now()-D._t<900000))load()}
+function auRetour(){if(document.hidden||!D)return;horloge();if(!nouveauJour()&&tok&&view==='seance'&&!(D._t&&Date.now()-D._t<900000))load()}
 document.addEventListener('visibilitychange',auRetour);
 window.addEventListener('pageshow',e=>{if(e.persisted)auRetour()});
 let loadN=0;
@@ -535,7 +462,7 @@ async function load(){
   $('#login').classList.add('off');
   const n=++loadN,want=cur,c=LS.get('coach-jour-'+want,null);
   // affichage immédiat de ce que le téléphone a gardé, puis mise à jour dès que le serveur répond
-  if(c&&!c.coach){show(c);if(c._t&&Date.now()-c._t<180000&&c.auj===loc(new Date())){viderFile();return}} // reçu du serveur il y a moins de 3 min : pas de nouvel appel
+  if(c){show(c);if(c._t&&Date.now()-c._t<180000&&c.auj===loc(new Date())){viderFile();return}} // reçu du serveur il y a moins de 3 min : pas de nouvel appel
   else if(!D||D.date!==want){$('#session').innerHTML=SKEL;$('#bilan').style.display='none'}
   let r=await api('getJour',tok,want);
   if(n!==loadN)return; // l'utilisateur a changé de jour entre-temps
@@ -545,8 +472,8 @@ async function load(){
   if(r.erreur){showErr(r.erreur);return}
   showErr('');r._t=Date.now();LS.set('coach-jour-'+r.date,r);r.__frais=1;viderFile();
   if(r.cv){const pc=LS.get('coach-profil',null);if(pc&&pc.r&&pc.r.cv!==r.cv&&!pc.perime){pc.perime=1;LS.set('coach-profil',pc)}} // le Sheet a changé : Tes données sera relu
-  if(c&&!c.coach&&view!=='seance'&&!r.coach){D=r;try{render()}catch(e){}}else show(r);
-  if(!r.coach)prefetch(r);
+  if(c&&view!=='seance'){D=r;try{render()}catch(e){}}else show(r);
+  prefetch(r);
 }
 /* seules les actions qui changent le score marquent « Mes données » à rafraîchir ; rien n'est envoyé tant que la page n'est pas ouverte */
 const ECRIT=['cocher','envoyerBilan','declarerRepos'];
@@ -564,11 +491,11 @@ window.addEventListener('error',e=>{try{showErr('Erreur : '+(e.message||'inconnu
 window.addEventListener('unhandledrejection',e=>{try{showErr('Erreur : '+((e.reason&&e.reason.message)||e.reason||'inconnue')+'. Fais une capture pour ton coach.')}catch(x){}});
 
 /* ===== séance ===== */
-function renderLendemain(){const el=$('#lendemain'),j=D.lendemain;if(!j||D.date!==D.auj||D.coach){el.hidden=true;return}
+function renderLendemain(){const el=$('#lendemain'),j=D.lendemain;if(!j||D.date!==D.auj){el.hidden=true;return}
   const d=parse(j),open=window._lOpen;el.hidden=false;
   el.innerHTML=`<div class="lcard"><b>Une douleur depuis ta séance de ${JOURS[d.getDay()].toLowerCase()} ?</b><div class="drow" style="padding:8px 0 0">${open?ZONES.map(x=>`<span class="zones"><button data-lz="${x}">${x}</button></span>`).join('')+'<button class="dbtn" data-lz="_annul">annuler</button>':'<button class="dbtn" data-lz="non">Non, rien</button><button class="dbtn" data-lz="_oui">Oui, où ?</button>'}</div></div>`}
 /* retour de la semaine : une question, une fois par semaine, facile à passer */
-function renderRetour(){const el=$('#retourBox'),x=D.retour;if(!x||D.coach||D.date!==D.auj){el.hidden=true;return}el.hidden=false;
+function renderRetour(){const el=$('#retourBox'),x=D.retour;if(!x||D.date!==D.auj){el.hidden=true;return}el.hidden=false;
   el.innerHTML=`<div class="lcard"><b>Ton retour de la semaine</b><p class="hint" style="margin:4px 0 8px">L'appli et tes exercices : ce qui marche, ce qui coince ? Ton coach le lit avant de préparer ta semaine.</p><textarea id="retTxt" rows="3" maxlength="2000" style="width:100%"></textarea><div class="drow" style="padding:8px 0 0"><button class="pbtn" data-ret="envoyer">Envoyer</button><button class="dbtn" data-ret="passer">Pas cette semaine</button></div></div>`}
 /* Agenda : chaque semaine, la personne dit à quelle heure elle prévoit de s'entraîner (proposé d'après la semaine d'avant, vu par le coach),
    puis ajoute ses séances à l'agenda du téléphone en une touche (fichier .ics servi par le serveur). Séparable du reste. */
@@ -576,21 +503,21 @@ let calEdit=false;
 /* Une ligne « Tes dispos pour la semaine du … ? » pour qui n'a pas répondu, jusqu'à la limite ; jamais en même temps que la question des heures */
 let calQuestion=false;
 function renderDspBan(){const b=$('#dspBan');if(!b)return;const q=String((D&&D.dispoDemande)||'').split('|'),l=q[0],lim=q[1]||'';
-  b.hidden=!(l&&lim&&!D.coach&&!calQuestion&&D.date===loc(new Date())&&maintenant()<lim);if(b.hidden){b.innerHTML='';return}
+  b.hidden=!(l&&lim&&!calQuestion&&D.date===loc(new Date())&&maintenant()<lim);if(b.hidden){b.innerHTML='';return}
   b.innerHTML=`<div class="calc calline"><span>🗓️ Tes dispos du ${esc(semTxt(l))} ?</span><button class="pbtn" id="dspGo">Répondre</button></div>`;
   $('#dspGo').onclick=()=>{DSP_EDIT=true;window._toDsp=1;go('data');if(PROF)showProfil(PROF)}}
 /* Règle : une demande à remplir n'apparaît sur Séance que sous forme d'une petite ligne, qui disparaît dès qu'on l'a touchée ou remplie ; on change ensuite dans Tes données.
    Heures : ligne jusqu'au mardi soir, retirée pour la semaine au premier toucher. Une seule ligne à la fois : les heures d'abord, puis les dispos. */
 function renderHBan(){const b=$('#hBan');if(!b)return false;const R=jourRef(),auj=loc(new Date());let ok=false,lun='';
-  if(R&&D&&!D.coach&&D.date===auj){const Hs=R.heures||{};lun=Hs.semaine||R.semaine[0].date;ok=auj<=plusJ(lun,1)&&!Hs.choisies&&!LS.get('coach-hban-'+lun,0)&&(R.semaine||[]).some(x=>x.code&&x.date>=auj)}
+  if(R&&D&&D.date===auj){const Hs=R.heures||{};lun=Hs.semaine||R.semaine[0].date;ok=auj<=plusJ(lun,1)&&!Hs.choisies&&!LS.get('coach-hban-'+lun,0)&&(R.semaine||[]).some(x=>x.code&&x.date>=auj)}
   b.hidden=!ok;if(!ok){b.innerHTML='';return false}
   b.innerHTML=`<div class="calc calline"><span>📅 Tes heures du ${esc(semTxt(lun))} ?</span><button class="pbtn" id="hGo">Choisir</button></div>`;
   $('#hGo').onclick=()=>{LS.set('coach-hban-'+lun,1);calEdit=true;b.hidden=true;calQuestion=false;renderDspBan();window._toDsp=1;go('data');if(PROF)showProfil(PROF)};return true}
 function renderCal(){calQuestion=renderHBan();renderDspBan()}
 /* Heures de la semaine (Tes données seulement) : à choisir ou changer jusqu'au mardi soir, puis verrouillées.
    L'ajout à l'agenda reste possible toute la semaine. Le dimanche soir, quand la semaine suivante est ouverte, c'est elle qui est proposée. */
-function jourRef(){const auj=loc(new Date()),x=parse(auj);x.setDate(x.getDate()-(x.getDay()+6)%7);const l=loc(x),ouverte=x&&parse(auj).getDay()===0&&D&&!D.coach&&(D.futurOk||(D.limite||'')>=plusJ(l,7)),ref=ouverte?plusJ(l,7):l;
-  const lun0=o=>o&&!o.coach&&o.semaine&&o.semaine[0]?o.semaine[0].date:'';if(lun0(D)===ref)return D;
+function jourRef(){const auj=loc(new Date()),x=parse(auj);x.setDate(x.getDate()-(x.getDay()+6)%7);const l=loc(x),ouverte=x&&parse(auj).getDay()===0&&D&&(D.futurOk||(D.limite||'')>=plusJ(l,7)),ref=ouverte?plusJ(l,7):l;
+  const lun0=o=>o&&o.semaine&&o.semaine[0]?o.semaine[0].date:'';if(lun0(D)===ref)return D;
   for(let i=0;i<7;i++){const o=LS.get('coach-jour-'+plusJ(ref,i),null);if(lun0(o)===ref)return o}return null}
 /* Les heures de la semaine : une ligne de la carte « Tes disponibilités » (Tes données), jamais un bloc sur Séance */
 function calEtat(){const R=jourRef(),auj=loc(new Date()),base=API_URL||(R&&R.exec)||(D&&D.exec)||(IS_DEMO?'#demo':'');
@@ -647,7 +574,7 @@ function render(){
   const nf=s.taches.filter(t=>D.fait.includes(t.code)).length+(D.bilan?1:0),tot=s.taches.length+1;
   $('#wkTxt').textContent='Séance du jour : '+Math.round(100*nf/tot)+' %';$('#wkLoad').textContent=D.bilan?'Charge : '+(D.bilan.rpe*D.bilan.duree)+' UA':'';
   const ck='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
-  sec.innerHTML=`<div class="head"><h2>${esc(s.titre||s.code)}</h2>${s.effort?`<div class="meta"><span class="chip">effort visé ${esc(s.effort)}/10</span></div>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}${s.notePerso?`<p class="note" style="border-left-color:#5F8F6B"><b>Pour toi :</b> ${esc(s.notePerso)}</p>`:''}</div><ul class="tasks">${s.taches.map((k,i)=>{const f=D.fait.includes(k.code),nt=(D.notes||{})[k.code]||'',rp=(D.rpes||{})[k.code];return `<li class="task${f?' done':''}"><div class="trow"><div class="tx" style="padding-left:6px"><div class="tt">${esc(k.nom)}</div><div class="ts">${esc(k.dose)}${k.effort?` · <b>vise ${esc(k.effort)}/10</b>`:''}</div>${derRow(k)}</div><button class="tbtn" data-cm="${esc(k.code)}" aria-label="Commenter cet exercice" title="Commenter">${nt?'<svg width="20" height="20" viewBox="0 0 24 24" fill="#5F8F6B"><path d="M4 4h16v12H8l-4 4z"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg>'}</button><button class="tbtn chk" data-k="${esc(k.code)}" aria-pressed="${f}" aria-label="Marquer fait : ${esc(k.nom)}" title="Fait">${f?'<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#5F8F6B"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg>'}</button></div>${k.rpe&&f?`<div class="rrow" role="group" aria-label="RPE de ${esc(k.nom)}"><span>RPE</span>${[...Array(11)].map((_,j)=>`<button data-rx="${esc(k.code)}" data-rv="${j}" aria-pressed="${rp===j}">${j}</button>`).join('')}</div>`:''}${f?dlrRow(k):''}${nt?`<div class="cnote" data-cm="${esc(k.code)}">« ${esc(nt)} »</div>`:''}<div class="cedit" data-ce="${esc(k.code)}" hidden><input type="text" maxlength="300" placeholder="Ton commentaire (charge, sensation, douleur…)" value="${esc(nt)}"><button data-cs="${esc(k.code)}">OK</button></div>${fiche(k)}</li>`}).join('')}</ul>`;
+  sec.innerHTML=`<div class="head"><h2>${esc(s.titre||s.code)}</h2>${s.effort?`<div class="meta"><span class="chip">effort visé ${esc(s.effort)}/10</span></div>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}${s.notePerso?`<p class="note" style="border-left-color:#5F8F6B"><b>Pour toi :</b> ${esc(s.notePerso)}</p>`:''}</div><ul class="tasks">${s.taches.map((k,i)=>{const f=D.fait.includes(k.code),nt=(D.notes||{})[k.code]||'',rp=(D.rpes||{})[k.code];return `<li class="task${f?' done':''}"><div class="trow"><div class="tx" style="padding-left:6px"><div class="tt">${esc(k.nom)}</div><div class="ts">${esc(k.dose)}${k.effort?` · <b>vise ${esc(k.effort)}/10</b>`:''}</div>${derRow(k)}</div><button class="tbtn" data-cm="${esc(k.code)}" aria-label="Commenter cet exercice" title="Commenter">${nt?'<svg width="20" height="20" viewBox="0 0 24 24" fill="#5F8F6B"><path d="M4 4h16v12H8l-4 4z"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg>'}</button><button class="tbtn chk" data-k="${esc(k.code)}" aria-pressed="${f}" aria-label="Marquer fait : ${esc(k.nom)}" title="Fait">${f?'<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#5F8F6B"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg>'}</button></div>${k.rpe&&f?`<div class="rrow" role="group" aria-label="RPE de ${esc(k.nom)}"><span>RPE</span>${[...Array(11)].map((_,j)=>`<button data-rx="${esc(k.code)}" data-rv="${j}" aria-pressed="${rp===j}">${j}</button>`).join('')}</div>`:''}${f?dlrRow(k):''}${nt?`<div class="cnote" data-cm="${esc(k.code)}">« ${esc(nt)} »</div>`:''}<div class="cedit" data-ce="${esc(k.code)}" hidden><input type="text" maxlength="300" placeholder="Ton commentaire (charge, sensation, douleur…)" value="${esc(nt)}"><button data-cs="${esc(k.code)}">OK</button></div>${consignes(k)}</li>`}).join('')}</ul>`;
   const b0=D.bilan||{},sv=LS.get('coach-brouillon-'+cur,null);draft=sv&&sv.d?Object.assign({},sv.d):{};const b=Object.assign({},b0,draft); // bilan pas encore envoyé : gardé jusqu'à l'envoi
   $('#rpe').innerHTML=Array.from({length:10},(_,i)=>`<button data-r="${i+1}" aria-pressed="${b.rpe==i+1}">${i+1}</button>`).join('');
   {const ZN=['doigts','poignet','coude','épaule','dos','genou','autre'],zs=b.zone&&b.zone!=='non'?b.zone.split(',').map(x=>x.trim()):[];
@@ -657,8 +584,8 @@ function render(){
   if(document.activeElement!==$('#dur'))$('#dur').value=b.duree||'';if(document.activeElement!==$('#com'))$('#com').value=b.commentaire||'';$('#dur').placeholder=s.duree||'';
   $('#sent').textContent=D.bilan?'Bilan déjà envoyé. Tu peux en renvoyer un, le dernier compte.':'';
 }
-const fiche=(k,note)=>{const v=k.drive||k.video,n=note!==undefined;if(!k.consignes.length&&!v&&!n&&!k.fiche)return'';
-  return `<details data-v="${esc(k.video||'')}" data-g="${esc(k.drive||'')}"><summary>${k.consignes.length||v?'Consignes'+(v?' + vidéo':''):''}${n?(k.consignes.length||v?' · ':'')+(note?'ta note ✓':'ajouter une note'):''}</summary>${k.consignes.length?`<ul>${k.consignes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${v?'<div class="vslot"></div>':''}${k.fiche?`<p style="margin:8px 0 0"><a href="${esc(k.fiche)}" target="_blank" rel="noopener">Voir la fiche complète</a></p>`:''}${n?`<div class="tnote"><textarea data-nt="${esc(k.code)}" placeholder="Ta note pour le coach : charge, sensation, douleur…">${esc(note)}</textarea><button class="nsave" data-ns="${esc(k.code)}">Enregistrer la note</button><span class="hint" data-nh="${esc(k.code)}"></span></div>`:''}</details>`};
+const consignes=k=>{const v=k.drive||k.video;if(!k.consignes.length&&!v)return'';
+  return `<details data-v="${esc(k.video||'')}" data-g="${esc(k.drive||'')}"><summary>Consignes${v?' + vidéo':''}</summary>${k.consignes.length?`<ul>${k.consignes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${v?'<div class="vslot"></div>':''}</details>`};
 /* vidéo chargée seulement à l'ouverture (économise les données mobiles) : Drive d'abord, sinon YouTube */
 document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open||!(d.dataset.v||d.dataset.g))return;const sl=d.querySelector('.vslot');if(!sl||sl.firstChild)return;
   if(IS_DEMO){sl.innerHTML='<p class="note">Ici la vidéo de l\'exercice (lecteur intégré dans la vraie appli).</p>';return}
@@ -672,20 +599,14 @@ document.addEventListener('click',async e=>{
   const cn=e.target.closest&&e.target.closest('.cnote');if(cn&&D){const ed=cn.parentNode.querySelector('.cedit');ed.hidden=false;ed.querySelector('input').focus();return}
   const b=e.target.closest('button');if(!b||!D)return;
   if(b.dataset.v){go(b.dataset.v);return}
-  if(b.dataset.c&&view==='dash'){loadFiche(b.dataset.c);return}
-  if(b.dataset.c){chatWith=b.dataset.c;go('chat');return}
-  if(b.id==='fBack'){$('#fiche').hidden=true;$('#dashMain').hidden=false;apercu.box=null;loadApercu();window.scrollTo(0,0);return}
   if(b.dataset.d){cur=b.dataset.d;load();return}
   if(b.id==='today'){cur=loc(new Date());load();return}
   if(b.id==='wkPrev'||b.id==='wkNext'){const x=parse(cur);x.setDate(x.getDate()+(b.id==='wkPrev'?-7:7));const auj=loc(new Date());cur=(!D.futurOk&&loc(x)>(D.limite||auj))?auj:loc(x);load();return}
-  if((b.dataset.k||b.dataset.rx||b.dataset.dz||b.id==='repos')&&D&&!D.coach&&cur>loc(new Date())){showErr('Séance à venir : tu pourras la cocher le jour même.');return}
+  if((b.dataset.k||b.dataset.rx||b.dataset.dz||b.id==='repos')&&cur>loc(new Date())){showErr('Séance à venir : tu pourras la cocher le jour même.');return}
   if(b.dataset.k){const c=b.dataset.k,f=!D.fait.includes(c);f?D.fait.push(c):D.fait.splice(D.fait.indexOf(c),1);const x=D.semaine.find(x=>x.date===cur);if(x)x.fait+=f?1:-1;render();
     LS.set('coach-jour-'+cur,D);const r=await envoyer('cocher',tok,cur,D.seance.code,c,f);if(r.erreur)showErr(r.erreur);else if(r.sm&&D){D.sm=r.sm;D.score=r.sm.score;LS.set('coach-jour-'+cur,D);render()}return}
   if(b.dataset.cm){const ed=b.closest('li').querySelector('.cedit');ed.hidden=!ed.hidden;if(!ed.hidden)ed.querySelector('input').focus();return}
   if(b.dataset.cs){saveNote(b.closest('.cedit'),b.dataset.cs);return}
-  if(b.dataset.rp){const sp=b.nextElementSibling;sp.hidden=!sp.hidden;if(!sp.hidden)sp.querySelector('input').focus();return}
-  if(b.dataset.rs){const inp=b.previousElementSibling,t=inp.value.trim(),em=apercu.email;b.disabled=true;const r=await api('repondre',tok,em,b.dataset.rs,t);b.disabled=false;
-    if(!r||r.erreur){showErr((r&&r.erreur)||'Réponse non envoyée');return}const box=b.closest('.rep');box.innerHTML=t?'<b>Ta réponse :</b> '+esc(t)+' ✓':'Réponse retirée ✓';return}
   if(b.dataset.ret){const pas=b.dataset.ret==='passer',t=pas?'':($('#retTxt').value||'').trim();if(!pas&&!t){showErr('Écris quelques mots, ou touche « Pas cette semaine ».');return}
     D.retour=null;LS.set('coach-jour-'+cur,D);renderRetour();const r=await envoyer('envoyerRetour',tok,t,pas);if(r.erreur){showErr(r.erreur);return}if(!pas){const el=$('#retourBox');el.hidden=false;el.innerHTML='<div class="lcard">Merci, c\'est envoyé à ton coach.</div>';setTimeout(()=>{if(!D.retour)el.hidden=true},4000)}return}
   if(b.dataset.lz){const v=b.dataset.lz;if(v==='_oui'){window._lOpen=1;renderLendemain();return}if(v==='_annul'){window._lOpen=0;renderLendemain();return}
@@ -698,18 +619,14 @@ document.addEventListener('click',async e=>{
   if(b.dataset.rx){const c=b.dataset.rx,v=+b.dataset.rv;D.rpes=D.rpes||{};D.rpes[c]=v;for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);
     if(!D.fait.includes(c)){D.fait.push(c);const x=D.semaine.find(x=>x.date===cur);if(x)x.fait++;envoyer('cocher',tok,cur,D.seance.code,c,true)}
     LS.set('coach-jour-'+cur,D);const r=await envoyer('rpeExercice',tok,cur,D.seance.code,c,v);if(r.erreur)showErr(r.erreur);render();return}
-  if(b.dataset.ns){const c=b.dataset.ns,bx=b.closest('.tnote'),t=bx.querySelector('textarea').value.trim(),hn=bx.querySelector('.hint');
-    b.disabled=true;hn.textContent=' Envoi…';const r=await envoyer('noterExercice',tok,cur,D.seance.code,c,t);b.disabled=false;
-    if(r.erreur){hn.textContent=' '+r.erreur;return}D.notes=D.notes||{};D.notes[c]=t;LS.set('coach-jour-'+cur,D);hn.textContent=r.enAttente?' Gardée, partira au retour du réseau.':' Enregistrée ✓';return}
-  if(b.dataset.t!==undefined){const k=D.seance.taches[+b.dataset.t];loadT(Object.assign({lab:k.nom},k.chrono));openT(true);return}
   if(b.dataset.r){draft.rpe=+b.dataset.r;garderBrouillon();for(const x of $('#rpe').children)x.setAttribute('aria-pressed',x===b);$('#rpeH').textContent=draft.rpe+' : '+RPEL[draft.rpe];return}
   if(b.dataset.yn){for(const x of $('#dYN').children)x.setAttribute('aria-pressed',x===b);$('#zBox').hidden=b.dataset.yn!=='oui';
     setTimeout(garderBrouillon,0);draft.zone=b.dataset.yn==='non'?'non':[...$('#zones').children].filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.dataset.z).join(', ');return}
   if(b.dataset.z){setTimeout(garderBrouillon,0);b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draft.zone=[...$('#zones').children].filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.dataset.z).join(', ');return}
   if(b.dataset.p){draft.douleur=+b.dataset.p;garderBrouillon();for(const x of $('#pain').children)x.setAttribute('aria-pressed',x===b);const sv=D.seuils;$('#painH').textContent=draft.douleur>=sv.alerte?'Stop doigts : ton coach est prévenu':draft.douleur>=sv.gene?'Gêne : même charge doigts la semaine prochaine':'OK';return}
 });
-function garderBrouillon(){if(!D||D.coach)return;LS.set('coach-brouillon-'+cur,{d:draft,t:Date.now()});
-  try{const v=loc(new Date(Date.now()-7*864e5));Object.keys(STO()).filter(k=>k.startsWith('coach-brouillon-')&&k.slice(16)<v).forEach(k=>LS.del(k))}catch(e){}}
+function garderBrouillon(){if(!D)return;LS.set('coach-brouillon-'+cur,{d:draft,t:Date.now()});
+  try{const v=loc(new Date(Date.now()-7*864e5));Object.keys(localStorage).filter(k=>k.startsWith('coach-brouillon-')&&k.slice(16)<v).forEach(k=>LS.del(k))}catch(e){}}
 ['dur','com'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(id==='dur')draft.duree=$('#dur').value;else draft.commentaire=$('#com').value;garderBrouillon()}));
 $('#send').onclick=async()=>{
   if(cur>loc(new Date())){showErr('Séance à venir : tu pourras envoyer ton bilan le jour même.');return}
@@ -725,36 +642,6 @@ $('#send').onclick=async()=>{
   load();
 };
 
-/* ===== messages ===== */
-let dash=null;
-async function renderPick(){
-  $('#chatPick').hidden=false;$('#chatThread').hidden=true;
-  if(!dash)dash=await api('getTableauDeBord',tok);
-  $('#clist').innerHTML=(dash.coaches||[]).map(c=>`<li><button data-c="${esc(c.email)}"><span><b>${esc(c.prenom)}</b><br><small>${esc(c.statut)}</small></span>${c.nonLus?`<span class="badge">${c.nonLus}</span>`:''}</button></li>`).join('');
-}
-function bubbles(r){const box=$('#msgs');
-  box.innerHTML=r.messages.length?r.messages.map(m=>`<div class="bub ${m.de===r.moi?'me':'them'}">${esc(m.texte)}${m.audio&&m.id&&!IS_DEMO?`<audio controls preload="none" src="https://drive.google.com/uc?export=download&id=${encodeURIComponent(m.id)}"></audio><br><a href="${esc(m.lien)}" target="_blank" rel="noopener">ouvrir</a>`:m.lien?`${m.texte?'<br>':''}<a href="${esc(m.lien)}" target="_blank" rel="noopener">${esc(m.nom||'Fichier')}</a>`:''}<small>${hm(m.t)}</small></div>`).join(''):'<p class="empty">Pas encore de message. Écris ici plutôt que sur WhatsApp : tout reste dans ton suivi.</p>';
-  box.lastElementChild&&box.lastElementChild.scrollIntoView({block:'end'})}
-async function openChat(email){
-  $('#chatPick').hidden=true;$('#chatThread').hidden=false;$('#back').hidden=!D.coach;
-  const r=await api('getMessages',tok,email);if(r.deconnecte)return logout();if(r.erreur)return showErr(r.erreur);
-  bubbles(r);if(!D.coach){D.nonLus=0;tabs()}
-  $('#dvLink').hidden=!r.dossier;if(r.dossier)$('#dvLink').href=r.dossier;
-}
-async function refreshChat(){if(view==='chat'&&!$('#chatThread').hidden){const r=await api('getMessages',tok,chatWith);if(r&&r.messages)bubbles(r)}}
-$('#back').onclick=()=>{chatWith='';dash=null;go('chat')};
-$('#cFile').onchange=e=>{const f=e.target.files[0];fichier=null;$('#finfo').textContent='';if(!f)return;
-  if(f.size>25*1048576){$('#finfo').textContent='Trop lourd ('+Math.round(f.size/1048576)+' Mo, max 25 ici). Dépose-la dans ton dossier vidéos (lien ci-dessous).';e.target.value='';return}
-  const rd=new FileReader();$('#finfo').textContent='Préparation de '+f.name+'…';
-  rd.onload=()=>{fichier={nom:f.name,type:f.type,b64:String(rd.result).split(',')[1]};$('#finfo').textContent='Joint : '+f.name+' ('+Math.round(f.size/1048576*10)/10+' Mo)'};rd.readAsDataURL(f)};
-$('#cForm').addEventListener('submit',async e=>{e.preventDefault();const t=$('#cTxt').value.trim();if(!t&&!fichier)return;
-  $('#cSend').disabled=true;if(fichier)$('#finfo').textContent='Envoi du fichier… garde l\'appli ouverte.';
-  const r=await api('envoyerMessage',tok,chatWith,t,fichier);$('#cSend').disabled=false;
-  if(r.erreur){$('#finfo').textContent=r.erreur;return}
-  $('#cTxt').value='';fichier=null;$('#cFile').value='';$('#finfo').textContent='';bubbles(r)});
-
-/* ===== bibliothèque ===== */
-let BIB=null;
 /* ===== Tes données : score + historique, objectif, profil en cotations (radar) + tableau des tests ===== */
 function profilData(r){const C=r.cotes||[],ix=c=>C.indexOf(c),t=(r.tests||[]).filter(x=>ix(x.cote)>=0||x.resultat);
   const dates=[...new Set(t.map(x=>x.date))].sort(),cfg=(r.qualites||[]).length>=3?r.qualites:[],q=[...new Set(cfg.concat(t.map(x=>x.qualite)))]; // axes = Réglages « qualites_profil » (+ qualités testées hors liste)
@@ -800,11 +687,8 @@ const limTxt=k=>{if(!k)return'';const d=parse(k.slice(0,10));return JOURS[d.getD
 let DSP_EDIT=false,DSP_VOIR=false;
 /* Une seule carte « Tes disponibilités » : la ligne des heures de la semaine (si séances à venir) et la ligne des dispos de la semaine suivante.
    Repliées : les dates et l'état seulement ; le détail s'ouvre avec Choisir / Répondre / Changer / Voir. En haut tant qu'il manque une réponse, sinon sous l'objectif. */
-function dispoHTML(r,C,place){const ds=r.dispos;
+function dispoHTML(r,place){const ds=r.dispos;
   const sm=ds?(ds.semaines||[]).filter(x=>x.n&&x.n!=='normal'):[],smTxt=sm.map(x=>`${esc(semCourt(x.lundi))} <b>${esc(NIV[x.n])}</b>${x.m?' ('+esc(x.m)+')':''}`).join(' · ');
-  if(C){if(!ds)return'';if(place!=='bas')return'';
-    return `<h2 style="font-size:30px;margin-top:24px">Disponibilités</h2><div class="scard"><p style="margin:0"><b>Du ${esc(semTxt(ds.semaine))}</b>${ds.annonce&&ds.annonce.n&&ds.annonce.n!=='normal'?` <span class="hint">(annoncé : ${esc(NIV[ds.annonce.n])}${ds.annonce.m?', '+esc(ds.annonce.m):''})</span>`:''} : ${ds.jours?joursTxt(ds.jours)+` <span class="hint">· répondu le ${esc(dateCourte(ds.le))}</span>`:`<i>pas encore répondu</i> <span class="hint">(limite ${esc(limTxt(ds.limite))})</span>`}</p>
-      <p style="margin:6px 0 0"><b>Semaines suivantes</b> : ${smTxt||'rien de signalé'}</p></div>`}
   let E=null;try{E=calEtat()}catch(e){}
   const ouvert=!!ds&&!ds.ferme&&!!ds.limite&&maintenant()<ds.limite,rep=ds&&ds.jours,vD=!!ds&&(!!rep||ouvert),vH=!!E;
   if(!vD&&!vH)return'';
@@ -827,27 +711,26 @@ function dspRowHTML(ds,rep,ouvert,smTxt){const l=ds.semaine,tt=`<b>Tes dispos</b
     <p style="margin:16px 0 2px"><b>Les semaines suivantes</b></p><p class="hint" style="margin:0 0 4px">Une semaine chargée ou des vacances ? Dis-le : ton coach place les semaines plus légères au bon moment.</p>
     ${(ds.semaines||[]).map(x=>{const n=x.n||'normal';return `<div class="dspw"><span>${esc(semCourt(x.lundi))}</span><span class="dseg" data-dw="${x.lundi}">${['normal','peu','non'].map(k=>`<button data-dv="${k}" aria-pressed="${n===k}">${k==='normal'?'Normale':k==='peu'?'Peu dispo':'Pas dispo'}</button>`).join('')}</span><input class="dtxt" type="text" data-dm="${x.lundi}" maxlength="60" placeholder="vacances, déplacement… (facultatif)" value="${esc(x.m||'')}"${n==='normal'?' hidden':''}></div>`}).join('')}
     <div class="dbts" style="align-items:center;padding-top:12px"><button class="pbtn" id="dspSend">${rep?'Mettre à jour':'Envoyer à mon coach'}</button>${rep?'<button class="sbtn" id="dspNo">Annuler</button>':''}<span class="hint" id="dspMsg"></span></div></div>`}
-function profilHTML(r,C){
+function profilHTML(r){
   const sm=r.sm||{},rouge=sm.score<=sm.rouge,P=profilData(r),o=r.objectif,col=v=>v<=(sm.rouge||80)?'#ff6b5e':'#C8F051';
-  let h=dispoHTML(r,C,'haut')+`<h2 id="pScore" style="font-size:30px${dispoHTML(r,C,'haut')?';margin-top:24px':''}">Score ${esc((sm.mois||'du mois').split(' ')[0])}</h2><div class="scard"><div class="snum" style="color:${rouge?'#ff6b5e':'var(--acc2)'}">${sm.score}<small>/100</small></div><div class="sbar"><u style="width:${sm.score}%;background:${col(sm.score)}"></u></div>
-    <p>${sm.debut&&sm.debut>loc(new Date())?`Ton coaching commence le <b>${esc(dateCourte(sm.debut))}</b> : ton score démarrera ce jour-là, à 100.`:sm.passees?`<b>${sm.completes}</b> séance${sm.completes>1?'s':''} complète${sm.completes>1?'s':''} sur <b>${sm.passees}</b> passée${sm.passees>1?'s':''}${sm.manquees?` · ${sm.manquees} ratée${sm.manquees>1?'s':''}`:''}${C&&sm.debut&&sm.debut>(sm.premier||'')?`<br><span class="hint">Début le ${esc(dateCourte(sm.debut))} : les jours d'avant comptent comme réussis.</span>`:''}`:sm.debut&&sm.debut>(sm.premier||'')?`Ton coaching a commencé le <b>${esc(dateCourte(sm.debut))}</b> : tout est encore à 100.`:'Le mois commence : tout est encore à 100.'}</p>
+  const dh=dispoHTML(r,'haut');let h=dh+`<h2 id="pScore" style="font-size:30px${dh?';margin-top:24px':''}">Score ${esc((sm.mois||'du mois').split(' ')[0])}</h2><div class="scard"><div class="snum" style="color:${rouge?'#ff6b5e':'var(--acc2)'}">${sm.score}<small>/100</small></div><div class="sbar"><u style="width:${sm.score}%;background:${col(sm.score)}"></u></div>
+    <p>${sm.debut&&sm.debut>loc(new Date())?`Ton coaching commence le <b>${esc(dateCourte(sm.debut))}</b> : ton score démarrera ce jour-là, à 100.`:sm.passees?`<b>${sm.completes}</b> séance${sm.completes>1?'s':''} complète${sm.completes>1?'s':''} sur <b>${sm.passees}</b> passée${sm.passees>1?'s':''}${sm.manquees?` · ${sm.manquees} ratée${sm.manquees>1?'s':''}`:''}`:sm.debut&&sm.debut>(sm.premier||'')?`Ton coaching a commencé le <b>${esc(dateCourte(sm.debut))}</b> : tout est encore à 100.`:'Le mois commence : tout est encore à 100.'}</p>
     <p class="hint">Tout le monde part de 100 le 1er du mois. Chaque jour passé, ce qui n'a pas été fait baisse le score (grimpe ×3, renfo ×2, mobilité et repos ×1). Aujourd'hui ne compte qu'une fois la journée finie.</p></div>`;
   const hs=r.hist||[];if(hs.length)h+=`<h3 style="margin-top:16px">Tous tes mois</h3><div class="hist">`+hs.slice().reverse().map(x=>`<div class="hrow"><span>${esc(x.mois)}${x.enCours?' <i>(en cours)</i>':''}</span><div class="sbar"><u style="width:${x.score}%;background:${col(x.score)}"></u></div><b>${x.score}</b></div>`).join('')+'</div>';
   const hScore=h;h='';
-  h+=`<h2 style="font-size:30px;margin-top:24px">Ton objectif</h2>`+(o?`<div class="scard"><p style="font-size:18px;margin:0"><b>${o.resultat?esc(o.resultat):'À définir avec ton coach'}</b></p>${C&&o.formulaire?`<p class="hint" style="margin:4px 0 0">Formulaire : ${esc(o.formulaire)}</p>`:''}<div class="ochips">${(r.niveau||r.actuelle)?`<span>Niveau <b>${esc(r.niveau||r.actuelle)}</b></span>`:''}${r.apresTests?`<span>Après tests <b>${esc(r.apresTests)}</b></span>`:''}${o.cible?`<span>🎯 <b>${esc(o.cible)}</b></span>`:''}${o.butoir?`<span>📅 <b>${esc(dateCourte(o.butoir))}</b></span>`:''}${C&&o.seances?`<span>Créneaux : <b>${esc(o.seances)}</b></span>`:''}</div>${o.changement?`<p class="oq">Ce que tu veux avoir changé dans 4 mois</p><p class="oa">${esc(o.changement)}</p>`:''}${o.pourquoi?`<p class="oq">Pourquoi c'est important pour toi</p><p class="oa">${esc(o.pourquoi)}</p>`:''}</div>`:'<p class="hint">Ton objectif apparaîtra ici dès que ton coach l\'aura noté à partir de ton bilan.</p>');
+  h+=`<h2 style="font-size:30px;margin-top:24px">Ton objectif</h2>`+(o?`<div class="scard"><p style="font-size:18px;margin:0"><b>${o.resultat?esc(o.resultat):'À définir avec ton coach'}</b></p><div class="ochips">${(r.niveau||r.actuelle)?`<span>Niveau <b>${esc(r.niveau||r.actuelle)}</b></span>`:''}${r.apresTests?`<span>Après tests <b>${esc(r.apresTests)}</b></span>`:''}${o.cible?`<span>🎯 <b>${esc(o.cible)}</b></span>`:''}${o.butoir?`<span>📅 <b>${esc(dateCourte(o.butoir))}</b></span>`:''}</div>${o.changement?`<p class="oq">Ce que tu veux avoir changé dans 4 mois</p><p class="oa">${esc(o.changement)}</p>`:''}${o.pourquoi?`<p class="oq">Pourquoi c'est important pour toi</p><p class="oa">${esc(o.pourquoi)}</p>`:''}</div>`:'<p class="hint">Ton objectif apparaîtra ici dès que ton coach l\'aura noté à partir de ton bilan.</p>');
   const hObj=h;h='';
   const f=r.fiche;if(f){const it=[['Bloc',f.bloc],['Voie',f.voie],['Tes freins',f.freins],['Quand tu t\'entraînes',f.dispo],['Temps max par séance',f.tempsMax],['Semaines déjà prises',f.semaines],['Ta semaine',f.detailSem],['Ton matériel',f.materiel],['Ton corps',f.corps],['Compléments',f.complements]].filter(x=>x[1]);
     if(it.length)h+=`<h2 style="font-size:30px;margin-top:24px">Ta fiche</h2><div class="scard"><dl class="fiche">${it.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${f.sources?`<p class="hint">D'après ton ${esc(f.sources)}. Quelque chose a changé ? Dis-le à ton coach.</p>`:''}</div>`;
     const sa=f.sante,si=sa?[['Avis médical contre l\'effort intense',sa.medical],['Blessures ces 3 dernières années',sa.blessures],['Douleur aux doigts, en général',sa.doigts],['Blessure ou douleur en ce moment',sa.actuelle]].filter(x=>x[1]):[];
-    if(si.length){const alerte=/^oui/i.test(sa.medical||'')||(sa.actuelle&&!/^non/i.test(sa.actuelle));
-      h+=`<h2 style="font-size:30px;margin-top:24px">${C?'Santé':'Ta santé'}</h2><div class="scard"${alerte&&C?' style="border-color:#ff6b5e"':''}><dl class="fiche">${si.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="hint">Visible seulement par ${C?'la personne et toi':'toi et ton coach'}. Jamais dans l'agenda.</p></div>`}}
+    if(si.length){
+      h+=`<h2 style="font-size:30px;margin-top:24px">Ta santé</h2><div class="scard"><dl class="fiche">${si.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="hint">Visible seulement par toi et ton coach. Jamais dans l'agenda.</p></div>`}}
   const hFiche=h;h='';
   h+=`<h2 style="font-size:30px;margin-top:24px">Ton profil de grimpe</h2>`;
   const aVise=P.q.length>=3&&P.q.some(k=>viseDe(r,k)||(r.actuelQ||{})[k]);
   if(!(P.q.length>=3&&P.dates.length))h+=(aVise?`<p class="hint">${P.q.some(k=>(r.actuelQ||{})[k])?'La zone pleine montre où tu en es, noté par ton coach. ':''}${P.q.some(k=>viseDe(r,k))?'La ligne pointillée montre le profil visé pour ton objectif. ':''}Tes tests de la semaine 5 le préciseront.</p>`+radar(r,P):`<p class="hint">Pas encore de test : ton profil se remplira après tes premiers tests, chaque qualité traduite en cotation.</p>`+radarVide(r.qualites||[]))+`<h3 style="margin-top:14px">Résultats des tests</h3>`+tableVide(r.qualites||[],r);
   else h+=`<p class="hint">Chaque qualité traduite en cotation : « ta force de doigts est au niveau du 6c ». Plus la pointe va loin, plus la qualité est forte.</p>`+radar(r,P)+`<h3 style="margin-top:14px">Résultats des tests</h3>`+tableTests(r,P)+`<p class="hint">Doigts et tirage : cotation calculée sur la grille publiée (% du poids de corps). Les autres qualités : estimation de ton coach à partir du test.</p>`;
-  h=hScore+h+hObj+dispoHTML(r,C,'bas')+hFiche;
-  if(C)[['Tous tes mois','Tous ses mois'],['Ton objectif','Objectif'],['Ta fiche','Fiche'],['Ton profil de grimpe','Profil de grimpe'],['Tes freins','Freins'],['Ton matériel','Matériel'],['Ton corps','Corps'],["Quand tu t\'entraînes",'Créneaux (formulaire)'],["Quand tu t'entraînes",'Créneaux (formulaire)']].forEach(([a,b])=>{h=h.split(a).join(b)});
+  h=hScore+h+hObj+dispoHTML(r,'bas')+hFiche;
   return h}
 /* Mes données : affichées tout de suite depuis le téléphone ; demandées au serveur seulement si le score a pu changer (coche, bilan, repos) ou une fois par jour (tests, objectifs mis à jour par le coach) */
 let PROF=null;
@@ -865,40 +748,16 @@ $('#prof').addEventListener('click',async e=>{const b=e.target.closest('button')
     ds.jours=J;ds.le=loc(new Date());(ds.semaines||[]).forEach(x=>{if(S[x.lundi])Object.assign(x,S[x.lundi])});
     LS.set('coach-profil',{r:PROF,_t:Date.now()});if(D){D.dispoDemande='';LS.set('coach-jour-'+D.date,D);renderDspBan()}
     DSP_EDIT=false;ds.envoye=r.enAttente?'Enregistré : part dès que tu as du réseau.':'Envoyé à ton coach ✓';showProfil(PROF);delete ds.envoye;const c=$('#dspCard');c&&c.scrollIntoView({block:'center'})}});
-function showProfil(r){PROF=r;const el=$('#prof');el.innerHTML=profilHTML(r,false);try{bindCal()}catch(e){}if(window._toDsp){window._toDsp=0;const x=$('#dspCard');x&&x.scrollIntoView({block:'start'})}else if(window._toScore){window._toScore=0;const x=$('#pScore');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}}
+function showProfil(r){PROF=r;const el=$('#prof');el.innerHTML=profilHTML(r);try{bindCal()}catch(e){}if(window._toDsp){window._toDsp=0;const x=$('#dspCard');x&&x.scrollIntoView({block:'start'})}else if(window._toScore){window._toScore=0;const x=$('#pScore');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}}
 async function loadProfil(force){const el=$('#prof'),c=LS.get('coach-profil',null),frais=c&&c.r&&!c.perime&&c._t&&Date.now()-c._t<86400000&&new Date(c._t).toDateString()===new Date().toDateString();
   if(c&&c.r)showProfil(c.r);else el.innerHTML=SKEL;
   if(frais&&!force)return;
   const r=await api('getProfil',tok);if(!r||r.deconnecte)return logout();
   if(r.erreur||r.horsLigne){if(!c)el.innerHTML='<p class="hint">'+esc(r.erreur||'Pas de réseau.')+'</p>';return}
   LS.set('coach-profil',{r,_t:Date.now()});if(view==='data')showProfil(r)}
-async function loadBib(){if(!BIB){const c=LS.get('coach-bib',null);if(c&&c.exos){BIB=c.exos;renderBib();if(Date.now()-c._t<3600000)return}else $('#bList').innerHTML=SKEL;
-  const r=await api('getBibliotheque',tok);if(!r||r.deconnecte)return logout();if(r.erreur||r.horsLigne){if(!BIB)showErr(r.erreur||'Pas de réseau.');return}BIB=r.exos;LS.set('coach-bib',{exos:r.exos,_t:Date.now()})}renderBib()}
-function renderBib(){const q=$('#bQ').value.trim().toLowerCase(),l=BIB.filter(e=>!q||(e.nom+' '+e.code+' '+e.cat+' '+e.consignes.join(' ')).toLowerCase().includes(q));
-  const cats=[...new Set(l.map(e=>e.cat))];
-  $('#bList').innerHTML=l.length?cats.map(c=>`<h3 style="font-size:20px;margin-top:18px">${esc(c)}</h3><ul class="tasks">`+l.filter(e=>e.cat===c).map(e=>`<li class="task"><div class="trow"><div class="tx" style="padding-left:6px"><div class="tt">${esc(e.nom)}${e.drive||e.video?' <span class="chip">vidéo</span>':''}</div><div class="ts">${esc(e.dose)}</div></div></div>${fiche(e)}</li>`).join('')+'</ul>').join(''):'<p class="hint">Aucun exercice trouvé.</p>'}
-$('#bQ').addEventListener('input',()=>BIB&&renderBib());
 
-/* ===== aperçu coach : semaine d'un coaché, lecture seule ===== */
-const apercu={email:null,lundi:null};
-async function loadApercu(){
-  const box=apercu.box||$('#apercu');if(!dash||!dash.coaches.length){box.innerHTML='';return}
-  if(!apercu.lundi){const x=new Date();x.setDate(x.getDate()-(x.getDay()+6)%7+7);apercu.lundi=loc(x)} // par défaut : la semaine prochaine
-  box.innerHTML='<h2 style="font-size:28px;margin-top:24px">Planning d\'un coaché</h2>'+SKEL;
-  const r=await api('getApercu',tok,apercu.email,apercu.lundi);if(!r||r.erreur){box.innerHTML='<p class="note">'+esc((r&&r.erreur)||'Aperçu indisponible')+'</p>';return}
-  const L=parse(r.lundi),D7=new Date(L);D7.setDate(D7.getDate()+6),auj=loc(new Date());
-  const lunAuj=(()=>{const x=new Date();x.setDate(x.getDate()-(x.getDay()+6)%7);return loc(x)})(),futur=r.lundi>lunAuj;
-  box.innerHTML=`<h2 style="font-size:28px;margin-top:24px">Planning d'un coaché</h2>
-  <p class="hint">Lecture seule. ${futur?'<b>Semaine à venir : le coaché ne la voit pas encore.</b>':''} Pour modifier : onglets Séances, Semaine type ou Planning de « Coaching - Planification ».</p>
-  <div class="aprow"><select id="apSel">${dash.coaches.map(c=>`<option value="${esc(c.email)}"${c.email===r.email?' selected':''}>${esc(c.prenom)}${c.statut!=='actif'?' ('+esc(c.statut)+')':''}</option>`).join('')}</select>
-  <button class="wkarr" id="apPrev" aria-label="Semaine précédente">‹</button><b>${L.getDate()} ${MOIS[L.getMonth()]} → ${D7.getDate()} ${MOIS[D7.getMonth()]}</b><button class="wkarr" id="apNext" aria-label="Semaine suivante">›</button></div>
-  <ul class="tasks">${r.jours.map(j=>{const d=parse(j.date);return `<li class="task${j.date===auj?' today':''}"><div class="tx" style="padding:8px 10px"><div class="ts">${JOURS[d.getDay()]} ${d.getDate()}${j.effort?' · effort '+esc(j.effort)+'/10':''}</div><b>${esc(j.titre||'Repos')}</b>${j.exos.length?'<div class="ts" style="margin-top:4px">'+j.exos.map(e=>esc(e.nom)+(e.dose?' <i>('+esc(e.dose)+')</i>':'')).join(' · ')+'</div>':''}${j.note?'<div class="ts" style="margin-top:4px">📝 '+esc(j.note)+'</div>':''}</div></li>`}).join('')}</ul>`;
-  const sel=box.querySelector('#apSel');if(apercu.box)sel.hidden=true;sel.onchange=e=>{apercu.email=e.target.value;loadApercu()};
-  const mv=n=>{const x=parse(apercu.lundi);x.setDate(x.getDate()+7*n);apercu.lundi=loc(x);loadApercu()};
-  box.querySelector('#apPrev').onclick=()=>mv(-1);box.querySelector('#apNext').onclick=()=>mv(1);
-}
-/* « dernière fois » : même code d'exercice uniquement */
-function derRow(k){const L=(D.dernier||{})[String(k.code).replace(/-\d+$/,'').toUpperCase()];if(!L)return'';const d=parse(L.date);
+/* « dernière fois » : même exercice (même nom), clé en minuscules comme côté serveur */
+function derRow(k){const L=(D.dernier||{})[String(k.code).replace(/-\d+$/,'').toLowerCase()];if(!L)return'';const d=parse(L.date);
   return `<div class="ts last">Dernière fois (${d.getDate()}/${d.getMonth()+1}) : ${esc(L.dose)}${L.rpe!==''?' · RPE '+esc(L.rpe):''}${L.douleur?' · ⚠️ '+esc(L.douleur):''}${L.note?' · « '+esc(L.note)+' »':''}</div>`}
 /* petite douleur par exercice : discret, un appui ouvre les zones */
 const ZONES=['doigts','poignet','coude','épaule','dos','genou','autre'];
@@ -906,113 +765,25 @@ const dlrParse=v=>{const m=String(v||'').match(/^(.*?)(?:\s*·\s*(\d+)\/10)?\s*$
 const dlrVal=(zs,n)=>{const z=ZONES.filter(x=>zs.indexOf(x)>=0).join(', ');return z?z+(n?' · '+n+'/10':''):''};
 function dlrRow(k){const z=(D.douleurs||{})[k.code]||'',p=dlrParse(z),zs=p.zs,open=window._dOpen===k.code;
   return `<div class="drow"><button class="dbtn${zs.length?' on':''}" data-dt="${esc(k.code)}">${zs.length?'⚠️ Douleur : '+esc(z):'Petite douleur ?'}</button>${open||zs.length?`<span class="zones">${ZONES.map(x=>`<button data-dz="${esc(k.code)}" data-zv="${x}" aria-pressed="${zs.includes(x)}">${x}</button>`).join('')}</span>`:''}</div>${zs.length&&open?`<div class="drow dnote"><span class="hint">Combien sur 10 ?</span>${[...Array(10)].map((_,i)=>`<button data-dn="${esc(k.code)}" data-nv="${i+1}" aria-pressed="${p.n===i+1}">${i+1}</button>`).join('')}</div>`:''}`}
-/* ===== fiche coaché (coach, lecture seule) : tout pour décider quoi changer dans l'Excel ===== */
-async function loadFiche(email){
-  const F=$('#fiche');$('#dashMain').hidden=true;F.hidden=false;window.scrollTo(0,0);
-  F.innerHTML='<button class="lk" id="fBack">← Tous les coachés</button>'+SKEL;
-  const r=await api('getProfil',tok,email);if(!r||r.deconnecte)return logout();
-  if(r.erreur||r.horsLigne){F.innerHTML='<button class="lk" id="fBack">← Tous les coachés</button><p class="note">'+esc(r.erreur||'Pas de réseau.')+'</p>';return}
-  const c=(dash&&dash.coaches||[]).find(x=>x.email===email)||{},su=r.suivi||[],pass=su.filter(x=>!x.futur);
-  // à regarder : ce qui demande une décision
-  const flags=(r.alertesExos||[]).map(a=>(a.type==='douleur'?'⚠️ ':a.type==='lourd'?'⬆️ ':'⬇️ ')+esc(a.texte)),z=c.zonesExo||{};
-  Object.keys(z).forEach(k=>flags.push(`Douleur <b>${esc(k)}</b> signalée ${z[k]} fois en 14 jours`));
-  if(c.joursSansBilan>=7)flags.push(`Pas de bilan depuis <b>${c.joursSansBilan} jours</b>`);
-  const durs=pass.filter(x=>x.rpeBilan&&x.effort&&+x.rpeBilan>=+String(x.effort).split('-').pop()+3);if(durs.length)flags.push(`<b>${durs.length}</b> séance${durs.length>1?'s':''} ressentie${durs.length>1?'s':''} bien plus dure${durs.length>1?'s':''} que prévu (RPE ≥ effort visé + 3) : baisser la dose ?`);
-  const faciles=pass.filter(x=>x.rpeBilan&&x.effort&&+x.rpeBilan<=+String(x.effort).split('-')[0]-3);if(faciles.length>=2)flags.push(`<b>${faciles.length}</b> séances bien plus faciles que prévu : monter la dose ?`);
-  const ratees=pass.filter(x=>x.faits===0&&!x.rpeBilan);if(ratees.length)flags.push(`<b>${ratees.length}</b> séance${ratees.length>1?'s':''} sans rien de coché sur 28 jours`);
-  const pct=pass.length?Math.round(100*pass.reduce((a,x)=>a+(x.total?x.faits/x.total:0),0)/pass.length):null;
-  let h=`<button class="lk" id="fBack">← Tous les coachés</button>
-  <h2 style="font-size:34px;margin:8px 0 2px">${esc(r.prenom||email)}</h2><p class="hint">${esc(email)} · ${esc(r.statut||'')}${r.debut?' · suivi depuis le '+esc(String(r.debut).slice(0,10)):''}${pct!=null?' · '+pct+' % des exercices faits sur 28 jours':''}</p>${/^https:\/\/docs\.google\.com\//.test(r.page||'')?`<p class="hint">📄 <a href="${esc(r.page)}" target="_blank" rel="noopener">Sa page dans Coaching - Planification</a> (mise à jour toute seule, 5 min après chaque saisie)</p>`:''}
-  ${(()=>{const W=Array.isArray(r.heures)?r.heures:[],f=(w,lab)=>{if(!w)return'';const c=w.choisies;if(!c||!Object.keys(c).length)return lab==='cette semaine'?`<p class="hint">📅 Heures prévues ${lab} : pas encore choisies</p>`:'';
-      return `<p class="hint">📅 Heures prévues ${lab} : ${Object.keys(c).sort().map(d=>{const x=parse(d);return JOURS[x.getDay()].slice(0,3).toLowerCase()+' '+x.getDate()+' '+esc(c[d])}).join(' · ')}</p>`};return f(W[0],'cette semaine')+f(W[1],'semaine prochaine')})()}
-  ${chargeHTML(r.charge)}
-  <h3 style="margin-top:14px">À regarder</h3>`+(flags.length?`<ul class="alerts">${flags.map(f=>`<li>${f}</li>`).join('')}</ul>`:'<p class="hint">Rien d\'anormal sur les 28 derniers jours.</p>');
-  const rt=r.retours||[];if(rt.length)h+=`<h3 style="margin-top:18px">Ses retours sur l'appli et les exercices</h3><ul class="alerts">${rt.map(x=>`<li style="border-left-color:var(--acc2)"><b>${esc(dateCourte(x.date))}</b> : « ${esc(x.texte)} »</li>`).join('')}</ul>`;
-  h+=`<h3 style="margin-top:18px">Ses 28 derniers jours</h3><p class="hint">Effort visé (Excel) contre RPE ressenti (bilan). Rouge = bien plus dur que prévu.</p><div class="scroll"><table class="tbl"><thead><tr><th>Jour</th><th>Séance</th><th class="n">Faits</th><th class="n">Visé</th><th class="n">Ressenti</th><th>Douleur</th><th>Commentaires</th></tr></thead><tbody>`+
-    (pass.length?pass.map(x=>{const d=parse(x.date),dur=durs.includes(x),notes=x.exos.filter(e=>e.note||e.rpe!=null||e.douleur).map(e=>esc(e.nom)+(e.rpe!=null&&e.rpe!==''?' RPE '+e.rpe:'')+(e.douleur?' ⚠️ '+esc(e.douleur):'')+(e.note?' : « '+esc(e.note)+' »':'')).join('<br>'),dz=[...new Set(x.exos.filter(e=>e.douleur).reduce((t,e)=>t.concat(e.douleur.split(', ')),[]))].join(', ');
-      return `<tr${dur?' class="warn"':''}><td>${JOURS[d.getDay()].slice(0,3)} ${d.getDate()}/${d.getMonth()+1}</td><td>${esc(x.titre)}</td><td class="n">${x.faits}/${x.total}</td><td class="n">${esc(x.effort)}</td><td class="n">${x.rpeBilan||(x.rpeMoyExos?'<i>'+x.rpeMoyExos+'</i>':'–')}</td><td>${dz?'⚠️ '+esc(dz):''}</td><td style="min-width:220px">${x.commentaire?'« '+esc(x.commentaire)+' »':''}${x.commentaire&&notes?'<br>':''}${notes}${(x.commentaire||notes)?`<div class="rep">${x.reponse?'<b>Ta réponse :</b> '+esc(x.reponse)+' ':''}<button class="lk" data-rp="${x.date}">${x.reponse?'modifier':'Répondre'}</button><span hidden><input type="text" maxlength="300" value="${esc(x.reponse||'')}" placeholder="Réponse courte"><button class="lk" data-rs="${x.date}">Envoyer</button></span></div>`:''}</td></tr>`}).join(''):'<tr><td colspan="7">Aucune séance passée.</td></tr>')+`</tbody></table></div><p class="hint">Ressenti en italique = moyenne des RPE par exercice (pas de bilan ce jour-là).</p>`;
-  h+=`<div id="fApercu"></div>`+profilHTML(r,true);
-  F.innerHTML=h;apercu.box=$('#fApercu');apercu.email=email;loadApercu();
-}
-/* Charge : une ligne, fiche coach. % = par rapport à la valeur d'avant dans la ligne ; en couleur au-dessus de +20 %. */
-function chargeHTML(ch){
-  if(!ch)return'';const n=v=>Math.round(v).toLocaleString('fr-FR'),pc=(v,ref)=>{if(!(ref>0)||!(v>0))return'';const p=Math.round(100*(v-ref)/ref);return ` <span style="${p>20?'color:#ff6b5e;font-weight:700':''}">(${p>0?'+':''}${p} %)</span>`};
-  const P=ch.passee||{},C=ch.cette||{},N=ch.prochaine||{},se=x=>x.sansEffort?` <small>(${x.sansEffort} séance${x.sansEffort>1?'s':''} sans effort visé)</small>`:'';
-  let ref=0,a;
-  if(P.bilans){ref=P.reelle;a=`sem. passée <b>${n(P.reelle)}</b> réelle <small>(${P.bilans} bilan${P.bilans>1?'s':''} sur ${P.seances})</small>`}
-  else if(ch.base){ref=ch.base;a=`base <b>${n(ch.base)}</b>`}
-  else a='sem. passée : pas de bilan';
-  const b=C.prevue?`cette sem. <b>${n(C.prevue)}</b> prévue${pc(C.prevue,ref)}${se(C)}`:'cette sem. : rien de prévu',c=N.prevue?`sem. prochaine <b>${n(N.prevue)}</b> prévue${pc(N.prevue,C.prevue||ref)}${se(N)}`:'sem. prochaine : pas encore prévue';
-  return `<p class="hint">🏋️ Charge (RPE × min) : ${a} · ${b} · ${c}</p>`;
-}
-/* ===== tableau de bord ===== */
-async function loadDash(fromCache){
-  if(!fromCache){const c=LS.get('coach-dash',null);if(c&&c.coach){await loadDash(c);$('#dashFoot').textContent='Mise à jour…'}}
-  const r=fromCache||await api('getTableauDeBord',tok);if(!fromCache&&r&&r.coach&&!r.erreur)LS.set('coach-dash',r);if(r.deconnecte)return logout();if(r.erreur)return showErr(r.erreur);dash=r;
-  const k=r.kpi,pct=k.prevus7?Math.round(100*k.bilans7/k.prevus7):0,g=k.grimpeur;
-  $('#kpis').innerHTML=[[k.actifs,'coachés actifs'],[k.nouveaux30,'nouveaux sur 30 jours'],[k.bilans7+'/'+k.prevus7,'bilans de séance sur 7 jours',pct],
-    [g?g.chauds.length:'–',g?'prospects chauds (veulent être contactés)':'bilan grimpeur : lien à mettre dans Réglages']].map(x=>`<div class="kpi"><b>${esc(x[0])}</b><span>${esc(x[1])}</span>${x[2]!=null?`<div class="bar"><u style="width:${x[2]}%"></u></div>`:''}</div>`).join('');
-  {const rb=$('#ringBox'),sc=+k.scoreMoyen||0;rb.hidden=!k.actifs;if(k.actifs){const rouge=sc<80;$('#score').textContent=sc;$('#scLab').textContent='score moyen';$('#ringV').setAttribute('stroke-dashoffset',238.8*(1-sc/100));$('#ringV').setAttribute('stroke',rouge?'#ff6b5e':'#C8F051');$('#score').style.color=rouge?'#ff6b5e':'#C8F051';rb.setAttribute('aria-label','Score moyen de tes coaché·es : voir le tableau');rb.title='Moyenne des scores du mois de tes '+k.actifs+' coaché·es actif·ves'}}
-  {const er=r.erreurs||[];$('#alerts').innerHTML=(er.length?`<li style="border-left-color:#c0392b"><details><summary>✏️ <b>${er.length}</b> erreur${er.length>1?'s':''} de saisie dans « Coaching - Planification »</summary>${er.map(a=>`<div style="margin-top:4px">${esc(a)}</div>`).join('')}</details></li>`:'')+r.alertes.map(a=>`<li>${esc(a)}</li>`).join('')+(!er.length&&!r.alertes.length?'<li style="border-left-color:var(--acc2)">Rien d\'urgent. Le détail de chaque coaché est dans sa fiche.</li>':'');}
-  $('#tbl').innerHTML='<thead><tr><th>Coaché</th><th class="n">Score</th><th class="n">Bilans 7 j</th><th class="n">Sans bilan</th><th class="n">RPE moy.</th><th class="n">Douleur max</th><th class="n">Messages</th></tr></thead><tbody>'+
-    r.coaches.map(c=>`<tr class="${c.statut==='actif'&&(c.joursSansBilan>=10||c.douleurMax7>=5)?'warn':''}"><td><button class="nm" data-c="${esc(c.email)}">${esc(c.prenom)}</button>${c.statut!=='actif'?' <small>('+esc(c.statut)+')</small>':''}${(c.alertesExos||[]).length?` <small title="à regarder dans sa fiche">· ${(c.alertesExos||[]).length} à regarder</small>`:''}${c.niveau||c.objectif?`<br><small class="hint">${c.niveau?esc(c.niveau):'niveau ?'} → ${c.objectif?esc(c.objectif.length>70?c.objectif.slice(0,68)+'…':c.objectif):'objectif à définir'}</small>`:''}</td><td class="n"${c.score!=null&&c.score<(r.scoreRouge||80)?' style="color:#ff6b5e;font-weight:800"':''}>${c.score==null?'–':c.score}</td><td class="n">${c.bilans7}/${c.prevus7}</td><td class="n">${c.joursSansBilan} j</td><td class="n">${c.rpe7==null?'–':c.rpe7}</td><td class="n">${c.douleurMax7}/10</td><td class="n">${c.nonLus||''}</td></tr>`).join('')+'</tbody>';
-  {const A=(r.coaches||[]).filter(c=>c.statut==='actif'),ok=A.filter(c=>c.dispos&&c.dispos.jours),non=A.filter(c=>!(c.dispos&&c.dispos.jours)),pl=A.filter(c=>c.dispos&&(c.dispos.semaines||[]).length);
-   $('#dispoG').innerHTML=A.length&&r.semaineDispo?`<details class="scard" style="margin-top:12px"><summary>🗓️ Disponibilités du ${esc(semTxt(r.semaineDispo))} : <b>${ok.length}/${A.length}</b> ont répondu</summary>
-     ${ok.length?`<ul class="alerts">${ok.map(c=>`<li style="border-left-color:var(--acc2)"><b>${esc(c.prenom)}</b> : ${joursTxt(c.dispos.jours)}</li>`).join('')}</ul>`:''}
-     ${non.length?`<p class="hint">Pas encore répondu (limite ${esc(limTxt(r.limiteDispo))}) : ${non.map(c=>esc(c.prenom)).join(', ')}</p>`:''}
-     ${pl.length?`<p style="margin:6px 0 0"><b>Semaines à venir</b> : ${pl.map(c=>`${esc(c.prenom)} : ${c.dispos.semaines.map(x=>`${esc(semCourt(x.lundi))} ${esc(NIV[x.n])}${x.m?' ('+esc(x.m)+')':''}`).join(', ')}`).join(' · ')}</p>`:'<p class="hint">Semaines à venir : rien de signalé.</p>'}</details>`:''}
-  const cm=r.commentaires||[];
-  $('#comms').innerHTML=`<h2 style="font-size:28px;margin-top:24px">Derniers commentaires</h2>`+(cm.length?`<ul class="tasks">`+cm.map(c=>`<li class="task"><div class="trow"><div class="tx" style="padding-left:6px"><div class="ts">${esc(c.qui)} · ${esc(c.date)} · ${esc(c.seance)} · ${esc(c.quoi)}</div><div style="white-space:pre-wrap">${esc(c.texte)}</div></div></div></li>`).join('')+'</ul>':'<p class="hint">Aucun commentaire pour l\'instant.</p>');
-  const rc=v=>v>=9?'#7a1c14':v>=7?'#0F2E24':'#5F8F6B',rs=r.rpes||[];$('#comms').insertAdjacentHTML('beforeend',rs.length?`<h2 style="font-size:28px;margin-top:24px">RPE des 14 derniers jours</h2><p class="hint">Par coaché et par séance. Foncé = dur (7-8), rouge = très dur (9-10).</p>`+rs.map(g=>`<div style="margin-bottom:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)"><div class="ts"><b>${esc(g.qui)}</b> · ${esc(g.date)} · ${esc(g.seance||'')}${g.global!=null?` · séance <b>${g.global}/10</b>`:''}${g.doigts!==''&&g.doigts!=null?` · doigts ${esc(g.doigts)}/10`:''}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${(g.items||[]).map(i=>`<span class="chip rchip" style="background:${rc(i.rpe)};color:#fff">${esc(i.nom)} <b>${i.rpe}</b></span>`).join('')}</div></div>`).join(''):'');const xs=r.exos||[];$('#comms').insertAdjacentHTML('beforeend',xs.length?`<h2 style="font-size:28px;margin-top:24px">Exercices (28 derniers jours)</h2><p class="hint">Tous les coachés. En haut : douleurs, puis les exercices les plus sautés. Écart = RPE ressenti moins effort visé (+ = plus dur que prévu).</p><div class="scroll"><table class="tbl"><thead><tr><th>Exercice</th><th class="n">Faits</th><th class="n">RPE moy.</th><th class="n">Écart</th><th class="n">Douleurs</th><th class="n">Comm.</th></tr></thead><tbody>`+xs.map(x=>`<tr${x.douleurs>=2||(x.ecart!=null&&Math.abs(x.ecart)>=3)?' class="warn"':''}><td>${esc(x.nom)}</td><td class="n">${x.prevus!=null?x.fait+'/'+x.prevus+(x.taux!=null?' <small>('+x.taux+' %)</small>':''):x.fait}</td><td class="n">${x.rpe==null?'–':x.rpe+' <small>('+x.n+')</small>'}</td><td class="n">${x.ecart==null?'–':(x.ecart>0?'+':'')+x.ecart}</td><td class="n">${x.douleurs||''}</td><td class="n">${x.notes||''}</td></tr>`).join('')+'</tbody></table></div>':'');
-  $('#dashFoot').innerHTML=esc('Mis à jour : '+r.maj+'. Clique sur un prénom pour ouvrir sa fiche.')
-    +(r.version&&r.version!==VERSION_PAGE?'<br><b style="color:#ff6b5e">⚠️ La page ('+esc(VERSION_PAGE)+') et le serveur ('+esc(r.version)+') ne sont pas à la même version : refais le collage qui manque (GitHub ou Apps Script).</b>':'')
-    +(r.nbErreursTech?'<br><span style="opacity:.7">⚙️ '+r.nbErreursTech+' erreur'+(r.nbErreursTech>1?'s':'')+' technique'+(r.nbErreursTech>1?'s':'')+' cette semaine (onglet Erreurs de « Coaching - Feedback client·es »).</span>':'')
-    +'<br><span style="opacity:.45;font-size:12px">version '+esc(VERSION_PAGE)+'</span>';
-  apercu.email=apercu.email||(r.coaches.find(c=>c.statut==='actif')||r.coaches[0]||{}).email;loadApercu();
-  const bars=(t,a)=>{if(!a||!a.length)return'';const mx=Math.max(...a.map(x=>x[1]));return `<h3 style="font-size:20px;margin-top:18px">${t}</h3>`+a.map(x=>`<div class="brow"><span>${esc(x[0])}</span><div class="bar"><u style="width:${Math.round(100*x[1]/mx)}%"></u></div><b>${x[1]}</b></div>`).join('')};
-  $('#recru').innerHTML=g?`<h2 style="font-size:28px;margin-top:24px">Bilans et recrutement</h2><div class="kpis">`+[[g.j7,'bilans grimpeur cette semaine'],[g.j30,'sur 30 jours ('+g.total+' au total)'],[g.conversion+' %','bilan → coaché ('+g.convertis+' sur '+g.personnes+')',g.conversion],[g.demarrage?g.demarrage.total:'–','formulaires démarrage remplis']].map(x=>`<div class="kpi"><b>${esc(x[0])}</b><span>${esc(x[1])}</span>${x[2]!=null?`<div class="bar"><u style="width:${x[2]}%"></u></div>`:''}</div>`).join('')+'</div>'
-    +bars('D\'où ils viennent',g.sources)+bars('Niveau bloc',g.bloc)+bars('Niveau voie',g.voie)+bars('Budget annoncé',g.budget):'<p class="note">Colle le lien de la feuille de réponses du bilan grimpeur dans Réglages > sheet_bilan_grimpeur pour voir tes stats de recrutement.</p>';
-}
-
 /* ===== connexion : mot de passe ; code email pour la 1re fois et l'oubli ===== */
 const forms=['fMdp','fCode','fNew'];
 function ecran(id,msg){forms.forEach(f=>$('#'+f).hidden=f!==id);$('#lMsg').textContent=msg||''}
 $('#goCode').onclick=()=>{$('#cMail').value=$('#lMail').value;$('#lCode').hidden=true;$('#lCode').value='';$('#cBtn').textContent='Recevoir mon code';step=1;ecran('fCode')};
 $('#goMdp').onclick=()=>ecran('fMdp');
 $('#fMdp').addEventListener('submit',async e=>{e.preventDefault();$('#lBtn').disabled=true;
-  const r=await api('connexionMotDePasse',$('#lMail').value.trim().toLowerCase(),$('#lPw').value,false);$('#lBtn').disabled=false;
+  const r=await api('connexionMotDePasse',$('#lMail').value.trim().toLowerCase(),$('#lPw').value);$('#lBtn').disabled=false;
   if(r.ok){await connecte(r.token);$('#lPw').value='';if(RECHARGE()){location.reload();return}view='';load()}else $('#lMsg').textContent=r.msg||r.erreur||''});
 let step=1,mail='';
 $('#fCode').addEventListener('submit',async e=>{e.preventDefault();$('#cBtn').disabled=true;
   if(step===1){mail=$('#cMail').value.trim().toLowerCase();const r=await api('demanderCode',mail);$('#cBtn').disabled=false;$('#lMsg').textContent=r.msg||r.erreur||'';
     if(r.ok){step=2;$('#lCode').hidden=false;$('#lCode').focus();$('#cBtn').textContent='Valider le code'}return}
-  const r=await api('verifierCode',mail,$('#lCode').value,false);$('#cBtn').disabled=false;
+  const r=await api('verifierCode',mail,$('#lCode').value);$('#cBtn').disabled=false;
   if(r.ok){await connecte(r.token);ecran('fNew');$('#n1').focus()}else $('#lMsg').textContent=r.msg||r.erreur||''});
 $('#fNew').addEventListener('submit',async e=>{e.preventDefault();
   if($('#n1').value!==$('#n2').value){$('#lMsg').textContent='Les deux mots de passe ne sont pas pareils.';return}
   $('#nBtn').disabled=true;const r=await api('definirMotDePasse',tok,$('#n1').value);$('#nBtn').disabled=false;
   if(r.ok){$('#n1').value=$('#n2').value='';if(RECHARGE()){location.reload();return}ecran('fMdp');view='';load()}else $('#lMsg').textContent=r.erreur||'Erreur.'});
-$('#out').onclick=()=>logout(true);$('#outC').onclick=()=>logout(true);
-if(IS_DEMO)$('#lMsg').textContent='Démo : lea@exemple.fr ou coach@exemple.fr, mot de passe : grimpe2027 (ou « Première connexion » avec le code 123456).';
-
-/* ===== message vocal (appli installée ou navigateur ; bloqué dans la page Google) ===== */
-let rec=null,morceaux=[];
-$('#cMic').onclick=async()=>{
-  if(rec&&rec.state==='recording'){rec.stop();return}
-  if(!navigator.mediaDevices||!window.MediaRecorder){$('#finfo').textContent='Vocal impossible ici. Installe l\'appli, ou joins un mémo vocal avec le trombone.';return}
-  try{const flux=await navigator.mediaDevices.getUserMedia({audio:true});
-    const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
-    rec=new MediaRecorder(flux,type?{mimeType:type}:{});morceaux=[];const t0=Date.now();
-    rec.ondataavailable=e=>e.data.size&&morceaux.push(e.data);
-    rec.onstop=async()=>{flux.getTracks().forEach(t=>t.stop());$('#cMic').classList.remove('rec');clearInterval(rec.tik);
-      const b=new Blob(morceaux,{type:rec.mimeType||type||'audio/webm'}),ext=/mp4/.test(b.type)?'m4a':'webm',s=Math.round((Date.now()-t0)/1000);
-      if(s<1){$('#finfo').textContent='Trop court.';return}
-      const rd=new FileReader();rd.onload=async()=>{$('#finfo').textContent='Envoi du vocal…';
-        const r=await api('envoyerMessage',tok,chatWith,'',{nom:'vocal '+s+' s.'+ext,type:b.type,b64:String(rd.result).split(',')[1]});
-        if(r.erreur){$('#finfo').textContent=r.erreur;return}$('#finfo').textContent='';bubbles(r)};rd.readAsDataURL(b)};
-    rec.start();$('#cMic').classList.add('rec');rec.tik=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);$('#finfo').textContent='● Enregistrement '+s+' s. Appuie encore sur le micro pour envoyer.';if(s>=180)rec.stop()},500);
-  }catch(e){$('#finfo').textContent='Micro refusé ou indisponible. Autorise le micro, ou joins un mémo vocal avec le trombone.'}
-};
+$('#out').onclick=()=>logout(true);
 
 /* ===== notifications (OneSignal) : l'identifiant est l'email, comme ça le serveur sait à qui envoyer ===== */
 let pushPret=false;
@@ -1072,7 +843,7 @@ $('#tGo').onclick=()=>{if(run){stop();paint();return}sonPret();if(tm.m!=='chrono
 $('#tReset').onclick=reset;$('#tm').addEventListener('pointerdown',sonPret);
 function openT(o){const b=$('#tm');b.classList.toggle('open',o);$('#tOpen').setAttribute('aria-expanded',o);$('#tOpen').textContent=o?'Fermer':'Régler'}
 $('#tOpen').onclick=()=>openT(!$('#tm').classList.contains('open'));
-$('#ringBox').addEventListener('click',()=>{if(!D)return;if(D.coach){const t=$('#tbl');t&&t.scrollIntoView({block:'start'});return}window._toScore=1;go('data');scrollTo(0,0)});
+$('#ringBox').addEventListener('click',()=>{if(!D)return;window._toScore=1;go('data');scrollTo(0,0)});
 $('#modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button data-m="${k}">${v}</button>`).join('');
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const m=b.dataset.m;loadT(m==='tabata'?{m,w:20,r:10,n:8,b:1,rb:60}:m==='series'?{m,w:30,r:30,n:5,b:1,rb:60}:m==='repos'?{m,w:0,r:120,n:1}:{m,w:0,r:0,n:1})});
 function syncSet(){$('#tW').value=tm.w;$('#tR').value=tm.r;$('#tN').value=tm.n;$('#tB').value=Math.max(1,+tm.b||1);$('#tRB').value=tm.rb==null?60:tm.rb;$('#tW').parentElement.style.display=tm.m==='repos'?'none':'';$('#tN').parentElement.style.display=tm.m==='repos'?'none':'';const mb=tm.m==='series'||tm.m==='tabata';$('#tB').parentElement.style.display=mb?'':'none';$('#tRB').parentElement.style.display=mb?'':'none'}
@@ -1088,7 +859,7 @@ function saveT(){try{localStorage.setItem('coach-chrono',JSON.stringify({tm,run,
 ['tGo','tReset'].forEach(id=>$('#'+id).addEventListener('click',()=>setTimeout(saveT,0)));
 $('#modes').addEventListener('click',()=>setTimeout(saveT,0));['tW','tR','tN','tB','tRB'].forEach(id=>$('#'+id).addEventListener('change',()=>setTimeout(saveT,0)));
 /* Recharger : la séance gardée, le brouillon du bilan, le chrono et les envois en attente sont sur le téléphone, rien ne se perd */
-['reload','reloadC'].forEach(id=>{const b=$('#'+id);b&&b.addEventListener('click',()=>{try{saveT()}catch(e){}if(RECHARGE()){location.reload();return}if(D&&D.coach)loadDash();else load()})});
+$('#reload').addEventListener('click',()=>{try{saveT()}catch(e){}if(RECHARGE()){location.reload();return}load()});
 load();
 }
 
