@@ -326,6 +326,7 @@ const loc=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const parse=j=>new Date(j+'T12:00:00');
 const IS_GAS=typeof google!=='undefined'&&!!google.script,API_URL=(window.CONFIG||{}).API_URL||'',IS_DEMO=!IS_GAS&&!API_URL;
 let tok='';try{tok=localStorage.getItem('coach-tok')||''}catch(e){}
+if('scrollRestoration' in history)history.scrollRestoration='manual'; // l'appli s'ouvre toujours en haut, sur la séance du jour
 let cur=loc(new Date()),D=null,draft={},view='';
 
 /* ===== démo : même API que le serveur, données sur ce téléphone ===== */
@@ -413,7 +414,7 @@ const DEMO=(()=>{
   return DEMO_API;
 })();
 const OFF={erreur:'Pas de réseau. Réessaie quand tu captes.',horsLigne:true};
-const VERSION_PAGE='2027-01-01x'; // à changer en même temps que VERSION_ dans Code.gs
+const VERSION_PAGE='2027-01-01y'; // à changer en même temps que VERSION_ dans Code.gs
 const SKEL='<div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk sk2"></div><div class="sk sk2"></div><div class="sk sk2"></div>';
 const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
   :IS_GAS?new Promise(res=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>res(String(e&&e.message||e).match(/network|réseau|NetworkError/i)?OFF:{erreur:'Erreur serveur : '+(e&&e.message||e)}))[fn](...a))
@@ -573,8 +574,9 @@ function render(){
   $('#scLab').textContent=sm.mois?'score '+sm.mois.split(' ')[0]:'score du mois';
   $('#ringBox').title=sm.perdus?sm.perdus+' point(s) perdu(s) sur '+sm.total+(sm.estime?' (semaines à venir estimées)':''):'';
   {const auj=loc(new Date()),lun=j=>{const x=parse(j);x.setDate(x.getDate()-(x.getDay()+6)%7);return loc(x)};$('#wkNext').disabled=!D.futurOk&&lun(D.date)>=lun(D.limite||auj);}
+  const EMOJI=/^\s*\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*/u; // ton emoji au début du titre ; sinon celui du type
   const EMO={grimpe:'🧗',renfo:'💪',mobilite:'🧘',repos:'💤'},NOMT={vide:'En préparation',grimpe:'Grimpe',renfo:'Renfo',mobilite:'Mobilité',repos:'Repos'};
-  $('#days').innerHTML=D.semaine.map(x=>{const dd=parse(x.date),p=x.total?Math.round(100*x.fait/x.total):0,t=x.code?(x.type||'grimpe'):x.type==='vide'?'vide':'repos';return `<button class="day" data-d="${x.date}" aria-pressed="${x.date===cur}" title="${esc(x.titre||NOMT[t])}" aria-label="${JOURS[dd.getDay()]} ${dd.getDate()} : ${esc(x.titre||NOMT[t])}"><span>${JOURS[dd.getDay()].slice(0,3)}</span><strong>${dd.getDate()}</strong><em>${t==='vide'?'&nbsp;':(EMO[t]||'🧗')}</em><i><u style="width:${p}%"></u></i></button>`}).join('');
+  $('#days').innerHTML=D.semaine.map(x=>{const dd=parse(x.date),p=x.total?Math.round(100*x.fait/x.total):0,t=x.code?(x.type||'grimpe'):x.type==='vide'?'vide':'repos';return `<button class="day" data-d="${x.date}" aria-pressed="${x.date===cur}" title="${esc(x.titre||NOMT[t])}" aria-label="${JOURS[dd.getDay()]} ${dd.getDate()} : ${esc(x.titre||NOMT[t])}"><span>${JOURS[dd.getDay()].slice(0,3)}</span><strong>${dd.getDate()}</strong><em>${t==='vide'?'&nbsp;':(((x.titre||'').match(EMOJI)||[])[0]||EMO[t]||'🧗').trim()}</em><i><u style="width:${p}%"></u></i></button>`}).join('');
   const s=D.seance,sec=$('#session');$('#bilan').style.display=s?'':'none';
   if(!s&&D.vide){const passe=cur<loc(new Date());$('#wkTxt').textContent=passe?'Rien d\'écrit':'En préparation';$('#wkLoad').textContent='';
     sec.innerHTML=`<div class="empty"><div class="big">${passe?'Rien d\'écrit':'En préparation'}</div><p>${passe?'Ne compte pas dans ton score.':'Ton coach prépare ta séance.'}</p></div>`;return}
@@ -891,7 +893,7 @@ function saveT(){try{localStorage.setItem('coach-chrono',JSON.stringify({tm,run,
 ['tGo','tReset'].forEach(id=>$('#'+id).addEventListener('click',()=>setTimeout(saveT,0)));
 $('#modes').addEventListener('click',()=>setTimeout(saveT,0));['tW','tR','tN','tB','tRB'].forEach(id=>$('#'+id).addEventListener('change',()=>setTimeout(saveT,0)));
 /* Recharger : la séance gardée, le brouillon du bilan, le chrono et les envois en attente sont sur le téléphone, rien ne se perd */
-$('#reload').addEventListener('click',()=>{try{saveT()}catch(e){}if(RECHARGE()){location.reload();return}load()});
+$('#reload').addEventListener('click',()=>{try{saveT()}catch(e){}scrollTo(0,0);if(RECHARGE()){location.reload();return}cur=loc(new Date());view='';load()});
 load();
 }
 
