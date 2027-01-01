@@ -110,6 +110,7 @@ body.kb .tm{display:none}
 .modes button[aria-pressed=true]{background:#C8F051;color:#0F2E24}
 .tset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .tset label{font-size:12px;opacity:.8}
+.tvol{display:block;font-size:12px;opacity:.8;margin-top:10px}.tvol input{display:block;width:100%;margin-top:4px;accent-color:#7bd88f}
 .tset input{width:100%;margin-top:2px;padding:8px;border-radius:10px;border:1px solid #3a3f46;background:#22262b;color:#fff;font:16px Inter,sans-serif}
 .tm.work{background:#0F2E24;box-shadow:inset 0 5px 0 #C8F051}.tm.rest{background:#24425E;box-shadow:inset 0 5px 0 #8EC5FF}
 .tph{display:none;font:800 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 6px}.tm.work .tph,.tm.rest .tph{display:block}.tm.work .tph{color:#C8F051}.tm.rest .tph{color:#8EC5FF}
@@ -305,8 +306,9 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
       <label>Repos (s)<input type="number" id="tR" inputmode="numeric" min="0"></label>
       <label>Séries<input type="number" id="tN" inputmode="numeric" min="1"></label>
       <label>Blocs<input type="number" id="tB" inputmode="numeric" min="1"></label>
-      <label>Repos entre blocs (s)<input type="number" id="tRB" inputmode="numeric" min="0"></label>
+      <label>Repos après chaque bloc (s)<input type="number" id="tRB" inputmode="numeric" min="0"></label>
     </div>
+    <label class="tvol">Volume du bip<input type="range" id="tVol" min="0" max="100" step="5" aria-label="Volume du bip"></label>
     <div class="tbar" style="margin-top:10px"><button class="sec2" id="tReset" style="flex:1">Remettre à zéro</button></div>
   </div>
 </div></div>
@@ -405,7 +407,7 @@ const DEMO=(()=>{
   return DEMO_API;
 })();
 const OFF={erreur:'Pas de réseau. Réessaie quand tu captes.',horsLigne:true};
-const VERSION_PAGE='2026-12-31q'; // à changer en même temps que VERSION_ dans Code.gs
+const VERSION_PAGE='2027-01-01t'; // à changer en même temps que VERSION_ dans Code.gs
 const SKEL='<div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk sk2"></div><div class="sk sk2"></div><div class="sk sk2"></div>';
 const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
   :IS_GAS?new Promise(res=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>res(String(e&&e.message||e).match(/network|réseau|NetworkError/i)?OFF:{erreur:'Erreur serveur : '+(e&&e.message||e)}))[fn](...a))
@@ -804,17 +806,25 @@ majFile();
 const MODES={chrono:'Chrono',repos:'Repos',series:'Séries',tabata:'Tabata'};
 let tm={m:'chrono',w:20,r:10,n:8,b:1,rb:60,lab:'Chrono'},run=false,ph='work',rem=0,rnd=1,blk=1,fresh=true,el=0,last=0,iv=null,ac=null;const PREP=15;
 /* son : réveille l'audio à chaque toucher du chrono (iPhone le met en pause) ; « playback » = le son passe même avec l'iPhone en silencieux (iOS 17+) */
-function sonPret(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
+function sonPret(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();if(!ac._ok&&ac.createBuffer){const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start(0);ac._ok=1}}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime);o.start();o.stop(ac.currentTime+d)}catch(e){}try{navigator.vibrate&&navigator.vibrate(d*1000)}catch(e){}}
+/* volume : 0-100 sur une échelle en décibels. 60 par défaut = exactement le niveau d'avant (celui que tu as validé) ; 100 = 4 fois plus fort */
+let vol=(()=>{try{const x=localStorage.getItem('coach-volume'),v=+x;return x!=null&&x!==''&&v>=0&&v<=100?v:60}catch(e){return 60}})();
+const gainVol=()=>vol<=0?0:Math.pow(10,(vol-100)*0.3/20);
+function beep(f,d){try{const g0=gainVol();if(g0>0){ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(g0,t+.008);g.gain.setValueAtTime(g0,t+Math.max(.01,d-.04));g.gain.linearRampToValueAtTime(0,t+d);
+  const o=ac.createOscillator();o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+d+.02)}}catch(e){}try{navigator.vibrate&&navigator.vibrate(d*1000)}catch(e){}}
 /* sons différents : travail = 2 bips aigus courts, repos = 1 son grave et long */
 function sonTravail(){if(muet)return;beep(1046,.12);setTimeout(()=>beep(1046,.12),180);try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}
 function sonRepos(){if(muet)return;beep(330,.7);try{navigator.vibrate&&navigator.vibrate(600)}catch(e){}}
-function loadT(p){stop();tm=Object.assign({},p);if(tm.m==='tabata'){tm.w=tm.w||20;tm.r=tm.r||10;tm.n=tm.n||8}tm.b=Math.max(1,+tm.b||1);tm.rb=tm.rb==null||tm.rb===''?60:Math.max(0,+tm.rb||0);reset();syncSet()}
+function sonFin(){beep(990,.7)} // les sons de Séries, que tu as validés : inchangés
+function loadT(p){stop();tm=Object.assign({},p);if(tm.m==='tabata'){tm.w=tm.w||20;tm.r=tm.r||10;tm.n=tm.n||8}tm.b=tm.m==='tabata'?Math.max(1,+tm.b||1):1;tm.rb=tm.rb==null||tm.rb===''?60:Math.max(0,+tm.rb||0);reset();syncSet()}
 function reset(){stop();rnd=1;blk=1;fresh=true;el=0;ph=tm.m==='repos'?'rest':'work';rem=tm.m==='repos'?tm.r:tm.w;paint()}
-function stop(){run=false;clearInterval(iv);$('#tGo').textContent='Go'}
+let wl=null;function ecranAllume(o){try{if(o&&!wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(x=>{wl=x;x.addEventListener('release',()=>{wl=null})}).catch(()=>{});else if(!o&&wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&run){ecranAllume(true);try{ac&&ac.state!=='running'&&ac.resume()}catch(e){}}});
+function stop(){run=false;clearInterval(iv);$('#tGo').textContent='Go';ecranAllume(false)}
 function paint(){
-  const box=$('#tm');box.classList.toggle('run',run);box.classList.toggle('prep',run&&ph==='prep');box.classList.toggle('work',run&&(tm.m==='series'||tm.m==='tabata')&&ph==='work');box.classList.toggle('rest',run&&(ph==='rest'||ph==='bloc')&&tm.m!=='chrono');$('#tPh').textContent=ph==='prep'?'Prépare-toi':ph==='work'?'Travail':ph==='bloc'?'Repos entre blocs':'Repos';
+  const box=$('#tm');box.classList.toggle('run',run);box.classList.toggle('prep',run&&ph==='prep');box.classList.toggle('work',run&&(tm.m==='series'||tm.m==='tabata')&&ph==='work');box.classList.toggle('rest',run&&(ph==='rest'||ph==='bloc')&&tm.m!=='chrono');$('#tPh').textContent=ph==='prep'?'Prépare-toi':ph==='work'?'Travail':ph==='bloc'?(blk>=Math.max(1,+tm.b||1)?'Repos après le bloc':'Repos entre blocs'):'Repos';
   $('#tClock').textContent=tm.m==='chrono'?fmt(el):fmt(rem);
   const multi=tm.m==='series'||tm.m==='tabata';
   const nb=Math.max(1,+tm.b||1);$('#tLab').textContent=(run&&multi?'':(tm.lab||MODES[tm.m])+(multi?' · ':''))+(multi?'Série '+rnd+'/'+tm.n+(nb>1?' · Bloc '+blk+'/'+nb:''):tm.m==='repos'?' · compte à rebours':'');
@@ -828,33 +838,35 @@ function avancer(dt){
   const before=Math.ceil(rem);rem-=dt;const aft=Math.ceil(rem);
   if(aft!==before&&aft<=3&&aft>0)beep(660,.12);
   if(rem<=0){
-    if(tm.m==='repos'){beep(990,.5);stop();rem=0;return}
+    if(tm.m==='repos'){sonFin();stop();rem=0;return}
     if(ph==='prep'){ph='work';rem+=tm.w;sonTravail();return}
     if(ph==='work'){
       if(rnd>=tm.n){
-        if(blk<Math.max(1,+tm.b||1)){if(+tm.rb>0){ph='bloc';rem+=+tm.rb;sonRepos()}else{blk++;rnd=1;rem+=tm.w;sonTravail()}return}
-        beep(990,.7);stop();rem=0;return}
+        if(tm.m==='tabata'&&+tm.rb>0){ph='bloc';rem+=+tm.rb;sonRepos();return} // repos après chaque bloc, le dernier compris
+        if(blk<Math.max(1,+tm.b||1)){blk++;rnd=1;rem+=tm.w;sonTravail();return}
+        sonFin();stop();rem=0;return}
       if(tm.r>0){ph='rest';rem+=tm.r;sonRepos()}else{rnd++;rem+=tm.w;sonTravail()}
-    }else if(ph==='bloc'){blk++;rnd=1;ph='work';rem+=tm.w;sonTravail()}
+    }else if(ph==='bloc'){if(blk>=Math.max(1,+tm.b||1)){sonFin();stop();rem=0;return}blk++;rnd=1;ph='work';rem+=tm.w;sonTravail()}
     else{rnd++;ph='work';rem+=tm.w;sonTravail()}
   }
 }
-$('#tGo').onclick=()=>{if(run){stop();paint();return}sonPret();if(tm.m!=='chrono'&&rem<=0)reset();if(fresh&&(tm.m==='series'||tm.m==='tabata')){ph='prep';rem=PREP}fresh=false;openT(false);run=true;last=performance.now();$('#tGo').textContent='Pause';beep(880,.08);iv=setInterval(tick,200);paint()};
+$('#tGo').onclick=()=>{if(run){stop();paint();return}sonPret();if(tm.m!=='chrono'&&rem<=0)reset();if(fresh&&(tm.m==='series'||tm.m==='tabata')){ph='prep';rem=PREP}fresh=false;openT(false);run=true;ecranAllume(true);last=performance.now();$('#tGo').textContent='Pause';beep(880,.08);iv=setInterval(tick,200);paint()};
 $('#tReset').onclick=reset;$('#tm').addEventListener('pointerdown',sonPret);
 function openT(o){const b=$('#tm');b.classList.toggle('open',o);$('#tOpen').setAttribute('aria-expanded',o);$('#tOpen').textContent=o?'Fermer':'Régler'}
 $('#tOpen').onclick=()=>openT(!$('#tm').classList.contains('open'));
+$('#tVol').addEventListener('change',()=>{vol=Math.max(0,Math.min(100,+$('#tVol').value||0));try{localStorage.setItem('coach-volume',String(vol))}catch(e){}sonPret();sonTravail()}); // on entend tout de suite le nouveau niveau
 $('#ringBox').addEventListener('click',()=>{if(!D)return;window._toScore=1;go('data');scrollTo(0,0)});
 $('#modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button data-m="${k}">${v}</button>`).join('');
-$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const m=b.dataset.m;loadT(m==='tabata'?{m,w:20,r:10,n:8,b:1,rb:60}:m==='series'?{m,w:30,r:30,n:5,b:1,rb:60}:m==='repos'?{m,w:0,r:120,n:1}:{m,w:0,r:0,n:1})});
-function syncSet(){$('#tW').value=tm.w;$('#tR').value=tm.r;$('#tN').value=tm.n;$('#tB').value=Math.max(1,+tm.b||1);$('#tRB').value=tm.rb==null?60:tm.rb;$('#tW').parentElement.style.display=tm.m==='repos'?'none':'';$('#tN').parentElement.style.display=tm.m==='repos'?'none':'';const mb=tm.m==='series'||tm.m==='tabata';$('#tB').parentElement.style.display=mb?'':'none';$('#tRB').parentElement.style.display=mb?'':'none'}
-['tW','tR','tN','tB','tRB'].forEach(id=>$('#'+id).addEventListener('change',()=>{tm.w=Math.max(1,+$('#tW').value||1);tm.r=Math.max(0,+$('#tR').value||0);tm.n=Math.max(1,+$('#tN').value||1);tm.b=Math.max(1,+$('#tB').value||1);tm.rb=Math.max(0,+$('#tRB').value||0);tm.lab='';reset()}));
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const m=b.dataset.m;loadT(m==='tabata'?{m,w:20,r:10,n:8,b:1,rb:60}:m==='series'?{m,w:30,r:30,n:5}:m==='repos'?{m,w:0,r:120,n:1}:{m,w:0,r:0,n:1})});
+function syncSet(){$('#tW').value=tm.w;$('#tR').value=tm.r;$('#tN').value=tm.n;$('#tB').value=Math.max(1,+tm.b||1);$('#tRB').value=tm.rb==null?60:tm.rb;$('#tW').parentElement.style.display=tm.m==='repos'?'none':'';$('#tN').parentElement.style.display=tm.m==='repos'?'none':'';const mb=tm.m==='tabata';$('#tB').parentElement.style.display=mb?'':'none';$('#tRB').parentElement.style.display=mb?'':'none';$('#tVol').value=vol}
+['tW','tR','tN','tB','tRB'].forEach(id=>$('#'+id).addEventListener('change',()=>{tm.w=Math.max(1,+$('#tW').value||1);tm.r=Math.max(0,+$('#tR').value||0);tm.n=Math.max(1,+$('#tN').value||1);tm.b=tm.m==='tabata'?Math.max(1,+$('#tB').value||1):1;tm.rb=Math.max(0,+$('#tRB').value||0);tm.lab='';reset()}));
 /* mémoire du chrono : réglages + état gardés sur le téléphone, même si l'appli se recharge ou si l'écran se verrouille */
 function saveT(){try{localStorage.setItem('coach-chrono',JSON.stringify({tm,run,ph,rem,rnd,blk,fresh,el,at:Date.now()}))}catch(e){}}
 (function(){let o=null;try{o=JSON.parse(localStorage.getItem('coach-chrono')||'null')}catch(e){}
   if(!o||!o.tm){loadT({m:'chrono',w:0,r:0,n:1});return}
-  tm=o.tm;ph=o.ph;rem=o.rem;rnd=o.rnd;blk=o.blk||1;fresh=o.fresh!==false&&!o.run&&o.rem===(o.tm.m==='repos'?o.tm.r:o.tm.w)&&o.rnd===1;el=o.el;syncSet();
+  tm=o.tm;if(tm.m!=='tabata')tm.b=1;ph=o.ph;rem=o.rem;rnd=o.rnd;blk=o.blk||1;fresh=o.fresh!==false&&!o.run&&o.rem===(o.tm.m==='repos'?o.tm.r:o.tm.w)&&o.rnd===1;el=o.el;syncSet();
   if(o.run){let dt=Math.min((Date.now()-o.at)/1000,6*3600);muet=true;run=true;while(dt>0&&run){const d=Math.min(1,dt);avancer(d);dt-=d}muet=false;
-    if(run){last=performance.now();$('#tGo').textContent='Pause';iv=setInterval(tick,200)}}
+    if(run){last=performance.now();$('#tGo').textContent='Pause';iv=setInterval(tick,200);ecranAllume(true)}}
   paint();})();
 ['tGo','tReset'].forEach(id=>$('#'+id).addEventListener('click',()=>setTimeout(saveT,0)));
 $('#modes').addEventListener('click',()=>setTimeout(saveT,0));['tW','tR','tN','tB','tRB'].forEach(id=>$('#'+id).addEventListener('change',()=>setTimeout(saveT,0)));
