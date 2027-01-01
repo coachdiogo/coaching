@@ -61,13 +61,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .week{display:flex;justify-content:space-between;font-size:13px;margin-top:10px;opacity:.95}
 .sec{padding:18px 16px}
 .head h2{font-size:30px}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;white-space:nowrap}
 .note{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--lic);background:var(--card);border-radius:0 10px 10px 0;font-size:15px}
 .tasks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
 .task{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .task.done{border:2px solid #7CB342;box-shadow:inset 8px 0 0 #7CB342}
 .task.done .tt{color:var(--acc2)}
+.grp{border:1px solid var(--line);border-radius:14px;background:var(--card)}.grp.done{border:2px solid #7CB342}
+details.bloc{padding:0;font-size:inherit}details.bloc>summary{display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;list-style:none;font-weight:700;font-size:17px}details.bloc>summary::-webkit-details-marker{display:none}
+details.bloc>summary::after{content:'›';font-size:22px;line-height:1;color:var(--mut);transition:transform .2s}details.bloc[open]>summary::after{transform:rotate(90deg)}
+.bn{flex:1}.bm{font-weight:600;font-size:14px;color:var(--mut);white-space:nowrap}.grp.done .bm{color:var(--acc2)}.tasks.sub{margin:0;padding:0 8px 8px}
 .task.done .tt::after{content:'✓ FAIT';display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:#7CB342;color:#0F2E24;font:800 12px/1.6 system-ui,sans-serif;vertical-align:middle}
 .trow{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 8px}
 .chk{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center}
@@ -340,33 +342,37 @@ const DEMO=(()=>{
     'Grimpe dans ton style évité':['60 min','Dalle, dièdre ou dévers|Le confort, pas la perf',0],
     'Pompes en déficit':['1 × 6-10','Garde 1-2 reps en réserve',1],
     'Rotation externe + Y':['1 × 10-15','Descente 3 s',1],
-    'Routine mobilité':['9 min','Un exercice par intervalle',1]};
-  /* séances : [titre, durée, effort, consigne, type, exercices] */
-  const S={technique:['Technique + volume',90,'5-6','Thème : pieds silencieux.','grimpe',['Échauffement base','Module bloc','Technique : pieds silencieux','Volume blocs','Retour au calme + notes']],
+    'Routine mobilité':['9 min','Un exercice par intervalle',1],
+    'Gainage planche':['3 × 45 s','Bassin neutre, on respire',0]};
+  /* séances : [titre, durée, effort, consigne, type, exercices] ; « ▸Nom » = un groupe, comme une ligne « ▸ » de la page */
+  const S={technique:['Technique + volume',90,'5-6','Thème : pieds silencieux.','grimpe',['Échauffement base','▸Grimpe','Module bloc','Technique : pieds silencieux','Volume blocs','▸Retour au calme','Retour au calme + notes']],
     blocs:['Blocs variés',90,'6','Pas encore de circuit.','grimpe',['Check-list avant séance dure','Échauffement base','Module bloc','Micro-puissance','Blocs variés 60-70 %','Retour au calme + notes']],
-    opposee:['Grimpe opposée + renfo',85,'5','1 série par poste.','grimpe',['Échauffement base','Grimpe dans ton style évité','Pompes en déficit','Rotation externe + Y']],
+    opposee:['Grimpe opposée + renfo',85,'5','1 série par poste.','grimpe',['Échauffement base','Grimpe dans ton style évité','▸Renfo','Pompes en déficit','Rotation externe + Y','Gainage planche']],
     mobilite:['Mobilité maison',9,'2','Jour sans grimpe.','mobilite',['Routine mobilité']]};
   const cle=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[\s_]+/g,'_');
   /* Démo calée sur la vraie date : cycle commencé il y a 3 semaines, semaine type lun technique · mar mobilité · mer blocs · ven mobilité · sam opposée */
   const add=(j,n)=>{const x=parse(j);x.setDate(x.getDate()+n);return loc(x)},AUJ=loc(new Date()),LUN=add(AUJ,-((parse(AUJ).getDay()+6)%7)),DIM=add(LUN,6),START=add(LUN,-21);
   const WKT={1:'technique',2:'mobilite',3:'blocs',5:'mobilite',6:'opposee'},plan=d=>d<START?'':WKT[parse(d).getDay()]||'',semN=d=>Math.floor((parse(d)-parse(START))/6048e5)+1;
-  const NP={[LUN]:'Ton coude a parlé vendredi : poignée de moto en rouge cette semaine, pas en verte.'};
   const K='coach-demo';let st;try{st=JSON.parse(localStorage.getItem(K))}catch(e){}
   if(st&&st.v!==3)st=null;
   st=st||{v:3,notes:{},fait:{},bil:{}};
   const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
-  const seance=d=>{const c=plan(d);if(!c)return null;const s=S[c];return{code:s[0],type:s[4],titre:s[0],duree:s[1],effort:s[2],note:s[3],notePerso:NP[d]||'',semaine:'S'+semN(d),
-    taches:s[5].map(n=>({code:'Libre_'+cle(n),nom:n,dose:X[n][0],consignes:X[n][1].split('|'),video:'',drive:X[n][2]?'demo':'',rpe:true}))}};
+  const W={grimpe:3,renfo:2,mobilite:1,repos:1};
+  const seance=d=>{const c=plan(d);if(!c)return null;const s=S[c],B=[],T=[];s[5].forEach(n=>{if(n[0]==='▸'){B.push({nom:n.slice(1)});return}
+      T.push(Object.assign({code:'Libre_'+cle(n),nom:n,dose:X[n][0],consignes:X[n][1].split('|'),video:'',drive:X[n][2]?'demo':'',rpe:true},B.length?{bl:B.length-1}:{}))});
+    const x=Object.assign({code:s[0],type:s[4],titre:s[0],duree:s[1],semaine:'S'+semN(d),taches:T},B.length?{blocs:B}:{});x.pts={g:grp(x),bilan:1,seuil:.75};return x};
+  const grp=s=>{if(!s.blocs)return[{w:W[s.type]||1,codes:s.taches.map(t=>t.code)}];const g={},o=[];s.taches.forEach(t=>{const k=t.bl!=null?'b'+t.bl:'x'+t.code;if(!g[k])o.push(g[k]={w:W[tb(t.bl!=null?s.blocs[t.bl].nom:t.nom)]||1,codes:[]});g[k].codes.push(t.code)});return o};
+  const tb=n=>{const k=cle(n);return /echauf|mobil|etire|souple|calme|recup|respir/.test(k)?'mobilite':/grimp|bloc|voie|kilter|moon|board|falaise/.test(k)?'grimpe':/renf|force|doigt|gain|antag|muscu|puiss|coude|poignet|epaule|tirage|traction/.test(k)?'renfo':'mobilite'};
   /* Historique de démo : les semaines passées sont pré-remplies (quelques oublis, une séance ratée) */
   if(!st.seed){st.seed=1;for(let d=START,n=0;d<AUJ;d=add(d,1),n++){const x=seance(d);if(!x)continue;if(n===9)continue;
     x.taches.forEach((t,i)=>{if((n+i)%6!==3){st.fait[d+'|'+t.code]=true;if(t.rpe){st.rpes=st.rpes||{};st.rpes[d+'|'+t.code]=4+(n+i)%5}}});
     if(n%4!==2)st.bil[d]={rpe:5+n%3,douleur:n%5===1?3:1,duree:x.duree,commentaire:''}}save()}
   /* même calcul que le serveur : mois en cours, jours passés comparés à aujourd'hui (le jour affiché ne change rien) */
-  const W={grimpe:3,renfo:2,mobilite:1,repos:1};
   const sm=ref=>{const auj=AUJ,R=ref||AUJ,y=parse(R).getFullYear(),m=parse(R).getMonth(),nj=new Date(y,m+1,0).getDate();let tot=0,perdu=0,pa=0,co=0,ma=0;
     for(let i=1;i<=nj;i++){const d=loc(new Date(y,m,i,12));if(d<START)continue;const s=seance(d),passe=d<auj;
       if(!s){tot+=W.repos;if(passe&&st.repos&&st.repos[d])perdu+=W.repos;continue}
-      const w=W[s.type];tot+=w;if(!passe)continue;const n=s.taches.length+1,f=s.taches.filter(x=>st.fait[d+'|'+x.code]).length+(st.bil[d]?1:0);perdu+=w*(1-f/n);pa++;if(f>=n)co++;if(!f)ma++}
+      const n=s.taches.length+1,f=s.taches.filter(x=>st.fait[d+'|'+x.code]).length+(st.bil[d]?1:0);let T=1,G=st.bil[d]?1:0;
+      s.pts.g.forEach(g=>{const r=g.codes.filter(c=>st.fait[d+'|'+c]).length/g.codes.length;T+=g.w;G+=r+1e-9>=.75?g.w:g.w*r});tot+=T;if(!passe)continue;perdu+=T-G;pa++;if(f>=n)co++;if(!f)ma++}
     return{score:tot?Math.max(0,Math.round(100*(1-perdu/tot))):100,perdus:Math.round(perdu*10)/10,total:tot,mois:MOIS[m]+' '+y,rouge:80,passees:pa,completes:co,manquees:ma}};
   const score=j=>sm(j).score;
   // démo : disponibilités (semaine prochaine jusqu'à vendredi 12 h, + 4 semaines)
@@ -407,7 +413,7 @@ const DEMO=(()=>{
   return DEMO_API;
 })();
 const OFF={erreur:'Pas de réseau. Réessaie quand tu captes.',horsLigne:true};
-const VERSION_PAGE='2027-01-01t'; // à changer en même temps que VERSION_ dans Code.gs
+const VERSION_PAGE='2027-01-01x'; // à changer en même temps que VERSION_ dans Code.gs
 const SKEL='<div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk sk2"></div><div class="sk sk2"></div><div class="sk sk2"></div>';
 const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
   :IS_GAS?new Promise(res=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>res(String(e&&e.message||e).match(/network|réseau|NetworkError/i)?OFF:{erreur:'Erreur serveur : '+(e&&e.message||e)}))[fn](...a))
@@ -567,16 +573,17 @@ function render(){
   $('#scLab').textContent=sm.mois?'score '+sm.mois.split(' ')[0]:'score du mois';
   $('#ringBox').title=sm.perdus?sm.perdus+' point(s) perdu(s) sur '+sm.total+(sm.estime?' (semaines à venir estimées)':''):'';
   {const auj=loc(new Date()),lun=j=>{const x=parse(j);x.setDate(x.getDate()-(x.getDay()+6)%7);return loc(x)};$('#wkNext').disabled=!D.futurOk&&lun(D.date)>=lun(D.limite||auj);}
-  const EMO={grimpe:'🧗',renfo:'💪',mobilite:'🧘',repos:'💤'},NOMT={grimpe:'Grimpe',renfo:'Renfo',mobilite:'Mobilité',repos:'Repos'};
-  $('#days').innerHTML=D.semaine.map(x=>{const dd=parse(x.date),p=x.total?Math.round(100*x.fait/x.total):0,t=x.code?(x.type||'grimpe'):'repos';return `<button class="day" data-d="${x.date}" aria-pressed="${x.date===cur}" title="${esc(x.titre||NOMT[t])}" aria-label="${JOURS[dd.getDay()]} ${dd.getDate()} : ${esc(x.titre||NOMT[t])}"><span>${JOURS[dd.getDay()].slice(0,3)}</span><strong>${dd.getDate()}</strong><em>${EMO[t]||'🧗'}</em><i><u style="width:${p}%"></u></i></button>`}).join('');
+  const EMO={grimpe:'🧗',renfo:'💪',mobilite:'🧘',repos:'💤'},NOMT={vide:'En préparation',grimpe:'Grimpe',renfo:'Renfo',mobilite:'Mobilité',repos:'Repos'};
+  $('#days').innerHTML=D.semaine.map(x=>{const dd=parse(x.date),p=x.total?Math.round(100*x.fait/x.total):0,t=x.code?(x.type||'grimpe'):x.type==='vide'?'vide':'repos';return `<button class="day" data-d="${x.date}" aria-pressed="${x.date===cur}" title="${esc(x.titre||NOMT[t])}" aria-label="${JOURS[dd.getDay()]} ${dd.getDate()} : ${esc(x.titre||NOMT[t])}"><span>${JOURS[dd.getDay()].slice(0,3)}</span><strong>${dd.getDate()}</strong><em>${t==='vide'?'&nbsp;':(EMO[t]||'🧗')}</em><i><u style="width:${p}%"></u></i></button>`}).join('');
   const s=D.seance,sec=$('#session');$('#bilan').style.display=s?'':'none';
+  if(!s&&D.vide){const passe=cur<loc(new Date());$('#wkTxt').textContent=passe?'Rien d\'écrit':'En préparation';$('#wkLoad').textContent='';
+    sec.innerHTML=`<div class="empty"><div class="big">${passe?'Rien d\'écrit':'En préparation'}</div><p>${passe?'Ne compte pas dans ton score.':'Ton coach prépare ta séance.'}</p></div>`;return}
   if(!s){$('#wkTxt').textContent='Jour de repos';$('#wkLoad').textContent='';const en=!!D.reposEntraine;
     sec.innerHTML=`<div class="empty"><div class="big">Repos</div><p>Le repos fait partie du plan. Le respecter garde tes points.</p>${en?'<p class="note" style="text-align:left">Noté : tu t\'es entraîné aujourd\'hui. Ça coûte autant qu\'une séance de mobilité.</p>':''}<button class="nsave" id="repos" style="margin-top:12px">${en?'Annuler : finalement je me suis reposé':'Je me suis entraîné quand même'}</button></div>`;
     $('#repos').onclick=async()=>{const r=await envoyer('declarerRepos',tok,cur,!en);if(r.erreur){showErr(r.erreur);return}if(r.enAttente){D.reposEntraine=!en;render();return}load()};return}
-  const nf=s.taches.filter(t=>D.fait.includes(t.code)).length+(D.bilan?1:0),tot=s.taches.length+1;
-  $('#wkTxt').textContent='Séance du jour : '+Math.round(100*nf/tot)+' %';$('#wkLoad').textContent=D.bilan?'Charge : '+(D.bilan.rpe*D.bilan.duree)+' UA':'';
+  $('#wkTxt').textContent='Séance du jour : '+pctJour(s,D.fait,!!D.bilan)+' %';$('#wkLoad').textContent=D.bilan?'Charge : '+(D.bilan.rpe*D.bilan.duree)+' UA':'';
   const ck='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
-  sec.innerHTML=`<div class="head"><h2>${esc(s.titre||s.code)}</h2>${s.effort?`<div class="meta"><span class="chip">effort visé ${esc(s.effort)}/10</span></div>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}${s.notePerso?`<p class="note" style="border-left-color:#5F8F6B"><b>Pour toi :</b> ${esc(s.notePerso)}</p>`:''}</div><ul class="tasks">${s.taches.map((k,i)=>{const f=D.fait.includes(k.code),nt=(D.notes||{})[k.code]||'',rp=(D.rpes||{})[k.code];return `<li class="task${f?' done':''}"><div class="trow"><div class="tx" style="padding-left:6px"><div class="tt">${esc(k.nom)}</div><div class="ts">${esc(k.dose)}${k.effort?` · <b>vise ${esc(k.effort)}/10</b>`:''}</div>${derRow(k)}</div><button class="tbtn" data-cm="${esc(k.code)}" aria-label="Commenter cet exercice" title="Commenter">${nt?'<svg width="20" height="20" viewBox="0 0 24 24" fill="#5F8F6B"><path d="M4 4h16v12H8l-4 4z"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg>'}</button><button class="tbtn chk" data-k="${esc(k.code)}" aria-pressed="${f}" aria-label="Marquer fait : ${esc(k.nom)}" title="Fait">${f?'<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#5F8F6B"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg>'}</button></div>${k.rpe&&f?`<div class="rrow" role="group" aria-label="RPE de ${esc(k.nom)}"><span>RPE</span>${[...Array(11)].map((_,j)=>`<button data-rx="${esc(k.code)}" data-rv="${j}" aria-pressed="${rp===j}">${j}</button>`).join('')}</div>`:''}${f?dlrRow(k):''}${nt?`<div class="cnote" data-cm="${esc(k.code)}">« ${esc(nt)} »</div>`:''}<div class="cedit" data-ce="${esc(k.code)}" hidden><input type="text" maxlength="300" placeholder="Ton commentaire (charge, sensation, douleur…)" value="${esc(nt)}"><button data-cs="${esc(k.code)}">OK</button></div>${consignes(k)}</li>`}).join('')}</ul>`;
+  sec.innerHTML=`<div class="head"><h2>${esc(s.titre||s.code)}</h2></div><ul class="tasks">${liste(s)}</ul>`;
   const b0=D.bilan||{},sv=LS.get('coach-brouillon-'+cur,null);draft=sv&&sv.d?Object.assign({},sv.d):{};const b=Object.assign({},b0,draft); // bilan pas encore envoyé : gardé jusqu'à l'envoi
   $('#rpe').innerHTML=Array.from({length:10},(_,i)=>`<button data-r="${i+1}" aria-pressed="${b.rpe==i+1}">${i+1}</button>`).join('');
   {const ZN=['doigts','poignet','coude','épaule','dos','genou','autre'],zs=b.zone&&b.zone!=='non'?b.zone.split(',').map(x=>x.trim()):[];
@@ -586,6 +593,19 @@ function render(){
   if(document.activeElement!==$('#dur'))$('#dur').value=b.duree||'';if(document.activeElement!==$('#com'))$('#com').value=b.commentaire||'';$('#dur').placeholder=s.duree||'';
   $('#sent').textContent=D.bilan?'Bilan déjà envoyé. Tu peux en renvoyer un, le dernier compte.':'';
 }
+/* % de la journée, même règle que le score : un groupe fait à 75 % ou plus = tous ses points, sinon au prorata ; le bilan compte pour ses points */
+const pctJour=(s,fait,bil)=>{const P=s.pts;if(!P){const n=s.taches.length+1;return Math.round(100*(s.taches.filter(t=>fait.includes(t.code)).length+(bil?1:0))/n)}
+  let T=P.bilan,G=bil?P.bilan:0;P.g.forEach(g=>{const r=g.codes.filter(c=>fait.includes(c)).length/g.codes.length;T+=g.w;G+=r+1e-9>=P.seuil?g.w:g.w*r});return T?Math.round(100*G/T):0};
+/* un exercice : coche, RPE, commentaire, consignes (comme avant) */
+const li=k=>{const f=D.fait.includes(k.code),nt=(D.notes||{})[k.code]||'',rp=(D.rpes||{})[k.code];return `<li class="task${f?' done':''}"><div class="trow"><div class="tx" style="padding-left:6px"><div class="tt">${esc(k.nom)}</div><div class="ts">${esc(k.dose)}${k.effort?` · <b>vise ${esc(k.effort)}/10</b>`:''}</div>${derRow(k)}</div><button class="tbtn" data-cm="${esc(k.code)}" aria-label="Commenter cet exercice" title="Commenter">${nt?'<svg width="20" height="20" viewBox="0 0 24 24" fill="#5F8F6B"><path d="M4 4h16v12H8l-4 4z"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg>'}</button><button class="tbtn chk" data-k="${esc(k.code)}" aria-pressed="${f}" aria-label="Marquer fait : ${esc(k.nom)}" title="Fait">${f?'<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#5F8F6B"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg>'}</button></div>${k.rpe&&f?`<div class="rrow" role="group" aria-label="RPE de ${esc(k.nom)}"><span>RPE</span>${[...Array(11)].map((_,j)=>`<button data-rx="${esc(k.code)}" data-rv="${j}" aria-pressed="${rp===j}">${j}</button>`).join('')}</div>`:''}${f?dlrRow(k):''}${nt?`<div class="cnote" data-cm="${esc(k.code)}">« ${esc(nt)} »</div>`:''}<div class="cedit" data-ce="${esc(k.code)}" hidden><input type="text" maxlength="300" placeholder="Ton commentaire (charge, sensation, douleur…)" value="${esc(nt)}"><button data-cs="${esc(k.code)}">OK</button></div>${consignes(k)}</li>`};
+/* groupes « ▸ » écrits sur la page : 2 exercices ou plus = un groupe qui s'ouvre ; 1 seul = affiché comme un exercice normal */
+const BLOPEN=new Set();
+const liste=s=>{const B=s.blocs||[],T=s.taches,h=[];for(let i=0;i<T.length;){const b=T[i].bl;if(b==null||!B[b]){h.push(li(T[i]));i++;continue}
+  let j=i;while(j<T.length&&T[j].bl===b)j++;const g=T.slice(i,j);i=j;if(g.length===1){h.push(li(g[0]));continue}
+  const nf=g.filter(t=>D.fait.includes(t.code)).length,key=cur+'|'+b;
+  h.push(`<li class="grp${nf===g.length?' done':''}"><details class="bloc" data-bk="${esc(key)}"${BLOPEN.has(key)?' open':''}><summary><span class="bn">${esc(B[b].nom)}</span><span class="bm">${nf} / ${g.length}</span></summary><ul class="tasks sub">${g.map(li).join('')}</ul></details></li>`)}
+  return h.join('')};
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('bloc'))d.open?BLOPEN.add(d.dataset.bk):BLOPEN.delete(d.dataset.bk)},true);
 const consignes=k=>{const v=k.drive||k.video;if(!k.consignes.length&&!v)return'';
   return `<details data-v="${esc(k.video||'')}" data-g="${esc(k.drive||'')}"><summary>Consignes${v?' + vidéo':''}</summary>${k.consignes.length?`<ul>${k.consignes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${v?'<div class="vslot"></div>':''}</details>`};
 /* vidéo chargée seulement à l'ouverture (économise les données mobiles) : Drive d'abord, sinon YouTube */
