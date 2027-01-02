@@ -34,7 +34,7 @@ document.body.appendChild(d);document.getElementById('__lien').appendChild(docum
 /* anciens téléphones (sans light-dark()) : mêmes couleurs,choisies par le thème du téléphone */
 @supports not (color:light-dark(#000,#fff)){:root{--bg:#EEEBE4;--ink:#1E2421;--mut:#5b6b64;--line:#d6d2c7;--card:#f7f5f0;--acc2:#3f6e4b}@media(prefers-color-scheme:dark){:root{--bg:#0b211a;--ink:#EEEBE4;--mut:#9aa8a2;--line:#24443a;--card:#12362b;--acc2:#C8F051}}:root[data-theme=light]{--bg:#EEEBE4;--ink:#1E2421;--mut:#5b6b64;--line:#d6d2c7;--card:#f7f5f0;--acc2:#3f6e4b}:root[data-theme=dark]{--bg:#0b211a;--ink:#EEEBE4;--mut:#9aa8a2;--line:#24443a;--card:#12362b;--acc2:#C8F051}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 h1,h2,h3,.big{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;line-height:1.05;margin:0;text-transform:uppercase}
 .wrap{max-width:560px;margin:0 auto}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -102,13 +102,14 @@ textarea{min-height:84px;resize:vertical}
 .tm .wrap{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
 .tph{display:none;text-align:center;font:800 clamp(30px,8vmin,64px)/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:6px 0 0}
 .tm.work .tph,.tm.rest .tph,.tm.prep .tph{display:block}
-.tm .big{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tm .big{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #tClock{display:inline-block;font:800 96px/1 "Barlow Condensed",Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tm.open .big{flex:none;padding:10px 0}
 .tlab{text-align:center;font-size:clamp(18px,5.5vmin,32px);font-weight:700;margin:4px 0 14px}
 .tbar{display:flex;gap:10px}
 .tbar button{min-height:64px;border-radius:16px;border:0;padding:0 12px;font:700 20px Inter,sans-serif}
 #tGo{flex:2}#tOpen{flex:1}
+#tTint{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 2px);pointer-events:none;z-index:0}
 .tred{position:absolute;z-index:1;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));width:56px;height:56px;border-radius:28px;border:0;padding:0;background:rgba(127,127,127,.22);color:inherit;display:grid;place-items:center}
 .go{background:#C8F051;color:#0F2E24}.sec2{background:#2c3036;color:#fff}
 .tm.run #tOpen,.tm.run .tpanel{display:none!important}
@@ -117,9 +118,9 @@ textarea{min-height:84px;resize:vertical}
 .tm.rest{background:#8EC5FF;color:#0D2740}.tm.rest .go{background:#0D2740;color:#8EC5FF}.tm.rest .sec2{background:rgba(13,39,64,.16);color:#0D2740}
 .tm.prep{background:#EEEBE4;color:#1E2421}.tm.prep .go{background:#1E2421;color:#EEEBE4}.tm.prep .sec2{background:rgba(30,36,33,.12);color:#1E2421}
 @media (orientation:landscape) and (max-height:520px){.tph{margin:0}.tlab{margin:0 0 8px}.tbar button{min-height:52px}}
-.tpill{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;height:56px;min-width:56px;padding:0 18px;border-radius:28px;border:0;background:#1E2421;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;gap:8px;font:700 20px Inter,sans-serif;font-variant-numeric:tabular-nums}
-.tpill.work{background:#0F2E24;color:#C8F051}.tpill.rest{background:#24425E;color:#8EC5FF}.tpill.idle{padding:0;width:56px}
-body.kb .tpill,body.nochrono .tpill{display:none}
+.tpill{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;height:52px;min-width:52px;padding:0 16px 0 12px;border-radius:26px;border:1.5px solid rgba(200,240,81,.55);background:#0F2E24;color:#C8F051;box-shadow:0 6px 18px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;gap:8px;font:700 19px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.tpill.work{background:#C8F051;color:#0F2E24;border-color:#C8F051}.tpill.rest{background:#8EC5FF;color:#0D2740;border-color:#8EC5FF}.tpill.idle{padding:0;width:52px}.tpill svg{flex:none}
+body.kb .tpill{display:none}
 .tpanel{display:none;padding-top:12px}
 .tm.open .tpanel{display:block}
 .tpanel .tbar button{min-height:48px;font-size:16px}
@@ -144,7 +145,8 @@ body.kb .tpill,body.nochrono .tpill{display:none}
 #lMsg{min-height:44px;margin-top:12px;font-size:14px}
 .dnote{gap:4px;flex-wrap:wrap;align-items:center}.dnote button{min-width:34px;padding:6px 0;border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:8px}.dnote button[aria-pressed=true]{border-color:#ff6b5e;color:#ff6b5e;font-weight:700}
 .dsp{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dday{border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:12px;padding:7px 0;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1;min-width:0}.dday small{font:500 11px Inter,sans-serif;color:var(--mut)}.dday b{font:700 18px Inter,sans-serif}.dday[aria-pressed=true]{border-color:var(--acc2);background:var(--acc2);color:var(--bg)}.dday[aria-pressed=true] small{color:var(--bg)}.dsph{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}.dsph label{display:flex;align-items:center;gap:6px;font-size:14px}.dsph label[hidden],.dtxt[hidden]{display:none}.dsw{position:relative;display:inline-block}.dsw::after{content:'▾';position:absolute;right:9px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--mut);font-size:12px}.dsel,.dtxt{-webkit-appearance:none;appearance:none;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;font:15px Inter,sans-serif;margin:0;box-shadow:none}.dsel{padding:6px 26px 6px 10px;width:auto}.dtxt{padding:8px 10px;width:100%}.dtxt::placeholder{color:var(--mut)}.dseg{display:inline-flex;flex:0 0 auto;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}.dseg button{background:transparent;color:inherit;border:0;padding:7px 10px;font:600 13px Inter,sans-serif;white-space:nowrap}.dseg button+button{border-left:1.5px solid var(--line)}.dseg button[aria-pressed=true]{background:var(--acc2);color:var(--bg)}.dspw{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.dspw>span:first-child{flex:1 0 100%}
-.part{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.85;margin-top:10px}.part input{width:auto;margin:0}.calb{padding:10px 16px 0}.calc{border:1px solid var(--acc2);border-radius:14px;padding:10px 12px}.calline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}.calline span{flex:1 1 140px}.calline .dbtn{text-decoration:none}
+.part{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.85;margin-top:10px}.part input{width:auto;margin:0}.calb{padding:10px 16px 0}.calc{border:1px solid var(--acc2);border-radius:14px;padding:10px 12px}.calline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.dspA{border:2px solid var(--acc2);border-radius:14px;padding:14px 16px}.dspA .dspK{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2);font-weight:700}.dspA .dspT{margin:4px 0 0;font-size:19px}.calline span{flex:1 1 140px}.calline .dbtn{text-decoration:none}
 .pbtn,.sbtn,.lk,.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;font:600 14px Inter,sans-serif;line-height:1.15;text-decoration:none;white-space:nowrap;width:auto;margin:0;cursor:pointer}
 .pbtn{border:0;background:var(--acc2);color:var(--bg);font-weight:700}.sbtn,.lk,.dbtn{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
 .outw{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:22px 0 6px}
@@ -255,9 +257,8 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
 
 <main class="wrap">
 <div class="view" id="vSeance">
-  <div class="other" id="other" hidden></div>
-  <section class="sec calb" id="hBan" hidden></section>
   <section class="sec calb" id="dspBan" hidden></section>
+  <div class="other" id="other" hidden></div>
   <section class="sec" id="repBan" hidden></section>
   <section class="sec" id="lendemain" hidden></section>
   <section class="sec" id="retourBox" hidden></section>
@@ -300,7 +301,7 @@ details.droits{margin-top:22px;font-size:13px;color:var(--mut)}details.droits su
 <p class="foot"><button class="lk" id="notif" hidden>Activer les notifications</button> <button class="lk" id="inst" hidden>Installer l'appli</button></p>
 </main>
 
-<button class="tpill idle" id="tPill" aria-label="Ouvrir le chrono">⏱</button>
+<button class="tpill idle" id="tPill" aria-label="Ouvrir le chrono"></button>
 <div class="tm" id="tm" role="dialog" aria-label="Chrono"><button class="tred" id="tRed" aria-label="Réduire le chrono" title="Réduire"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="wrap">
   <div class="tph" id="tPh" aria-live="assertive"></div>
   <div class="big"><span id="tClock">00:00</span></div>
@@ -334,8 +335,12 @@ const loc=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const parse=j=>new Date(j+'T12:00:00');
 const IS_GAS=typeof google!=='undefined'&&!!google.script,API_URL=(window.CONFIG||{}).API_URL||'',IS_DEMO=!IS_GAS&&!API_URL;
 let tok='';try{tok=localStorage.getItem('coach-tok')||''}catch(e){}
-if('scrollRestoration' in history)history.scrollRestoration='manual'; // l'appli s'ouvre toujours en haut, sur la séance du jour
+if('scrollRestoration' in history)history.scrollRestoration='manual'; // la position est remise par l'appli elle-même (ci-dessous)
 let cur=loc(new Date()),D=null,draft={},view='';
+/* rechargée, l'appli rouvre au même endroit : même onglet, même jour, mêmes groupes ouverts, même position. Rouverte un autre jour : même onglet, mais le jour d'aujourd'hui (pas de coche sur la veille par erreur) */
+let placeY=null,placeJusqua=0;const PLACE='coach-place';
+function garderPlace(){try{localStorage.setItem(PLACE,JSON.stringify({view,cur,y:Math.round(scrollY),open:[...BLOPEN],jour:loc(new Date())}))}catch(e){}}
+function remettrePlace(){if(placeY==null||Date.now()>placeJusqua)return;const y=placeY;requestAnimationFrame(()=>scrollTo(0,y))}
 
 /* ===== démo : même API que le serveur, données sur ce téléphone ===== */
 const DEMO=(()=>{
@@ -384,9 +389,9 @@ const DEMO=(()=>{
       s.pts.g.forEach(g=>{const r=g.codes.filter(c=>st.fait[d+'|'+c]).length/g.codes.length;T+=g.w;G+=r+1e-9>=.75?g.w:g.w*r});tot+=T;if(!passe)continue;perdu+=T-G;pa++;if(f>=n)co++;if(!f)ma++}
     return{score:tot?Math.max(0,Math.round(100*(1-perdu/tot))):100,perdus:Math.round(perdu*10)/10,total:tot,mois:MOIS[m]+' '+y,rouge:80,passees:pa,completes:co,manquees:ma}};
   const score=j=>sm(j).score;
-  // démo : disponibilités (semaine prochaine jusqu'à vendredi 12 h, + 4 semaines)
-  const dspD=()=>{const l0=add(AUJ,-((parse(AUJ).getDay()+6)%7)),l=add(l0,7),lim=add(l0,4)+' 12',S=st.dsp||{},av={},p=Object.keys(S).filter(x=>x<l).sort().pop();if(p)Object.keys(S[p].j).forEach(d=>av[parse(d).getDay()]=S[p].j[d]);
-    return{semaine:l,limite:lim,jours:S[l]?S[l].j:null,le:S[l]?S[l].le:'',avant:av,
+  // démo : disponibilités (semaine prochaine jusqu'à ce que le coach ouvre la semaine, ici st.ouv ; + 4 semaines)
+  const dspD=()=>{const l0=add(AUJ,-((parse(AUJ).getDay()+6)%7)),l=add(l0,7),S=st.dsp||{},av={},p=Object.keys(S).filter(x=>x<l).sort().pop();if(p)Object.keys(S[p].j).forEach(d=>av[parse(d).getDay()]=S[p].j[d]);
+    return{semaine:l,limite:'',ferme:st.ouv===l,jours:S[l]?S[l].j:null,le:S[l]?S[l].le:'',avant:av,
       semaines:[1,2,3,4].map(i=>{const w=add(l,7*i),x=(st.dspS||{})[w]||{};return{lundi:w,n:x.n||'',m:x.m||''}})}};
   const DEMO_API={
     demanderCode:m=>({ok:true,msg:'Si cet email est inscrit, tu reçois un code dans 1 minute. (Démo : 123456)'}),
@@ -400,7 +405,7 @@ const DEMO=(()=>{
     getJour:(t,date)=>{if(t!=='demo-lea')return{deconnecte:true};
       if(!date||date>DIM)date=AUJ;if(date<START)date=START;const l=add(date,-((parse(date).getDay()+6)%7));
       const sem=[...Array(7)].map((_,i)=>{const d=add(l,i),s=seance(d);return{date:d,code:s?s.code:'',titre:s?s.titre:'',type:s?s.type:'repos',duree:s?s.duree||'':'',fait:s?s.taches.filter(x=>st.fait[d+'|'+x.code]).length+(st.bil[d]?1:0):0,total:s?s.taches.length+1:0}});
-      st.notes=st.notes||{};const hsem=(lu)=>{const S=st.hs||{},p=Object.keys(S).filter(x=>x<lu).sort().pop(),av={};if(p)Object.keys(S[p]).forEach(d=>av[parse(d).getDay()]=S[p][d]);const w=(st.dsp||{})[lu],dispo={};if(w)Object.keys(w.j).forEach(k=>{if(/^\d/.test(w.j[k]))dispo[k]=w.j[k]});return{semaine:lu,choisies:S[lu]||null,avant:av,suivanteChoisie:!!S[add(lu,7)],dispo}};return{heures:hsem(l),retour:date===AUJ&&!st.retour?{jour:AUJ}:null,email:'lea@exemple.fr',notes:Object.keys(st.notes).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.notes[k],o),{}),reponse:((st.rep||{})[date]&&((st.replu=st.replu||{})[date]=1,save()),(st.rep||{})[date]||''),nouvellesReponses:Object.keys(st.rep||{}).filter(d=>st.rep[d]&&d!==date&&!(st.replu||{})[d]).sort(),dernier:(()=>{const o={},sd=seance(date);if(!sd)return o;const w=new Set(sd.taches.map(t=>t.code));for(let i=1;i<=60&&w.size;i++){const j=add(date,-i),s=seance(j);if(!s)continue;s.taches.forEach(t=>{const k=j+'|'+t.code;if(!w.has(t.code))return;const r=(st.rpes||{})[k],n=(st.notes||{})[k]||'';if(!st.fait[k]&&r==null&&!n)return;o[t.code.toLowerCase()]={date:j,dose:t.dose||'',rpe:r==null?'':r,note:n,douleur:(st.dlr||{})[k]||''};w.delete(t.code)})}return o})(),lendemain:(()=>{for(let i=1;i<=3;i++){const j=add(AUJ,-i);if((st.fait&&Object.keys(st.fait).some(k=>k.startsWith(j+'|')&&st.fait[k]))||st.bil[j])return(st.dlr||{})[j+'|_lendemain']?null:j}return null})(),douleurs:Object.keys(st.dlr||{}).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.dlr[k],o),{}),rpes:Object.keys(st.rpes||{}).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.rpes[k],o),{}),sm:sm(),auj:AUJ,reposEntraine:!!(st.repos&&st.repos[date]),prenom:'Léa',signature:'Grimpe constant, progresse vraiment.',date,seance:seance(date),semaine:sem,fait:Object.keys(st.fait).filter(k=>k.startsWith(date+'|')&&st.fait[k]).map(k=>k.split('|')[1]),bilan:st.bil[date]||null,score:sm().score,dispoDemande:(x=>x.jours?'':x.semaine+'|'+x.limite)(dspD()),version:VERSION_PAGE,seuils:{gene:3,alerte:5}}},
+      st.notes=st.notes||{};const hsem=(lu)=>{const S=st.hs||{},p=Object.keys(S).filter(x=>x<lu).sort().pop(),av={};if(p)Object.keys(S[p]).forEach(d=>av[parse(d).getDay()]=S[p][d]);const w=(st.dsp||{})[lu],dispo={};if(w)Object.keys(w.j).forEach(k=>{if(/^\d/.test(w.j[k]))dispo[k]=w.j[k]});return{semaine:lu,choisies:S[lu]||null,avant:av,suivanteChoisie:!!S[add(lu,7)],dispo}};return{dispoDemande:(()=>{const x=dspD();return x.jours||x.ferme?'':x.semaine+'|'})(),heures:hsem(l),retour:date===AUJ&&!st.retour?{jour:AUJ}:null,email:'lea@exemple.fr',notes:Object.keys(st.notes).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.notes[k],o),{}),reponse:((st.rep||{})[date]&&((st.replu=st.replu||{})[date]=1,save()),(st.rep||{})[date]||''),nouvellesReponses:Object.keys(st.rep||{}).filter(d=>st.rep[d]&&d!==date&&!(st.replu||{})[d]).sort(),dernier:(()=>{const o={},sd=seance(date);if(!sd)return o;const w=new Set(sd.taches.map(t=>t.code));for(let i=1;i<=60&&w.size;i++){const j=add(date,-i),s=seance(j);if(!s)continue;s.taches.forEach(t=>{const k=j+'|'+t.code;if(!w.has(t.code))return;const r=(st.rpes||{})[k],n=(st.notes||{})[k]||'';if(!st.fait[k]&&r==null&&!n)return;o[t.code.toLowerCase()]={date:j,dose:t.dose||'',rpe:r==null?'':r,note:n,douleur:(st.dlr||{})[k]||''};w.delete(t.code)})}return o})(),lendemain:(()=>{for(let i=1;i<=3;i++){const j=add(AUJ,-i);if((st.fait&&Object.keys(st.fait).some(k=>k.startsWith(j+'|')&&st.fait[k]))||st.bil[j])return(st.dlr||{})[j+'|_lendemain']?null:j}return null})(),douleurs:Object.keys(st.dlr||{}).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.dlr[k],o),{}),rpes:Object.keys(st.rpes||{}).filter(k=>k.startsWith(date+'|')).reduce((o,k)=>(o[k.split('|')[1]]=st.rpes[k],o),{}),sm:sm(),auj:AUJ,reposEntraine:!!(st.repos&&st.repos[date]),prenom:'Léa',signature:'Grimpe constant, progresse vraiment.',date,seance:seance(date),semaine:sem,fait:Object.keys(st.fait).filter(k=>k.startsWith(date+'|')&&st.fait[k]).map(k=>k.split('|')[1]),bilan:st.bil[date]||null,score:sm().score,dispoDemande:(x=>x.jours||x.ferme?'':x.semaine+'|')(dspD()),version:VERSION_PAGE,seuils:{gene:3,alerte:5}}},
     getProfil:()=>DEMO_API._getProfil(),
     _getProfil:()=>{const T=(d,q,t,r,c)=>({date:d,qualite:q,test:t,resultat:r,cote:c,repere:q==='Force doigts'?'124 %PC':q==='Force tirage'?'127 %PC':''}),d2=add(START,14);
       const hist=[];for(let d=parse(START);loc(d)<=AUJ;d.setMonth(d.getMonth()+1,1)){const s=sm(loc(d));hist.push({mois:s.mois,score:s.score,enCours:loc(d).slice(0,7)===AUJ.slice(0,7)})}
@@ -416,13 +421,13 @@ const DEMO=(()=>{
     cocher:(t,d,c,e,f)=>{st.fait[d+'|'+e]=f;save();return{ok:true}},
     envoyerBilan:(t,d,c,b)=>{st.bil[d]={rpe:b.rpe,douleur:b.douleur,duree:b.duree,commentaire:b.commentaire,zone:b.zone||''};save();return{ok:true}},
 
-    envoyerDispos:(t,l,j,sem)=>{const d=dspD(),n=new Date(),now=loc(n)+' '+String(n.getHours()).padStart(2,'0'),ferme=now>=d.limite;if(ferme)return{erreur:'C\'est fermé : ton coach prépare ta semaine. Si quelque chose change, préviens-le directement.',ferme:true};if(l!==d.semaine)return{erreur:'Semaine non prévue.'};
+    envoyerDispos:(t,l,j,sem)=>{const d=dspD();if(d.ferme)return{erreur:'C\'est fermé : ton coach a déjà préparé ta semaine. Un changement ? Écris-lui directement.',ferme:true};if(l!==d.semaine)return{erreur:'Semaine non prévue.'};
     st.dsp=st.dsp||{};st.dsp[l]={j:j,le:AUJ};st.dspS=Object.assign(st.dspS||{},sem||{});save();return{ok:true,jours:j,semaines:sem}}
   };
   return DEMO_API;
 })();
 const OFF={erreur:'Pas de réseau. Réessaie quand tu captes.',horsLigne:true};
-const VERSION_PAGE='2027-01-02e'; // à changer en même temps que VERSION_ dans Code.gs
+const VERSION_PAGE='2027-01-02h'; // à changer en même temps que VERSION_ dans Code.gs
 const SKEL='<div class="sk"></div><div class="sk" style="width:70%"></div><div class="sk sk2"></div><div class="sk sk2"></div><div class="sk sk2"></div>';
 const api0=(fn,...a)=>IS_DEMO?new Promise(r=>setTimeout(()=>r(DEMO[fn](...a)),150))
   :IS_GAS?new Promise(res=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>res(String(e&&e.message||e).match(/network|réseau|NetworkError/i)?OFF:{erreur:'Erreur serveur : '+(e&&e.message||e)}))[fn](...a))
@@ -453,7 +458,7 @@ function tabs(){
   $('#tabs').innerHTML=[['seance','Séance'],['data','Tes données']].map(([k,v])=>`<button data-v="${k}" aria-pressed="${view===k}">${v}</button>`).join('')}
 function go(v){view=v;
   $('#vSeance').hidden=v!=='seance';$('#vData').hidden=v!=='data';
-  document.body.classList.toggle('nochrono',v!=='seance');if(v!=='seance'&&$('#tm').classList.contains('full'))plein(false);tabs();
+  tabs();garderPlace();if(document.body.classList.contains('tfull'))plein(false); // changer d'onglet réduit le chrono en pastille (il continue)
   if(v==='data')loadProfil();
 }
 function show(r){
@@ -461,7 +466,7 @@ function show(r){
   $('#hello').innerHTML=(D.signature?'<span class="tag">'+esc(D.signature)+'</span>':'')+'Salut '+esc(String(D.prenom||'').trim().split(/\s+/)[0]);
   $('#ver').innerHTML='version '+esc(VERSION_PAGE)+(D.version&&D.version!==VERSION_PAGE?` · <b style="color:#ff6b5e">serveur ${esc(D.version)} : la page et le serveur ne sont pas à la même version</b>`:'');
   try{render()}catch(e){showErr('Erreur d\'affichage : '+e.message+'. Fais une capture pour ton coach.');return}
-  go(view||'seance');
+  go(view||'seance');remettrePlace();
 }
 /* date et heure : toujours celles du téléphone. Un nouveau jour (minuit, ou appli rouverte le lendemain) recharge la séance du jour */
 let SEM='',jourVu=loc(new Date());
@@ -514,60 +519,13 @@ function renderLendemain(){const el=$('#lendemain'),j=D.lendemain;if(!j||D.date!
 /* retour de la semaine : une question, une fois par semaine, facile à passer */
 function renderRetour(){const el=$('#retourBox'),x=D.retour;if(!x||D.date!==D.auj){el.hidden=true;return}el.hidden=false;
   el.innerHTML=`<div class="lcard"><b>Ton retour de la semaine</b><p class="hint" style="margin:4px 0 8px">L'appli et tes exercices : ce qui marche, ce qui coince ? Ton coach le lit avant de préparer ta semaine.</p><textarea id="retTxt" rows="3" maxlength="2000" style="width:100%"></textarea><div class="drow" style="padding:8px 0 0"><button class="pbtn" data-ret="envoyer">Envoyer</button><button class="dbtn" data-ret="passer">Pas cette semaine</button></div></div>`}
-/* Agenda : chaque semaine, la personne dit à quelle heure elle prévoit de s'entraîner (proposé d'après la semaine d'avant, vu par le coach),
-   puis ajoute ses séances à l'agenda du téléphone en une touche (fichier .ics servi par le serveur). Séparable du reste. */
-let calEdit=false;
-/* Une ligne « Tes dispos pour la semaine du … ? » pour qui n'a pas répondu, jusqu'à la limite ; jamais en même temps que la question des heures */
-let calQuestion=false;
-function renderDspBan(){const b=$('#dspBan');if(!b)return;const q=String((D&&D.dispoDemande)||'').split('|'),l=q[0],lim=q[1]||'';
-  b.hidden=!(l&&lim&&!calQuestion&&D.date===loc(new Date())&&maintenant()<lim);if(b.hidden){b.innerHTML='';return}
-  b.innerHTML=`<div class="calc calline"><span>🗓️ Tes dispos du ${esc(semTxt(l))} ?</span><button class="pbtn" id="dspGo">Répondre</button></div>`;
+/* « Tes jours » : tant que la personne n'a pas donné ses dispos de la semaine prochaine, c'est la première chose sur Séance (obligatoire, pas de « plus tard »).
+   Elle disparaît une fois envoyées ; on les voit et les change ensuite dans Tes données, jusqu'à ce que le coach ouvre la semaine. */
+function renderDspBan(){const b=$('#dspBan');if(!b)return;const l=String((D&&D.dispoDemande)||'').split('|')[0];
+  b.hidden=!l||!!LS.get('coach-dsp-ok-'+l,0);if(b.hidden){b.innerHTML='';return}
+  b.innerHTML=`<div class="dspA"><p class="dspK">À remplir</p><p class="dspT"><b>Tes jours du ${esc(semTxt(l))}</b></p><p class="hint" style="margin:4px 0 12px">Dis à ton coach quels jours tu peux t'entraîner : il prépare ta semaine avec ça.</p><button class="pbtn" id="dspGo">Remplir mes jours</button></div>`;
   $('#dspGo').onclick=()=>{DSP_EDIT=true;window._toDsp=1;go('data');if(PROF)showProfil(PROF)}}
-/* Règle : une demande à remplir n'apparaît sur Séance que sous forme d'une petite ligne, qui disparaît dès qu'on l'a touchée ou remplie ; on change ensuite dans Tes données.
-   Heures : ligne jusqu'au mardi soir, retirée pour la semaine au premier toucher. Une seule ligne à la fois : les heures d'abord, puis les dispos. */
-function renderHBan(){const b=$('#hBan');if(!b)return false;const R=jourRef(),auj=loc(new Date());let ok=false,lun='';
-  if(R&&D&&D.date===auj){const Hs=R.heures||{};lun=Hs.semaine||R.semaine[0].date;ok=auj<=plusJ(lun,1)&&!Hs.choisies&&!LS.get('coach-hban-'+lun,0)&&(R.semaine||[]).some(x=>x.code&&x.date>=auj)}
-  b.hidden=!ok;if(!ok){b.innerHTML='';return false}
-  b.innerHTML=`<div class="calc calline"><span>📅 Tes heures du ${esc(semTxt(lun))} ?</span><button class="pbtn" id="hGo">Choisir</button></div>`;
-  $('#hGo').onclick=()=>{LS.set('coach-hban-'+lun,1);calEdit=true;b.hidden=true;calQuestion=false;renderDspBan();window._toDsp=1;go('data');if(PROF)showProfil(PROF)};return true}
-function renderCal(){calQuestion=renderHBan();renderDspBan()}
-/* Heures de la semaine (Tes données seulement) : à choisir ou changer jusqu'au mardi soir, puis verrouillées.
-   L'ajout à l'agenda reste possible toute la semaine. Le dimanche soir, quand la semaine suivante est ouverte, c'est elle qui est proposée. */
-function jourRef(){const auj=loc(new Date()),x=parse(auj);x.setDate(x.getDate()-(x.getDay()+6)%7);const l=loc(x),ouverte=x&&parse(auj).getDay()===0&&D&&(D.futurOk||(D.limite||'')>=plusJ(l,7)),ref=ouverte?plusJ(l,7):l;
-  const lun0=o=>o&&o.semaine&&o.semaine[0]?o.semaine[0].date:'';if(lun0(D)===ref)return D;
-  for(let i=0;i<7;i++){const o=LS.get('coach-jour-'+plusJ(ref,i),null);if(lun0(o)===ref)return o}return null}
-/* Les heures de la semaine : une ligne de la carte « Tes disponibilités » (Tes données), jamais un bloc sur Séance */
-function calEtat(){const R=jourRef(),auj=loc(new Date()),base=API_URL||(R&&R.exec)||(D&&D.exec)||(IS_DEMO?'#demo':'');
-  if(!R||!base||!R.semaine||!R.semaine[0])return null;
-  const Hs=R.heures||{},lun=Hs.semaine||R.semaine[0].date,modif=auj<=plusJ(lun,1),fut=R.semaine.filter(x=>x.code&&x.date>=auj);
-  if(!fut.length)return null;
-  const ch=Hs.choisies,deja=LS.get('coach-cal',{}),k=x=>x.date+'|'+x.code,wd=x=>parse(x.date).getDay(),hr=x=>(ch&&ch[x.date])||(Hs.dispo||{})[x.date]||(Hs.avant||{})[wd(x)]||'18:00';
-  const NOMT={grimpe:'Grimpe',renfo:'Renfo',mobilite:'Mobilité'},tit=x=>x.titre||NOMT[x.type]||'Séance',app=IS_GAS?'':location.origin+location.pathname;
-  const ics=(l,h)=>base+'?ics=1&ev='+encodeURIComponent(JSON.stringify(l.map(x=>[x.date,h(x),+x.duree||60,tit(x)])))+(app?'&l='+encodeURIComponent(app):'');
-  const jr=x=>{const d=parse(x.date);return JOURS[d.getDay()].slice(0,3).toLowerCase()+' '+d.getDate()};
-  return {R,Hs,lun,modif,fut,ch,deja,k,hr,tit,ics,jr,reste:fut.filter(x=>!deja[k(x)])}}
-function calRowHTML(E){const {lun,modif,fut,ch,deja,k,hr,tit,ics,jr,reste,Hs}=E,tt=`<b>Tes heures</b> · ${esc(semTxt(lun))}`;
-  const add=reste.length?`<a class="pbtn" id="calAdd" href="${esc(ics(reste,hr))}" target="_blank" rel="noopener">Ajouter à mon agenda</a>`:'';
-  if(calEdit&&modif)return `<div class="dopen"><p style="margin:0">${tt}</p><p class="hint" style="margin:2px 0 6px">À quelle heure tu prévois de t'entraîner ? ${ch?'':Object.keys(Hs.avant||{}).length||Object.keys(Hs.dispo||{}).length?'Proposé d\'après tes réponses : change ce qui ne va pas. ':''}Tu peux les changer jusqu'à mardi soir.</p>
-    ${fut.map(x=>`<label class="calr"><span>${esc(jr(x))} · ${esc(tit(x))}${deja[k(x)]?' <small class="hint">(déjà dans ton agenda : déplace-la là-bas aussi)</small>':''}</span><input type="time" step="900" data-d="${x.date}" value="${esc(hr(x))}"></label>`).join('')}
-    <div class="dbts" style="padding-top:10px">${reste.length?`<a class="pbtn" id="calGo" href="#" target="_blank" rel="noopener">Valider et ajouter à mon agenda</a><button class="sbtn" id="calOk">Valider sans agenda</button>`:`<button class="pbtn" id="calOk">Valider</button>`}<button class="sbtn" id="calNo">Annuler</button></div>${reste.length?'<p class="hint" style="margin-top:8px">Ton téléphone te propose d\'ajouter tes séances : touche « Ajouter » (iPhone : « Tout ajouter »). Une heure change ensuite ? Déplace-la aussi dans ton agenda.</p>':''}</div>`;
-  if(calEdit)return `<div class="dopen"><p style="margin:0 0 4px">${tt}</p>${fut.map(x=>`<div class="calv"><span>${esc(jr(x))} · ${esc(tit(x))}</span><b>${esc(hr(x))}</b></div>`).join('')}<p class="hint" style="margin:2px 0 8px">${ch?'':'Heures proposées. '}Fixées depuis mardi soir : un changement ? Écris à ton coach.</p><div class="dbts">${add}<button class="sbtn" id="calNo">Fermer</button></div></div>`;
-  const etat=!ch&&modif?'à choisir avant mardi soir':(ch?'choisies ✓':'proposées')+(reste.length?'':' · dans ton agenda ✓');
-  return `<div class="drw"><div>📅 ${tt}<span class="hint">${etat}</span></div><div class="dbts">${!ch&&modif?'<button class="pbtn" id="calEd">Choisir</button>':add+`<button class="sbtn" id="calEd">${modif?'Changer':'Voir'}</button>`}</div></div>`}
-function bindCal(){const el=$('#calBox');if(!el)return;const E=calEtat();if(!E)return;const {R,Hs,lun,ch,k,hr,ics,reste}=E;
-  const marquer=l=>{const d=LS.get('coach-cal',{});l.forEach(x=>d[k(x)]=1);const vieux=loc(new Date(Date.now()-30*864e5));Object.keys(d).forEach(x=>{if(x.slice(0,10)<vieux)delete d[x]});LS.set('coach-cal',d)};
-  const sauver=n=>{Hs.choisies=n;R.heures=Hs;(R.semaine||[]).forEach(x=>{const c=LS.get('coach-jour-'+x.date,null);if(c&&c.heures){c.heures.choisies=n;LS.set('coach-jour-'+x.date,c)}});
-    if(D&&D!==R&&D.heures&&D.semaine&&D.semaine[0]&&D.semaine[0].date===lun)D.heures.choisies=n;
-    envoyer('planifierHeures',tok,lun,n).then(r=>{if(r&&r.erreur)showErr(r.erreur)},()=>{})};
-  const fin=()=>{renderCal();if(PROF)showProfil(PROF)};
-  const lu=()=>{const n=Object.assign({},ch||{});el.querySelectorAll('input[data-d]').forEach(i=>{if(/^\d{1,2}:\d{2}$/.test(i.value))n[i.dataset.d]=i.value});return n};
-  const g=$('#calGo');if(g){const maj=()=>{const n=lu();g.href=ics(reste,x=>n[x.date]||hr(x))};maj();el.querySelectorAll('input[data-d]').forEach(i=>i.addEventListener('input',maj));
-    g.addEventListener('click',()=>{maj();const n=lu();marquer(reste);calEdit=false;sauver(n);setTimeout(fin,600)})}
-  if($('#calOk'))$('#calOk').onclick=()=>{const n=lu();calEdit=false;sauver(n);fin()};
-  if($('#calNo'))$('#calNo').onclick=()=>{calEdit=false;fin()};
-  if($('#calAdd'))$('#calAdd').addEventListener('click',()=>{marquer(reste);setTimeout(fin,600)});
-  if($('#calEd'))$('#calEd').onclick=()=>{calEdit=true;fin()};
-}
+function renderCal(){renderDspBan()}
 function render(){
   const d=parse(D.date);cur=D.date;
   renderLendemain();renderRetour();renderCal();
@@ -610,12 +568,17 @@ const pctJour=(s,fait,bil)=>{const P=s.pts;if(!P){const n=s.taches.length+1;retu
 const li=k=>{const f=D.fait.includes(k.code),nt=(D.notes||{})[k.code]||'',rp=(D.rpes||{})[k.code];return `<li class="task${f?' done':''}"><div class="trow"><div class="tx" style="padding-left:6px"><div class="tt">${esc(k.nom)}</div><div class="ts">${esc(k.dose)}${k.effort?` · <b>vise ${esc(k.effort)}/10</b>`:''}</div>${derRow(k)}</div><button class="tbtn" data-cm="${esc(k.code)}" aria-label="Commenter cet exercice" title="Commenter">${nt?'<svg width="20" height="20" viewBox="0 0 24 24" fill="#5F8F6B"><path d="M4 4h16v12H8l-4 4z"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg>'}</button><button class="tbtn chk" data-k="${esc(k.code)}" aria-pressed="${f}" aria-label="Marquer fait : ${esc(k.nom)}" title="Fait">${f?'<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#5F8F6B"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg>'}</button></div>${k.rpe&&f?`<div class="rrow" role="group" aria-label="RPE de ${esc(k.nom)}"><span>RPE</span>${[...Array(11)].map((_,j)=>`<button data-rx="${esc(k.code)}" data-rv="${j}" aria-pressed="${rp===j}">${j}</button>`).join('')}</div>`:''}${f?dlrRow(k):''}${nt?`<div class="cnote" data-cm="${esc(k.code)}">« ${esc(nt)} »</div>`:''}<div class="cedit" data-ce="${esc(k.code)}" hidden><input type="text" maxlength="300" placeholder="Ton commentaire (charge, sensation, douleur…)" value="${esc(nt)}"><button data-cs="${esc(k.code)}">OK</button></div>${consignes(k)}</li>`};
 /* groupes « ▸ » écrits sur la page : 2 exercices ou plus = un groupe qui s'ouvre ; 1 seul = affiché comme un exercice normal */
 const BLOPEN=new Set();
+(function(){let p=null;try{p=JSON.parse(localStorage.getItem(PLACE)||'null')}catch(e){}if(!p)return;if(p.view==='seance'||p.view==='data')view=p.view;
+  if(p.jour===loc(new Date())){if(p.cur)cur=p.cur;(p.open||[]).forEach(k=>BLOPEN.add(k));placeY=+p.y||0;placeJusqua=Date.now()+8000}})();
+['touchstart','wheel','keydown'].forEach(t=>addEventListener(t,()=>{placeY=null},{passive:true})); // dès que tu bouges la page, elle ne se replace plus
+let placeT=0;addEventListener('scroll',()=>{clearTimeout(placeT);placeT=setTimeout(garderPlace,250)},{passive:true});addEventListener('pagehide',garderPlace);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')garderPlace()});
 const liste=s=>{const B=s.blocs||[],T=s.taches,h=[];for(let i=0;i<T.length;){const b=T[i].bl;if(b==null||!B[b]){h.push(li(T[i]));i++;continue}
   let j=i;while(j<T.length&&T[j].bl===b)j++;const g=T.slice(i,j);i=j;if(g.length===1){h.push(li(g[0]));continue}
   const nf=g.filter(t=>D.fait.includes(t.code)).length,key=cur+'|'+b;
   h.push(`<li class="grp${nf===g.length?' done':''}"><details class="bloc" data-bk="${esc(key)}"${BLOPEN.has(key)?' open':''}><summary><span class="bn">${esc(B[b].nom)}</span><span class="bm">${nf} / ${g.length}</span></summary><ul class="tasks sub">${g.map(li).join('')}</ul></details></li>`)}
   return h.join('')};
-document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('bloc'))d.open?BLOPEN.add(d.dataset.bk):BLOPEN.delete(d.dataset.bk)},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('bloc')){d.open?BLOPEN.add(d.dataset.bk):BLOPEN.delete(d.dataset.bk);garderPlace()}},true);
 const consignes=k=>{const v=k.drive||k.video;if(!k.consignes.length&&!v)return'';
   return `<details data-v="${esc(k.video||'')}" data-g="${esc(k.drive||'')}"><summary>Consignes${v?' + vidéo':''}</summary>${k.consignes.length?`<ul>${k.consignes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${v?'<div class="vslot"></div>':''}</details>`};
 /* vidéo chargée seulement à l'ouverture (économise les données mobiles) : Drive d'abord, sinon YouTube */
@@ -712,32 +675,28 @@ const semTxt=l=>{const a=parse(l),b=parse(plusJ(l,6));return a.getMonth()===b.ge
 const semCourt=l=>{const a=parse(l),b=parse(plusJ(l,6));return a.getDate()+(a.getMonth()===b.getMonth()?'':' '+MC[a.getMonth()])+' au '+b.getDate()+' '+MC[b.getMonth()]};
 const joursTxt=(j,court)=>{const ks=Object.keys(j||{}).sort(),o=ks.filter(d=>j[d]!=='non'),n=ks.filter(d=>j[d]==='non');return (o.length?o.map(d=>jCourt(d)+(/^\d/.test(j[d])?' '+j[d]:'')).join(' · '):'aucun jour')+(n.length&&!court?` <span class="hint">(pas dispo : ${n.map(d=>jCourt(d).split(' ')[0]).join(', ')})</span>`:'')};
 const NIV={normal:'normale',peu:'peu dispo',non:'pas dispo'},MC=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-const maintenant=()=>{const n=new Date();return loc(n)+' '+String(n.getHours()).padStart(2,'0')};
-const limTxt=k=>{if(!k)return'';const d=parse(k.slice(0,10));return JOURS[d.getDay()].toLowerCase()+' '+d.getDate()+' '+MC[d.getMonth()]+' à '+(+k.slice(11,13))+' h'};
 /* Coaché·e : pas encore répondu → une ligne « Répondre » en haut de Tes données ; répondu → une ligne courte « Changer » sous l'objectif.
    Le formulaire ne s'ouvre qu'en touchant le bouton. Après la limite : la ligne courte reste, sans bouton ; pas de réponse → rien. */
 let DSP_EDIT=false,DSP_VOIR=false;
-/* Une seule carte « Tes disponibilités » : la ligne des heures de la semaine (si séances à venir) et la ligne des dispos de la semaine suivante.
-   Repliées : les dates et l'état seulement ; le détail s'ouvre avec Choisir / Répondre / Changer / Voir. En haut tant qu'il manque une réponse, sinon sous l'objectif. */
+/* La carte « Tes disponibilités » : les jours de la semaine prochaine (+ les 4 semaines d'après en gros). En haut tant qu'il manque la réponse, sinon sous l'objectif.
+   Modifiables jusqu'à ce que le coach ouvre la semaine (case « Ouverte ») ; ensuite on voit seulement. */
 function dispoHTML(r,place){const ds=r.dispos;
   const sm=ds?(ds.semaines||[]).filter(x=>x.n&&x.n!=='normal'):[],smTxt=sm.map(x=>`${esc(semCourt(x.lundi))} <b>${esc(NIV[x.n])}</b>${x.m?' ('+esc(x.m)+')':''}`).join(' · ');
-  let E=null;try{E=calEtat()}catch(e){}
-  const ouvert=!!ds&&!ds.ferme&&!!ds.limite&&maintenant()<ds.limite,rep=ds&&ds.jours,vD=!!ds&&(!!rep||ouvert),vH=!!E;
-  if(!vD&&!vH)return'';
-  const manque=(vH&&!E.ch&&E.modif)||(vD&&!rep&&ouvert);
-  if((manque?'haut':'bas')!==place)return'';
-  return `<h2 style="font-size:30px${place==='bas'?';margin-top:24px':''}">Tes disponibilités</h2><div class="scard dcard" id="dspCard">${vH?`<div id="calBox">${calRowHTML(E)}</div>`:''}${vD?dspRowHTML(ds,rep,ouvert,smTxt):''}</div>`}
-function dspRowHTML(ds,rep,ouvert,smTxt){const l=ds.semaine,tt=`<b>Tes dispos</b> · ${esc(semTxt(l))}`;
+  const ouvert=!!ds&&!ds.ferme,rep=ds&&ds.jours;
+  if(!ds||(!rep&&!ouvert))return'';
+  if((!rep&&ouvert?'haut':'bas')!==place)return'';
+  return `<h2 style="font-size:30px${place==='bas'?';margin-top:24px':''}">Tes disponibilités</h2><div class="scard dcard" id="dspCard">${dspRowHTML(ds,rep,ouvert,smTxt)}</div>`}
+function dspRowHTML(ds,rep,ouvert,smTxt){const l=ds.semaine,tt=`<b>Tes jours</b> · ${esc(semTxt(l))}`;
   if(!(DSP_EDIT&&ouvert)){
-    if(DSP_VOIR&&rep)return `<div class="dopen"><p style="margin:0 0 4px">${tt}</p><p style="margin:0 0 4px">${joursTxt(rep,1)}</p>${smTxt?`<p class="hint" style="margin:0 0 4px">${smTxt}</p>`:''}<p class="hint" style="margin:0 0 8px">${ouvert?'Modifiable jusqu\'à '+esc(limTxt(ds.limite))+'.':'Fermé : ton coach prépare ta semaine. Un imprévu ? Écris-lui.'}</p><div class="dbts">${ouvert?'<button class="pbtn" id="dspEdit">Changer</button>':''}<button class="sbtn" id="dspVoir">Fermer</button></div></div>`;
-    if(!rep)return `<div class="drw"><div>🗓️ ${tt}<span class="hint">à remplir avant ${esc(limTxt(ds.limite))}</span></div><div class="dbts"><button class="pbtn" id="dspEdit">Répondre</button></div></div>`;
+    if(DSP_VOIR&&rep)return `<div class="dopen"><p style="margin:0 0 4px">${tt}</p><p style="margin:0 0 4px">${joursTxt(rep,1)}</p>${smTxt?`<p class="hint" style="margin:0 0 4px">${smTxt}</p>`:''}<p class="hint" style="margin:0 0 8px">${ouvert?'Tu peux les changer jusqu\'à ce que ton coach ouvre ta semaine.':'Fermé : ton coach a préparé ta semaine. Un imprévu ? Écris-lui.'}</p><div class="dbts">${ouvert?'<button class="pbtn" id="dspEdit">Changer</button>':''}<button class="sbtn" id="dspVoir">Fermer</button></div></div>`;
+    if(!rep)return `<div class="drw"><div>🗓️ ${tt}<span class="hint">à remplir : ton coach prépare ta semaine avec ça</span></div><div class="dbts"><button class="pbtn" id="dspEdit">Remplir</button></div></div>`;
     return `<div class="drw"><div>🗓️ ${tt}<span class="hint" id="dspMsg">${esc(ds.envoye||'envoyées ✓')}</span></div><div class="dbts">${ouvert?'<button class="sbtn" id="dspEdit">Changer</button>':'<button class="sbtn" id="dspVoir">Voir</button>'}</div></div>`}
   const av=ds.avant||{},J={};
   for(let i=0;i<7;i++){const d=plusJ(l,i),wd=parse(d).getDay();J[d]=rep?(rep[d]||'non'):(av[wd]||'')}
   const pre=!rep&&Object.keys(av).length,H=[''];for(let h=6;h<=22;h++){H.push(String(h).padStart(2,'0')+':00');if(h<22)H.push(String(h).padStart(2,'0')+':30')}
   const hs=v=>{const o=H.indexOf(v)<0&&/^\d/.test(v)?H.concat([v]).sort():H;return o.map(x=>`<option value="${x}"${x===(/^\d/.test(v)?v:'')?' selected':''}>${x?x.replace(':00',' h').replace(':30',' h 30'):'heure ?'}</option>`).join('')};
-  return `<div class="dopen"><p style="margin:0 0 4px"><b>Tes dispos</b> · ${esc(semTxt(l))}${ds.annonce&&ds.annonce.n&&ds.annonce.n!=='normal'?` <span class="hint">(tu avais dit : ${esc(NIV[ds.annonce.n])}${ds.annonce.m?', '+esc(ds.annonce.m):''})</span>`:''}</p>
-    <p class="hint" style="margin:0 0 10px">Touche les jours où tu peux t'entraîner. L'heure est facultative. Avant ${esc(limTxt(ds.limite))} : c'est là que ton coach prépare ta semaine.${pre?' Proposé d\'après ta dernière réponse.':''}</p>
+  return `<div class="dopen"><p style="margin:0 0 4px"><b>Tes jours</b> · ${esc(semTxt(l))}${ds.annonce&&ds.annonce.n&&ds.annonce.n!=='normal'?` <span class="hint">(tu avais dit : ${esc(NIV[ds.annonce.n])}${ds.annonce.m?', '+esc(ds.annonce.m):''})</span>`:''}</p>
+    <p class="hint" style="margin:0 0 10px">Touche les jours où tu peux t'entraîner. L'heure est facultative. Tu peux changer jusqu'à ce que ton coach ouvre ta semaine.${pre?' Proposé d\'après ta dernière réponse.':''}</p>
     <div class="dsp">${Object.keys(J).map(d=>{const v=J[d],on=!!v&&v!=='non',x=parse(d);return `<button class="dday" data-dd="${d}" aria-pressed="${on}"><small>${JOURS[x.getDay()].slice(0,3).toLowerCase()}</small><b>${x.getDate()}</b></button>`}).join('')}</div>
     <div class="dsph">${Object.keys(J).map(d=>{const v=J[d],on=!!v&&v!=='non';return `<label data-dhl="${d}"${on?'':' hidden'}><span>${esc(jCourt(d))}</span><span class="dsw"><select class="dsel" data-dh="${d}" aria-label="Heure ${esc(jCourt(d))} (facultatif)">${hs(v)}</select></span></label>`}).join('')}</div>
     <p style="margin:16px 0 2px"><b>Les semaines suivantes</b></p><p class="hint" style="margin:0 0 4px">Une semaine chargée ou des vacances ? Dis-le : ton coach place les semaines plus légères au bon moment.</p>
@@ -776,11 +735,11 @@ $('#prof').addEventListener('click',async e=>{const b=e.target.closest('button')
     $('#prof').querySelectorAll('button[data-dd]').forEach(x=>{const d=x.dataset.dd,i=$('#prof [data-dh="'+d+'"]');J[d]=x.getAttribute('aria-pressed')==='true'?(i&&/^\d{1,2}:\d{2}$/.test(i.value)?i.value:'oui'):'non'});
     $('#prof').querySelectorAll('.dseg[data-dw]').forEach(x=>{const p=x.querySelector('button[aria-pressed=true]'),n=p?p.dataset.dv:'normal',m=$('#prof input[data-dm="'+x.dataset.dw+'"]');S[x.dataset.dw]={n:n,m:n!=='normal'&&m?m.value.trim().slice(0,60):''}});
     b.disabled=true;const r=await envoyer('envoyerDispos',tok,ds.semaine,J,S);b.disabled=false;
-    if(r.erreur){if(r.ferme){ds.ferme=true;showProfil(PROF)}showErr(r.erreur);return}
-    ds.jours=J;ds.le=loc(new Date());(ds.semaines||[]).forEach(x=>{if(S[x.lundi])Object.assign(x,S[x.lundi])});
+    if(r.erreur){if(r.ferme){ds.ferme=true;LS.set('coach-dsp-ok-'+ds.semaine,1);if(D){D.dispoDemande='';renderDspBan()}showProfil(PROF)}showErr(r.erreur);return}
+    ds.jours=J;ds.le=loc(new Date());LS.set('coach-dsp-ok-'+ds.semaine,1);(ds.semaines||[]).forEach(x=>{if(S[x.lundi])Object.assign(x,S[x.lundi])});
     LS.set('coach-profil',{r:PROF,_t:Date.now()});if(D){D.dispoDemande='';LS.set('coach-jour-'+D.date,D);renderDspBan()}
     DSP_EDIT=false;ds.envoye=r.enAttente?'Enregistré : part dès que tu as du réseau.':'Envoyé à ton coach ✓';showProfil(PROF);delete ds.envoye;const c=$('#dspCard');c&&c.scrollIntoView({block:'center'})}});
-function showProfil(r){PROF=r;const el=$('#prof');el.innerHTML=profilHTML(r);try{bindCal()}catch(e){}if(window._toDsp){window._toDsp=0;const x=$('#dspCard');x&&x.scrollIntoView({block:'start'})}else if(window._toScore){window._toScore=0;const x=$('#pScore');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}}
+function showProfil(r){setTimeout(remettrePlace,0);PROF=r;const el=$('#prof');el.innerHTML=profilHTML(r);if(window._toDsp){window._toDsp=0;const x=$('#dspCard');x&&x.scrollIntoView({block:'start'})}else if(window._toScore){window._toScore=0;const x=$('#pScore');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}}
 async function loadProfil(force){const el=$('#prof'),c=LS.get('coach-profil',null),frais=c&&c.r&&!c.perime&&c._t&&Date.now()-c._t<86400000&&new Date(c._t).toDateString()===new Date().toDateString();
   if(c&&c.r)showProfil(c.r);else el.innerHTML=SKEL;
   if(frais&&!force)return;
@@ -863,18 +822,27 @@ function paint(){
   const nb=Math.max(1,+tm.b||1);$('#tLab').textContent=(run&&multi?'':(tm.lab||MODES[tm.m])+(multi?' · ':''))+(multi?'Série '+rnd+'/'+tm.n+(nb>1?' · Bloc '+blk+'/'+nb:''):tm.m==='repos'?' · compte à rebours':'');
   for(const x of $('#modes').children)x.setAttribute('aria-pressed',x.dataset.m===tm.m);
   $('#tset').style.display=tm.m==='chrono'?'none':'grid';
-  pastille();ajuster();
+  pastille();ajuster();teinte();
 }
 /* réduit : une pastille en bas à droite. ⏱ seul quand le chrono ne tourne pas ; le temps, aux couleurs de la phase, quand il tourne ou est en pause */
-function pastille(){const p=$('#tPill');if(!p)return;const actif=run||(tm.m==='chrono'?el>0:!fresh&&rem>0),t=tm.m==='chrono'?fmt(el):fmt(rem);
+const IC_CHR='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.3 2.3M9.5 2.8h5M12 2.8V6"/></svg>',IC_PAUSE='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>';
+let pastK=null;function pastille(){const p=$('#tPill');if(!p)return;const actif=run||(tm.m==='chrono'?el>0:!fresh&&rem>0),t=grand(tm.m==='chrono'?el:rem);
   p.hidden=$('#tm').classList.contains('full');p.classList.toggle('idle',!actif);p.classList.toggle('work',actif&&run&&ph==='work'&&(tm.m==='series'||tm.m==='tabata'));p.classList.toggle('rest',actif&&run&&(ph==='rest'||ph==='bloc')&&tm.m!=='chrono');
-  const h=actif?'⏱ '+t+(run?'':' ⏸'):'⏱';if(p.textContent!==h)p.textContent=h;p.setAttribute('aria-label',actif?'Chrono '+t+(run?'':' en pause')+' : ouvrir':'Ouvrir le chrono')}
-function plein(o){$('#tm').classList.toggle('full',o);document.body.classList.toggle('tfull',o);if(!o)openT(false);pastille();ajuster()}
+  const k=actif?t+(run?'':'|p'):'';if(k===pastK)return;pastK=k;p.innerHTML=IC_CHR+(actif?'<span>'+t+'</span>'+(run?'':IC_PAUSE):'');p.setAttribute('aria-label',actif?'Chrono '+t+(run?'':' en pause')+' : ouvrir':'Ouvrir le chrono')}
+function plein(o){$('#tm').classList.toggle('full',o);document.body.classList.toggle('tfull',o);if(!o)openT(false);pastille();fitK='';ajuster();teinte(true)}
+/* barre d'état de l'iPhone : elle prend la couleur d'un élément fixé en haut au moment où il apparaît, pas quand sa couleur change.
+   À chaque changement de phase (et après une rotation), on remet donc un élément neuf, de la couleur de l'écran, et le fond de la page suit */
+let teinteC='';function teinte(f){const b=$('#tm'),full=b.classList.contains('full'),c=full?getComputedStyle(b).backgroundColor:'';if(!f&&c===teinteC)return;teinteC=c;
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',full?c:'#0F2E24');document.documentElement.style.backgroundColor=document.body.style.backgroundColor=full?c:'';
+  const o=$('#tTint');if(o)o.remove();if(!full)return;const n=document.createElement('div');n.id='tTint';n.style.background=c;b.prepend(n)}
 /* chiffres à ~80 % de la largeur (téléphone debout) ou à la place qui reste en hauteur (couché), recalculés seulement quand l'écran ou l'affichage change */
-let fitK='';function ajuster(){const b=$('#tm');if(!b.classList.contains('full'))return;const c=$('#tClock'),z=c.parentElement,g=gabarit(),k=[innerWidth,innerHeight,b.className,g].join('|');if(k===fitK)return;fitK=k;
+let fitK='';function ajuster(){const b=$('#tm');if(!b.classList.contains('full'))return;const c=$('#tClock'),z=c.parentElement,g=gabarit(),k=[z.clientWidth,z.clientHeight,b.className,g].join('|');if(k===fitK)return;fitK=k;
   if(b.classList.contains('open')){c.style.fontSize='72px';return}const t=c.textContent;c.textContent=g;c.style.fontSize='100px';const r=c.getBoundingClientRect(),W=z.clientWidth,H=z.clientHeight;c.textContent=t;
   c.style.fontSize=Math.max(56,Math.floor(Math.min(80*W/r.width,92*H/r.height)))+'px'}
-addEventListener('resize',()=>{fitK='';ajuster()});try{document.fonts.addEventListener('loadingdone',()=>{fitK='';ajuster()})}catch(e){} // police étroite arrivée après coup : on recalcule
+/* après une rotation, l'iPhone donne la nouvelle taille en plusieurs temps : on suit la vraie taille de la zone des chiffres, et on revérifie un peu après */
+const refit=()=>{fitK='';ajuster()},apresRotation=()=>{refit();requestAnimationFrame(refit);setTimeout(()=>{refit();teinte(true)},300);setTimeout(()=>{refit();teinte(true)},800)};
+addEventListener('resize',apresRotation);addEventListener('orientationchange',apresRotation);try{visualViewport.addEventListener('resize',apresRotation)}catch(e){}
+try{new ResizeObserver(refit).observe($('#tm .big'))}catch(e){}try{document.fonts.addEventListener('loadingdone',()=>{fitK='';ajuster()})}catch(e){} // police étroite arrivée après coup : on recalcule
 let muet=false;const _beep=beep;beep=(f,d)=>{if(!muet)_beep(f,d)};
 function tick(){const t=performance.now(),dt=(t-last)/1000;last=t;avancer(dt);paint();saveT()}
 function avancer(dt){
@@ -917,7 +885,7 @@ function saveT(){try{localStorage.setItem('coach-chrono',JSON.stringify({tm,run,
 ['tGo','tReset'].forEach(id=>$('#'+id).addEventListener('click',()=>setTimeout(saveT,0)));
 $('#modes').addEventListener('click',()=>setTimeout(saveT,0));['tW','tR','tN','tB','tRB'].forEach(id=>$('#'+id).addEventListener('change',()=>setTimeout(saveT,0)));
 /* Recharger : la séance gardée, le brouillon du bilan, le chrono et les envois en attente sont sur le téléphone, rien ne se perd */
-$('#reload').addEventListener('click',()=>{try{saveT()}catch(e){}scrollTo(0,0);if(RECHARGE()){location.reload();return}cur=loc(new Date());view='';load()});
+$('#reload').addEventListener('click',()=>{try{saveT()}catch(e){}garderPlace();if(RECHARGE()){location.reload();return}load()}); // on reste au même endroit
 load();
 }
 
